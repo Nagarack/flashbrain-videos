@@ -1,6 +1,6 @@
 # Privacy policy – Flash Brain Uploader
 
-Flash Brain Uploader is a private tool used only by the owner of the Cerveau Flash and Flash Brain YouTube channels to upload and schedule their own videos.
+Flash Brain Uploader is a private tool used only by the owner of the Flash Brain France and Flash Brain Eng YouTube channels to upload and schedule their own videos.
 
 - It requests only the `youtube.upload` permission, for the owner's own channels.
 - It collects, stores or shares no personal data from anyone else.

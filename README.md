@@ -1,3 +1,3 @@
 # Flash Brain videos
 
-Video files for the Cerveau Flash (FR) and Flash Brain (EN) channels.
+Video files for the Flash Brain France (FR) and Flash Brain Eng (EN) channels.

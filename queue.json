@@ -3,7 +3,7 @@
   {
    "file": "fr/0.mp4",
    "account": "178788",
-   "channel": "Cerveau Flash (FR)",
+   "channel": "Flash Brain France (FR)",
    "status": "done",
    "video_id": "c0svLtJ4jPc",
    "publish_at": "2026-12-11T18:30:00+01:00"
@@ -11,7 +11,7 @@
   {
    "file": "en/0.mp4",
    "account": "178769",
-   "channel": "Flash Brain (EN)",
+   "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
    "status": "done",
    "params": {
@@ -36,7 +36,7 @@
   {
    "file": "fr/1.mp4",
    "account": "178788",
-   "channel": "Cerveau Flash (FR)",
+   "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
    "status": "pending",
    "params": {
@@ -57,7 +57,7 @@
   {
    "file": "en/1.mp4",
    "account": "178769",
-   "channel": "Flash Brain (EN)",
+   "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
    "status": "pending",
    "params": {
@@ -78,7 +78,7 @@
   {
    "file": "fr/compilation-fr.mp4",
    "account": "178788",
-   "channel": "Cerveau Flash (FR)",
+   "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
    "status": "pending",
    "params": {
@@ -99,7 +99,7 @@
   {
    "file": "en/compilation-en.mp4",
    "account": "178769",
-   "channel": "Flash Brain (EN)",
+   "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
    "status": "pending",
    "params": {
@@ -120,7 +120,7 @@
   {
    "file": "fr/2.mp4",
    "account": "178788",
-   "channel": "Cerveau Flash (FR)",
+   "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
    "status": "pending",
    "params": {
@@ -141,7 +141,7 @@
   {
    "file": "en/2.mp4",
    "account": "178769",
-   "channel": "Flash Brain (EN)",
+   "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
    "status": "pending",
    "params": {
@@ -162,7 +162,7 @@
   {
    "file": "fr/3.mp4",
    "account": "178788",
-   "channel": "Cerveau Flash (FR)",
+   "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
    "status": "pending",
    "params": {
@@ -183,7 +183,7 @@
   {
    "file": "en/3.mp4",
    "account": "178769",
-   "channel": "Flash Brain (EN)",
+   "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
    "status": "pending",
    "params": {
@@ -204,7 +204,7 @@
   {
    "file": "fr/4.mp4",
    "account": "178788",
-   "channel": "Cerveau Flash (FR)",
+   "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
    "status": "pending",
    "params": {
@@ -225,7 +225,7 @@
   {
    "file": "en/4.mp4",
    "account": "178769",
-   "channel": "Flash Brain (EN)",
+   "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
    "status": "pending",
    "params": {
@@ -246,7 +246,7 @@
   {
    "file": "fr/5.mp4",
    "account": "178788",
-   "channel": "Cerveau Flash (FR)",
+   "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
    "status": "pending",
    "params": {
@@ -267,7 +267,7 @@
   {
    "file": "en/5.mp4",
    "account": "178769",
-   "channel": "Flash Brain (EN)",
+   "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
    "status": "pending",
    "params": {
@@ -288,7 +288,7 @@
   {
    "file": "fr/6.mp4",
    "account": "178788",
-   "channel": "Cerveau Flash (FR)",
+   "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
    "status": "pending",
    "params": {
@@ -309,7 +309,7 @@
   {
    "file": "en/6.mp4",
    "account": "178769",
-   "channel": "Flash Brain (EN)",
+   "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
    "status": "pending",
    "params": {
@@ -330,7 +330,7 @@
   {
    "file": "fr/7.mp4",
    "account": "178788",
-   "channel": "Cerveau Flash (FR)",
+   "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
    "status": "pending",
    "params": {
@@ -351,7 +351,7 @@
   {
    "file": "en/7.mp4",
    "account": "178769",
-   "channel": "Flash Brain (EN)",
+   "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
    "status": "pending",
    "params": {
@@ -372,7 +372,7 @@
   {
    "file": "fr/8.mp4",
    "account": "178788",
-   "channel": "Cerveau Flash (FR)",
+   "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
    "status": "pending",
    "params": {
@@ -393,7 +393,7 @@
   {
    "file": "en/8.mp4",
    "account": "178769",
-   "channel": "Flash Brain (EN)",
+   "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
    "status": "pending",
    "params": {
@@ -414,7 +414,7 @@
   {
    "file": "fr/9.mp4",
    "account": "178788",
-   "channel": "Cerveau Flash (FR)",
+   "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
    "status": "pending",
    "params": {
@@ -435,7 +435,7 @@
   {
    "file": "en/9.mp4",
    "account": "178769",
-   "channel": "Flash Brain (EN)",
+   "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
    "status": "pending",
    "params": {
