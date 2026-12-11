@@ -3,7 +3,7 @@
   python gen/build.py render LANG      -> renders every video of LANG into videos2/LANG/ and writes videos2/LANG/manifest.json
   python gen/build.py queue            -> builds queue.json from both manifests (old queue kept in queue_old.json)
 """
-import json, os, subprocess, sys
+import html, json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,7 +39,7 @@ def sources_block(lang, groups):
     out = ("\n\nSources et pour aller plus loin (Wikipédia, en anglais) : " if fr else "\n\nSources and further reading (Wikipedia): ") + ", ".join(titles[:12])
     cr = [credits[t] for t in titles if credits.get(t)]
     if cr:
-        out += ("\nPhotos (Wikimedia Commons) : " if fr else "\nPhotos (Wikimedia Commons): ") + "; ".join(f"{c['artist']} ({c['license']})" for c in cr[:12])
+        out += ("\nPhotos (Wikimedia Commons) : " if fr else "\nPhotos (Wikimedia Commons): ") + "; ".join(html.unescape(f"{c['artist']} ({c['license']})") for c in cr[:12])
     return out + ("\n\nFlash Brain : un fait, un flash ! ⚡" if fr else "\n\nFlash Brain: one fact, one flash! ⚡")
 
 
