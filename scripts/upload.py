@@ -22,7 +22,9 @@ def client(account):
 
 def main():
     data = json.load(open("queue.json"))
-    tomorrow = datetime.datetime.now(PARIS).date() + datetime.timedelta(days=1)
+    now = datetime.datetime.now(PARIS)
+    # first free day: today if the morning run happens before noon (videos go out in the evening), else tomorrow
+    tomorrow = now.date() if now.hour < 12 else now.date() + datetime.timedelta(days=1)
     last = {}
     for d in data["done"]:
         day = datetime.datetime.fromisoformat(d["publish_at"]).astimezone(PARIS).date()
