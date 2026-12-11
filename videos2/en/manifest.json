@@ -1,0 +1,332 @@
+[
+ {
+  "order": 0,
+  "kind": "list",
+  "idx": 0,
+  "voice": "male",
+  "file": "videos2/en/01-list0.mp4",
+  "title": "8 facts about animals 99% of people don't know #shorts",
+  "description": "Which one surprised you most? Tell me in the comments 👇\nSubscribe for a new mind-blowing fact every day!\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "animals"
+  ]
+ },
+ {
+  "order": 1,
+  "kind": "vf",
+  "idx": 0,
+  "voice": "female",
+  "file": "videos2/en/02-vf0.mp4",
+  "title": "True or false: animals 🤔 How many can you get? #shorts",
+  "description": "5 myths and surprising truths. Tell me your score in the comments 👇\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "true or false",
+   "myths",
+   "quiz"
+  ]
+ },
+ {
+  "order": 2,
+  "kind": "story",
+  "idx": 0,
+  "voice": "male",
+  "file": "videos2/en/03-story0.mp4",
+  "title": "The shortest war in history #shorts",
+  "description": "An incredible true story, told in one minute. Did you know it? 👇\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "true story",
+   "history"
+  ]
+ },
+ {
+  "order": 3,
+  "kind": "compil",
+  "idx": 0,
+  "voice": "female",
+  "file": "videos2/en/04-compil0.mp4",
+  "title": "80 Surprising Facts 99% of People Don't Know",
+  "description": "80 mind-blowing facts about animals, space, the human body, history, science and more. How many did you already know? Tell me in the comments!\nSubscribe for more fun facts.\n\nChapters:\n0:00 Intro\n0:05 About animals\n0:59 About space\n2:04 About your body\n3:04 About history\n4:11 About food\n5:01 About the ocean\n5:58 About science\n7:01 About geography\n8:09 About technology\n9:15 About animals (part 2)\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "compilation"
+  ]
+ },
+ {
+  "order": 4,
+  "kind": "list",
+  "idx": 1,
+  "voice": "male",
+  "file": "videos2/en/05-list1.mp4",
+  "title": "8 facts about space 99% of people don't know #shorts",
+  "description": "Which one surprised you most? Tell me in the comments 👇\nSubscribe for a new mind-blowing fact every day!\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "space"
+  ]
+ },
+ {
+  "order": 5,
+  "kind": "vf",
+  "idx": 1,
+  "voice": "female",
+  "file": "videos2/en/06-vf1.mp4",
+  "title": "True or false: your body 🤔 How many can you get? #shorts",
+  "description": "5 myths and surprising truths. Tell me your score in the comments 👇\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "true or false",
+   "myths",
+   "quiz"
+  ]
+ },
+ {
+  "order": 6,
+  "kind": "list",
+  "idx": 2,
+  "voice": "male",
+  "file": "videos2/en/07-list2.mp4",
+  "title": "8 facts about your body 99% of people don't know #shorts",
+  "description": "Which one surprised you most? Tell me in the comments 👇\nSubscribe for a new mind-blowing fact every day!\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "your body"
+  ]
+ },
+ {
+  "order": 7,
+  "kind": "story",
+  "idx": 1,
+  "voice": "female",
+  "file": "videos2/en/08-story1.mp4",
+  "title": "The accident that saved millions of lives #shorts",
+  "description": "An incredible true story, told in one minute. Did you know it? 👇\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "true story",
+   "history"
+  ]
+ },
+ {
+  "order": 8,
+  "kind": "list",
+  "idx": 3,
+  "voice": "male",
+  "file": "videos2/en/09-list3.mp4",
+  "title": "8 facts about history 99% of people don't know #shorts",
+  "description": "Which one surprised you most? Tell me in the comments 👇\nSubscribe for a new mind-blowing fact every day!\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "history"
+  ]
+ },
+ {
+  "order": 9,
+  "kind": "vf",
+  "idx": 2,
+  "voice": "female",
+  "file": "videos2/en/10-vf2.mp4",
+  "title": "True or false: nature 🤔 How many can you get? #shorts",
+  "description": "5 myths and surprising truths. Tell me your score in the comments 👇\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "true or false",
+   "myths",
+   "quiz"
+  ]
+ },
+ {
+  "order": 10,
+  "kind": "list",
+  "idx": 4,
+  "voice": "male",
+  "file": "videos2/en/11-list4.mp4",
+  "title": "8 facts about food 99% of people don't know #shorts",
+  "description": "Which one surprised you most? Tell me in the comments 👇\nSubscribe for a new mind-blowing fact every day!\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "food"
+  ]
+ },
+ {
+  "order": 11,
+  "kind": "story",
+  "idx": 2,
+  "voice": "female",
+  "file": "videos2/en/12-story2.mp4",
+  "title": "The theft that made the Mona Lisa famous #shorts",
+  "description": "An incredible true story, told in one minute. Did you know it? 👇\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "true story",
+   "history"
+  ]
+ },
+ {
+  "order": 12,
+  "kind": "list",
+  "idx": 5,
+  "voice": "male",
+  "file": "videos2/en/13-list5.mp4",
+  "title": "8 facts about the ocean 99% of people don't know #shorts",
+  "description": "Which one surprised you most? Tell me in the comments 👇\nSubscribe for a new mind-blowing fact every day!\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "the ocean"
+  ]
+ },
+ {
+  "order": 13,
+  "kind": "vf",
+  "idx": 3,
+  "voice": "female",
+  "file": "videos2/en/14-vf3.mp4",
+  "title": "True or false: space 🤔 How many can you get? #shorts",
+  "description": "5 myths and surprising truths. Tell me your score in the comments 👇\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "true or false",
+   "myths",
+   "quiz"
+  ]
+ },
+ {
+  "order": 14,
+  "kind": "list",
+  "idx": 6,
+  "voice": "male",
+  "file": "videos2/en/15-list6.mp4",
+  "title": "8 facts about science 99% of people don't know #shorts",
+  "description": "Which one surprised you most? Tell me in the comments 👇\nSubscribe for a new mind-blowing fact every day!\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "science"
+  ]
+ },
+ {
+  "order": 15,
+  "kind": "story",
+  "idx": 3,
+  "voice": "female",
+  "file": "videos2/en/16-story3.mp4",
+  "title": "The microwave was born from a candy bar #shorts",
+  "description": "An incredible true story, told in one minute. Did you know it? 👇\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "true story",
+   "history"
+  ]
+ },
+ {
+  "order": 16,
+  "kind": "list",
+  "idx": 7,
+  "voice": "male",
+  "file": "videos2/en/17-list7.mp4",
+  "title": "8 facts about geography 99% of people don't know #shorts",
+  "description": "Which one surprised you most? Tell me in the comments 👇\nSubscribe for a new mind-blowing fact every day!\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "geography"
+  ]
+ },
+ {
+  "order": 17,
+  "kind": "vf",
+  "idx": 4,
+  "voice": "female",
+  "file": "videos2/en/18-vf4.mp4",
+  "title": "True or false: animals (part 2) 🤔 How many can you get? #shorts",
+  "description": "5 myths and surprising truths. Tell me your score in the comments 👇\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "true or false",
+   "myths",
+   "quiz"
+  ]
+ },
+ {
+  "order": 18,
+  "kind": "list",
+  "idx": 8,
+  "voice": "male",
+  "file": "videos2/en/19-list8.mp4",
+  "title": "8 facts about technology 99% of people don't know #shorts",
+  "description": "Which one surprised you most? Tell me in the comments 👇\nSubscribe for a new mind-blowing fact every day!\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "technology"
+  ]
+ },
+ {
+  "order": 19,
+  "kind": "story",
+  "idx": 4,
+  "voice": "female",
+  "file": "videos2/en/20-story4.mp4",
+  "title": "The miracle return of Apollo 13 #shorts",
+  "description": "An incredible true story, told in one minute. Did you know it? 👇\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "true story",
+   "history"
+  ]
+ },
+ {
+  "order": 20,
+  "kind": "list",
+  "idx": 9,
+  "voice": "male",
+  "file": "videos2/en/21-list9.mp4",
+  "title": "8 facts about animals 99% of people don't know (part 2) #shorts",
+  "description": "Which one surprised you most? Tell me in the comments 👇\nSubscribe for a new mind-blowing fact every day!\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+  "tags": [
+   "fun facts",
+   "did you know",
+   "facts",
+   "animals"
+  ]
+ }
+]
