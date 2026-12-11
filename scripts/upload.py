@@ -10,6 +10,7 @@ from googleapiclient.http import MediaFileUpload
 
 PARIS = zoneinfo.ZoneInfo("Europe/Paris")
 TOKENS = {"178788": "YT_TOKEN_FRANCE", "178769": "YT_TOKEN_ENG"}  # Flash Brain France / Flash Brain Eng
+EXPECTED = {"178788": "UCFR5DFcw3TIMfDZmzSiT0SQ", "178769": "UCT3b09G9e6LwUtKpzX_zSAQ"}
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "50"))
 
 def client(account):
@@ -48,6 +49,10 @@ def main():
         except Exception as e:
             item["status"] = "error"; item["error"] = str(e)[:500]
             print("ERROR", item["file"], e, file=sys.stderr)
+            break
+        if r["snippet"]["channelId"] != EXPECTED[acc]:
+            item["status"] = "error"; item["error"] = f"uploaded to wrong channel {r['snippet']['channelId']} (video {r['id']}); stopped"
+            print("ERROR", item["error"], file=sys.stderr)
             break
         item.update(status="done", video_id=r["id"], publish_at=when.isoformat())
         last[acc] = day; n += 1
