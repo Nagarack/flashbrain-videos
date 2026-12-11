@@ -24,6 +24,25 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from names import nice
 
 
+EXTRAS = json.load(open(os.path.join(HERE, "extras.json")))
+
+
+def sources_block(lang, groups):
+    """'Sources' + photo credits for the Wikipedia articles / Commons images used by a video."""
+    cp = os.path.join(HERE, "images", "credits.json")
+    credits = json.load(open(cp)) if os.path.exists(cp) else {}
+    titles = []
+    for kind, idx in groups:
+        for t in EXTRAS[kind][idx]["wiki"]:
+            if t and t not in titles: titles.append(t)
+    fr = lang == "fr"
+    out = ("\n\nSources et pour aller plus loin (Wikipédia, en anglais) : " if fr else "\n\nSources and further reading (Wikipedia): ") + ", ".join(titles[:12])
+    cr = [credits[t] for t in titles if credits.get(t)]
+    if cr:
+        out += ("\nPhotos (Wikimedia Commons) : " if fr else "\nPhotos (Wikimedia Commons): ") + "; ".join(f"{c['artist']} ({c['license']})" for c in cr[:12])
+    return out + ("\n\nFlash Brain : un fait, un flash ! ⚡" if fr else "\n\nFlash Brain: one fact, one flash! ⚡")
+
+
 def meta(lang, kind, idx):
     lists = json.load(open(os.path.join(HERE, f"lists_{lang}.json")))
     fr = lang == "fr"
@@ -53,13 +72,13 @@ def meta(lang, kind, idx):
         tags = tags_base + (["faits flippants", "frissons", "flippant"] if fr else ["creepy facts", "scary facts", "creepy"])
     elif kind == "mystery":
         D = json.load(open(os.path.join(HERE, f"dark_{lang}.json")))
-        v = D["mystery"][idx]; title = nice(v["title"]) + " 🔍"
+        v = D["mystery"][idx]; title = (f"Mystère n°{idx + 1} : " if fr else f"Mystery #{idx + 1}: ") + nice(v["title"]) + " 🔍"
         desc = ("Un mystère jamais résolu, raconté en une minute. Et toi, tu as une théorie ? 👇" if fr
                 else "An unsolved mystery, told in one minute. What's your theory? 👇")
         tags = tags_base + (["mystère", "mystère non résolu", "histoire vraie"] if fr else ["mystery", "unsolved mystery", "true story"])
     elif kind == "story":
         v = F["story"][lang][idx]
-        title = nice(v["title"])
+        title = (f"Histoire vraie n°{idx + 1} : " if fr else f"True story #{idx + 1}: ") + nice(v["title"])
         desc = ("Une histoire vraie incroyable, racontée en une minute. Tu la connaissais ? 👇" if fr
                 else "An incredible true story, told in one minute. Did you know it? 👇")
         tags = tags_base + (["histoire vraie", "histoire"] if fr else ["true story", "history"])
@@ -81,7 +100,8 @@ def meta(lang, kind, idx):
             intro = ("Col Diatlov, Mary Celeste, signal Wow!, manuscrit de Voynich, D.B. Cooper... 10 mystères réels toujours sans réponse. Et toi, tu as une théorie ?"
                      if fr else "Dyatlov Pass, the Mary Celeste, the Wow! signal, the Voynich manuscript, D.B. Cooper... 10 real mysteries still unanswered. What's your theory?")
             tags = tags_base + (["mystère", "mystères non résolus", "compilation"] if fr else ["mystery", "unsolved mysteries", "compilation"])
-        return dict(title=title, description=intro + ("\n\nChapitres :\n" if fr else "\n\nChapters:\n") + "\n".join(ch) + tail, tags=tags)
+        src = sources_block(lang, [("creepy" if kind == "ccompil" else "mystery", i) for i in range(10)])
+        return dict(title=title, description=intro + ("\n\nChapitres :\n" if fr else "\n\nChapters:\n") + "\n".join(ch) + src + tail, tags=tags)
     else:
         lists_desc = open(os.path.join(HERE, f"compil_{lang}.txt")).read().strip()
         durs = json.load(open(os.path.join(ROOT, "videos2", lang, f"04-compil0.mp4.durs.json")))
@@ -91,10 +111,10 @@ def meta(lang, kind, idx):
             ch.append(f"{int(t // 60)}:{int(t % 60):02d} {th[:1].upper() + th[1:]}")
         lists_desc += ("\n\nChapitres :\n" if fr else "\n\nChapters:\n") + "\n".join(ch)
         return dict(title="80 faits surprenants que 99 % des gens ignorent" if fr else "80 Surprising Facts 99% of People Don't Know",
-                    description=lists_desc + tail, tags=tags_base + ["compilation"])
+                    description=lists_desc + sources_block(lang, [("list", i) for i in range(10)]) + tail, tags=tags_base + ["compilation"])
     if kind not in ("compil", "ccompil", "mcompil"):
         title = (title + " #shorts")[:100]
-    return dict(title=title, description=desc + tail, tags=tags)
+    return dict(title=title, description=desc + sources_block(lang, [(kind, idx)]) + tail, tags=tags)
 
 
 def render(lang):
@@ -208,5 +228,36 @@ def mix():
     print(len(q["queue"]), "videos queued")
 
 
+def refresh():
+    """After a full re-render: rebuild the manifests from the shard parts and refresh the metadata of every pending queue item."""
+    for base in ("videos2", "videos3"):
+        for lang in ("fr", "en"):
+            d = os.path.join(ROOT, base, lang)
+            if not os.path.isdir(d): continue
+            for pre, target in (("manifest_part", "manifest.json"), ("manifest_cpart", "manifest_compil.json")):
+                parts = sorted(f for f in os.listdir(d) if f.startswith(pre))
+                if not parts: continue
+                merged = sorted(sum((json.load(open(os.path.join(d, f))) for f in parts), []), key=lambda m: m["order"])
+                if base == "videos2" and target == "manifest.json" and os.path.exists(os.path.join(d, target)):
+                    keep = {m["file"]: m for m in json.load(open(os.path.join(d, target)))}
+                    keep.update({m["file"]: m for m in merged}); merged = sorted(keep.values(), key=lambda m: m["order"])
+                json.dump(merged, open(os.path.join(d, target), "w"), ensure_ascii=False, indent=1)
+                for f in parts: os.remove(os.path.join(d, f))
+    byfile = {}
+    for base in ("videos2", "videos3"):
+        for lang in ("fr", "en"):
+            for fn in ("manifest.json", "manifest_compil.json"):
+                p = os.path.join(ROOT, base, lang, fn)
+                if os.path.exists(p):
+                    for m in json.load(open(p)): byfile[m["file"]] = m
+    q = json.load(open(os.path.join(ROOT, "queue.json"))); n = 0
+    for it in q["queue"]:
+        m = byfile.get(it["file"])
+        if not m or it["status"] != "pending": continue
+        it["params"].update(title=m["title"], description=m["description"], tags=m["tags"]); n += 1
+    json.dump(q, open(os.path.join(ROOT, "queue.json"), "w"), ensure_ascii=False, indent=1)
+    print(n, "queue items refreshed")
+
+
 if __name__ == "__main__":
-    {"render": lambda: render(sys.argv[2]), "queue": queue, "mix": mix}[sys.argv[1]]()
+    {"render": lambda: render(sys.argv[2]), "queue": queue, "mix": mix, "refresh": refresh}[sys.argv[1]]()

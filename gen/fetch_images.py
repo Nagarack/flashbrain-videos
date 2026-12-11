@@ -62,7 +62,7 @@ def main():
     credits = json.load(open(cp)) if os.path.exists(cp) else {}
     for t in titles:
         k = key(t); path = os.path.join(OUT, k + ".jpg")
-        if t in credits and os.path.exists(path): continue
+        if t in credits and (credits[t] is None or os.path.exists(path)): continue
         i = find(t)
         if not i:
             print("no free image:", t); credits[t] = None; continue

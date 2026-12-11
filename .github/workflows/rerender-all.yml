@@ -1,0 +1,105 @@
+name: Re-render the whole catalogue (v2 style) and refresh the queue
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Optional filter, e.g. en-dark (lang-batch). Empty = everything"
+        default: ""
+      commit:
+        default: "yes"
+permissions:
+  contents: write
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lang: en, batch: main, shard: 0, of: 3}
+          - {lang: en, batch: main, shard: 1, of: 3}
+          - {lang: en, batch: main, shard: 2, of: 3}
+          - {lang: en, batch: dark, shard: 0, of: 2}
+          - {lang: en, batch: dark, shard: 1, of: 2}
+          - {lang: en, batch: dcomp, shard: 0, of: 2}
+          - {lang: en, batch: dcomp, shard: 1, of: 2}
+          - {lang: fr, batch: main, shard: 0, of: 5}
+          - {lang: fr, batch: main, shard: 1, of: 5}
+          - {lang: fr, batch: main, shard: 2, of: 5}
+          - {lang: fr, batch: main, shard: 3, of: 5}
+          - {lang: fr, batch: main, shard: 4, of: 5}
+          - {lang: fr, batch: dark, shard: 0, of: 5}
+          - {lang: fr, batch: dark, shard: 1, of: 5}
+          - {lang: fr, batch: dark, shard: 2, of: 5}
+          - {lang: fr, batch: dark, shard: 3, of: 5}
+          - {lang: fr, batch: dark, shard: 4, of: 5}
+          - {lang: fr, batch: dcomp, shard: 0, of: 2}
+          - {lang: fr, batch: dcomp, shard: 1, of: 2}
+    steps:
+      - uses: actions/checkout@v4
+        if: inputs.only == '' || inputs.only == format('{0}-{1}', matrix.lang, matrix.batch)
+        with:
+          sparse-checkout: gen
+      - uses: actions/setup-python@v5
+        if: inputs.only == '' || inputs.only == format('{0}-{1}', matrix.lang, matrix.batch)
+        with:
+          python-version: "3.11"
+      - name: Install
+        if: inputs.only == '' || inputs.only == format('{0}-{1}', matrix.lang, matrix.batch)
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng rubberband-cli
+          if [ "${{ matrix.lang }}" = "en" ]; then
+            pip install "kokoro>=0.9.4" "misaki[en]" soundfile opencv-python-headless pillow numpy
+          else
+            pip install chatterbox-tts piper-tts opencv-python-headless pillow numpy
+            mkdir -p gen/models
+            curl -sSfL -o gen/models/fr_FR-upmc-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx
+            curl -sSfL -o gen/models/fr_FR-upmc-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx.json
+            python -c "
+          import wave
+          from piper import PiperVoice, SynthesisConfig
+          v=PiperVoice.load('gen/models/fr_FR-upmc-medium.onnx')
+          T='Bonjour à tous, aujourd’hui je vais vous raconter des histoires vraies et surprenantes, que très peu de gens connaissent. Restez bien jusqu’à la fin.'
+          with wave.open('gen/models/ref_pierre.wav','wb') as wf: v.synthesize_wav(T, wf, syn_config=SynthesisConfig(speaker_id=1))
+          with wave.open('gen/models/ref_jessica.wav','wb') as wf: v.synthesize_wav(T, wf, syn_config=SynthesisConfig(speaker_id=0))"
+            echo "FR_REF_MALE=$PWD/gen/models/ref_pierre.wav" >> $GITHUB_ENV
+            echo "FR_REF_FEMALE=$PWD/gen/models/ref_jessica.wav" >> $GITHUB_ENV
+            echo "FR_TTS=chatterbox" >> $GITHUB_ENV
+            python -c "from chatterbox.mtl_tts import ChatterboxMultilingualTTS as M; m=M.from_pretrained(device='cpu'); m.generate('Bonjour.', language_id='fr')"
+          fi
+      - name: Render
+        if: inputs.only == '' || inputs.only == format('{0}-{1}', matrix.lang, matrix.batch)
+        run: python gen/build.py render ${{ matrix.lang }}
+        env:
+          BATCH: ${{ matrix.batch }}
+          SHARD: ${{ matrix.shard }}/${{ matrix.of }}
+          JOBS: "2"
+      - uses: actions/upload-artifact@v4
+        if: always() && (inputs.only == '' || inputs.only == format('{0}-{1}', matrix.lang, matrix.batch))
+        with:
+          name: r-${{ matrix.lang }}-${{ matrix.batch }}-${{ matrix.shard }}
+          path: ${{ matrix.batch == 'main' && 'videos2' || 'videos3' }}/${{ matrix.lang }}
+          retention-days: 7
+  commit:
+    needs: render
+    if: ${{ always() && inputs.commit == 'yes' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - run: |
+          for d in dl/r-*; do
+            n=$(basename $d); lang=$(echo $n | cut -d- -f2); batch=$(echo $n | cut -d- -f3)
+            if [ "$batch" = "main" ]; then dst=videos2/$lang; else dst=videos3/$lang; fi
+            mkdir -p $dst; rm -rf $d/*.parts; cp -f $d/* $dst/ 2>/dev/null || true
+          done
+          python gen/build.py refresh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos2 videos3 queue.json
+          git commit -m "Re-render catalogue in v2 style (photos, takes, sources, mascot) and refresh queue metadata"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done

@@ -19,44 +19,73 @@ WRAP = W * (0.86 if VERT else 0.62)
 OUT = OUTFILE + ".parts"
 
 BLACK = os.path.join(HERE, "fonts", "Poppins-Bold.ttf")
-def font(px): return ImageFont.truetype(BLACK, int(px * S * (1.15 if VERT else 1)))
+FSC = [1.0]
+def font(px): return ImageFont.truetype(BLACK, int(px * S * (1.15 if VERT else 1) * FSC[0]))
 
 TX = dict(fr=dict(facts="FAITS ", sub="que 99 % des gens ignorent", wait="Reste jusqu'au n°", big="FAITS SURPRENANTS", topics="10 thèmes, 80 faits",
                   chap="CHAPITRE", q="Lequel t'a le plus surpris ?", com="Dis-le en commentaire", sub2="Abonne-toi pour la suite",
                   vf="VRAI OU FAUX ?", true="VRAI !", false="FAUX !", score="Compte tes points !", vfq="Combien de bonnes réponses ?",
                   story="HISTOIRE VRAIE", storyq="Tu connaissais cette histoire ?", num="Numéro", sub3="Abonne-toi pour plus d'histoires vraies",
                   creepy="FAITS FLIPPANTS ", csub="qui vont te donner des frissons", cwait="Reste jusqu'au n°", cdare="... si tu oses",
-                  cq="Lequel t'a le plus fait flipper ?", myst="MYSTÈRE NON RÉSOLU", mq="Et toi, tu as une théorie ?", msub="Abonne-toi pour d'autres mystères"),
+                  cq="Lequel t'a le plus fait flipper ?", myst="MYSTÈRE NON RÉSOLU", mq="Et toi, tu as une théorie ?", msub="Abonne-toi pour d'autres mystères",
+                  take="MON AVIS", theory="MA THÉORIE", src="Sources en description", slogan="Flash Brain : un fait, un flash !", no="N°"),
           en=dict(facts="FACTS ", sub="99% of people don't know", wait="Wait for #", big="SURPRISING FACTS", topics="10 topics, 80 facts",
                   chap="CHAPTER", q="Which one surprised you most?", com="Tell me in the comments", sub2="Subscribe for more",
                   vf="TRUE OR FALSE?", true="TRUE!", false="FALSE!", score="Keep score!", vfq="How many did you get right?",
                   story="TRUE STORY", storyq="Did you know this story?", num="Number", sub3="Subscribe for more true stories",
                   creepy="CREEPY FACTS ", csub="that will give you chills", cwait="Stay for #", cdare="... if you dare",
-                  cq="Which one creeped you out most?", myst="UNSOLVED MYSTERY", mq="What's your theory?", msub="Subscribe for more mysteries"))[LANG]
+                  cq="Which one creeped you out most?", myst="UNSOLVED MYSTERY", mq="What's your theory?", msub="Subscribe for more mysteries",
+                  take="MY TAKE", theory="MY THEORY", src="Sources in the description", slogan="Flash Brain: one fact, one flash!", no="#"))[LANG]
 PAL = [(255,214,10),(255,120,60),(90,160,255),(0,220,170),(255,80,140),(170,110,255),(150,230,80)]
 STYLES = ["neon", "paper", "pop"]
 LISTS = json.load(open(os.path.join(HERE, f"lists_{LANG}.json")))
 FORMATS = json.load(open(os.path.join(HERE, "formats.json")))
 DARK = json.load(open(os.path.join(HERE, f"dark_{LANG}.json")))
+EXTRAS = json.load(open(os.path.join(HERE, "extras.json")))
+_CRED = os.path.join(HERE, "images", "credits.json")
+CREDITS = json.load(open(_CRED)) if os.path.exists(_CRED) and not os.environ.get("NO_IMAGES") else {}
+def img_of(title):
+    c = CREDITS.get(title) if title else None
+    p = os.path.join(HERE, "images", c["key"] + ".jpg") if c else None
+    return p if p and os.path.exists(p) else None
 
 from names import nice
 
-def facts_of(SER, k0=0):
+def facts_of(SER, k0=0, wiki=None, down=False):
     base = tuple(SER["color"]); off = [p for p in PAL if p != base]; out = []
-    for i, (ti, bo, ki) in enumerate(SER["facts"]):
-        say = f"{TX['num']} {i + 1}. {nice(ti)} {bo}. {ki}."
-        out.append(dict(kind="fact", n=i + 1, color=off[(i + k0) % len(off)], title=ti, body=bo, kicker=ki, say=say, mind=4.0))
+    items = list(enumerate(SER["facts"]))
+    if down: items = items[::-1]
+    nf = len(items)
+    for pos, (i, (ti, bo, ki)) in enumerate(items):
+        num = nf - pos if down else pos + 1
+        say = f"{TX['num']} {num}. {nice(ti)} {bo}. {ki}."
+        out.append(dict(kind="fact", n=num, color=off[(i + k0) % len(off)], title=ti, body=bo, kicker=ki, say=say, mind=4.0,
+                        img=img_of(wiki[i]) if wiki else None))
     return out
 
+def take_scene(kind, idx, color, theory=False):
+    t = EXTRAS[kind][idx]["take"][LANG]
+    return dict(kind="line", n=0, of=0, label=TX["theory"] if theory else TX["take"], color=color, text=t, say=t, mind=3.0)
+
+HOOKS = dict(
+    fr=[("{n} faits {th} que 99 pour cent des gens ignorent. Reste jusqu'au numéro {n} !", "Reste jusqu'au n°{n}"),
+        ("Je parie que tu ne connais pas le numéro {n}. Voici {n} faits {th}.", "Tu connais le n°{n} ?"),
+        ("Le dernier va te surprendre. {n} faits {th}, c'est parti !", "Le dernier va te surprendre")],
+    en=[("{n} facts {th} that 99 percent of people don't know. Wait for number {n}!", "Wait for #{n}"),
+        ("I bet you don't know number {n}. Here are {n} facts {th}.", "Do you know #{n}?"),
+        ("The last one will surprise you. {n} facts {th}, let's go!", "The last one will surprise you")])[LANG]
+
 def outro(color, say, lines, mind=3.5):
-    return dict(kind="outro", color=color, say=say, lines=lines, mind=mind)
+    return dict(kind="outro", color=color, say=say + " " + TX["slogan"].replace(":", ",").replace(" :", ","), lines=lines, mind=mind)
 
 if KIND == "list":
-    SER = LISTS[IDX]; base = tuple(SER["color"]); F = facts_of(SER, len(SER["slug"])); n = len(F)
+    SER = LISTS[IDX]; base = tuple(SER["color"]); WK = EXTRAS["list"][IDX]["wiki"]; DOWN = IDX % 3 == 1
+    F = facts_of(SER, len(SER["slug"]), WK, DOWN); n = len(F)
     th = SER["theme"].replace(" (2)", "").lower()
-    hook_say = (f"{n} faits {th} que 99 pour cent des gens ignorent. Reste jusqu'au numéro {n} !" if LANG == "fr"
-                else f"{n} facts {th} that 99 percent of people don't know. Wait for number {n}!")
-    SCENES = ([dict(kind="hook", color=base, big=str(n), line=TX["facts"] + SER["theme"], last=TX["wait"] + str(n), say=hook_say, mind=3.0)] + F +
+    hs, hl = HOOKS[IDX % 3]; last_n = 1 if DOWN else n
+    hook_say = hs.format(n=n, th=th).replace(f"numéro {n} !", f"numéro {last_n} !").replace(f"number {n}!", f"number {last_n}!")
+    SCENES = ([dict(kind="hook", color=base, big=str(n), line=TX["facts"] + SER["theme"], last=hl.format(n=last_n), say=hook_say, mind=3.0, img=img_of(WK[0]))] + F +
+              [take_scene("list", IDX, base)] +
               [outro(base, f"{TX['q']} {TX['com']}, et abonne-toi pour la suite !" if LANG == "fr" else f"{TX['q']} {TX['com']}, and subscribe for more!",
                      [TX["q"], TX["com"], TX["sub2"]])])
     STYLE = STYLES[(IDX + (1 if LANG == "en" else 0)) % 3]
@@ -68,7 +97,7 @@ elif KIND == "compil":
         th = SER["theme"].replace(" (2)", " (BIS)" if LANG == "fr" else " (PART 2)")
         SCENES.append(dict(kind="chapter", color=tuple(SER["color"]), num=ci + 1, theme=th, mind=2.5,
                            say=f"{TX['chap'].capitalize()} {ci + 1} : {TX['facts'].strip().lower()} {th.lower()}."))
-        SCENES += facts_of(SER, ci)
+        SCENES += facts_of(SER, ci, EXTRAS["list"][ci]["wiki"])
         for s_ in SCENES[-9:]: s_["style"] = STYLES[(ci + (1 if LANG == "en" else 0)) % 3]
     SCENES.append(outro((0,220,170), f"{TX['q']} {TX['com']} !", [TX["q"], TX["com"], TX["sub2"]], mind=24.0))
     STYLE = "neon"; MIN_TOTAL = 481
@@ -79,17 +108,22 @@ elif KIND == "vf":
                    last=TX["score"], mind=3.0,
                    say=(f"Vrai ou faux, spécial {V['theme'].replace(' (2)', '').lower()}. Compte tes points !" if LANG == "fr"
                         else f"True or false, {V['theme'].replace(' (2)', '').lower()} edition. Keep score!"))]
+    WK = EXTRAS["vf"][IDX]["wiki"]; SCENES[0]["img"] = img_of(WK[0])
     for i, (st, ok, ex) in enumerate(V["items"]):
         c = off[i % len(off)]
         SCENES.append(dict(kind="vfq", n=i + 1, color=c, text=st, say=st, mind=3.0, countdown=3.0))
-        SCENES.append(dict(kind="vfa", n=i + 1, color=c, ok=ok, text=st, expl=ex, say=f"{TX['true'] if ok else TX['false']} {ex}", mind=3.0))
+        SCENES.append(dict(kind="vfa", n=i + 1, color=c, ok=ok, text=st, expl=ex, say=f"{TX['true'] if ok else TX['false']} {ex}", mind=3.0, img=img_of(WK[i])))
+    SCENES.append(take_scene("vf", IDX, base))
     SCENES.append(outro(base, f"{TX['vfq']} {TX['com']} !", [TX["vfq"], TX["com"], TX["sub2"]]))
     STYLE = STYLES[(IDX + 2 + (1 if LANG == "en" else 0)) % 3]; MIN_TOTAL = 62
 elif KIND == "story":
-    V = FORMATS["story"][LANG][IDX]; base = tuple(V["color"]); off = [p for p in PAL if p != base]
-    SCENES = [dict(kind="stitle", color=base, title=V["title"], say=nice(V["title"]) + ".", mind=3.5)]
+    V = FORMATS["story"][LANG][IDX]; base = tuple(V["color"]); off = [p for p in PAL if p != base]; WK = EXTRAS["story"][IDX]["wiki"]
+    SCENES = [dict(kind="stitle", color=base, title=V["title"], label=f"{TX['story']} {TX['no']}{IDX + 1}", say=nice(V["title"]) + ".", mind=3.5, img=img_of(WK[0]))]
+    cur = img_of(WK[0])
     for i, l in enumerate(V["lines"]):
-        SCENES.append(dict(kind="line", n=i + 1, of=len(V["lines"]), color=off[i % len(off)] if i % 3 == 2 else base, text=l, say=l, mind=2.5))
+        cur = img_of(WK[i]) or cur
+        SCENES.append(dict(kind="line", n=i + 1, of=len(V["lines"]), color=off[i % len(off)] if i % 3 == 2 else base, text=l, say=l, mind=2.5, img=cur))
+    SCENES.append(take_scene("story", IDX, base))
     SCENES.append(outro(base, f"{TX['storyq']} {TX['sub3']} !", [TX["storyq"], TX["com"], TX["sub3"]]))
     STYLE = STYLES[(IDX + 1 + (1 if LANG == "en" else 0)) % 3]; MIN_TOTAL = 61
 elif KIND == "ccompil":
@@ -99,7 +133,7 @@ elif KIND == "ccompil":
     for ci, SER in enumerate(DARK["creepy"]):
         SCENES.append(dict(kind="chapter", color=tuple(SER["color"]), num=ci + 1, theme=SER["theme"], ctext=TX["creepy"] + SER["theme"], mind=2.5,
                            say=f"{TX['chap'].capitalize()} {ci + 1} : {TX['creepy'].strip().lower()} {SER['theme'].lower()}."))
-        SCENES += facts_of(SER, ci)
+        SCENES += facts_of(SER, ci, EXTRAS["creepy"][ci]["wiki"])
     SCENES.append(outro((225,38,38), f"{TX['cq']} {TX['com']} !", [TX["cq"], TX["com"], TX["sub2"]], mind=20.0))
     STYLE = "dark"; MIN_TOTAL = 481
 elif KIND == "mcompil":
@@ -110,24 +144,31 @@ elif KIND == "mcompil":
     for ci, V in enumerate(DARK["mystery"]):
         SCENES.append(dict(kind="chapter", color=tuple(V["color"]), num=ci + 1, theme=V["title"], ctext=V["title"], label=f"{'MYSTÈRE' if fr else 'MYSTERY'} {ci + 1}", mind=3.0,
                            say=f"{'Mystère' if fr else 'Mystery'} {ci + 1} : {nice(V['title'])}."))
+        WK = EXTRAS["mystery"][ci]["wiki"]; cur = img_of(WK[0]); SCENES[-1]["img"] = cur
         for i, l in enumerate(V["lines"]):
-            SCENES.append(dict(kind="line", n=i + 1, of=len(V["lines"]), color=tuple(V["color"]), text=l, say=l, mind=2.5))
+            cur = img_of(WK[i]) or cur
+            SCENES.append(dict(kind="line", n=i + 1, of=len(V["lines"]), color=tuple(V["color"]), text=l, say=l, mind=2.5, img=cur))
     SCENES.append(outro((225,38,38), f"{TX['mq']} {TX['com']}, et {TX['msub'].lower()}.", [TX["mq"], TX["com"], TX["msub"]], mind=20.0))
     STYLE = "dark"; MIN_TOTAL = 481
 elif KIND == "creepy":
-    SER = DARK["creepy"][IDX]; base = tuple(SER["color"]); F = facts_of(SER, len(SER["slug"])); n = len(F)
+    SER = DARK["creepy"][IDX]; base = tuple(SER["color"]); WK = EXTRAS["creepy"][IDX]["wiki"]; DOWN = IDX % 2 == 1
+    F = facts_of(SER, len(SER["slug"]), WK, DOWN); n = len(F); last_n = 1 if DOWN else n
     th = SER["theme"].lower()
-    hook_say = (f"{n} faits flippants {th}. Reste jusqu'au numéro {n}... si tu oses." if LANG == "fr"
-                else f"{n} creepy facts {th}. Stay for number {n}... if you dare.")
-    SCENES = ([dict(kind="hook", color=base, big=str(n), line=TX["creepy"] + SER["theme"], sub=TX["csub"], last=TX["cwait"] + str(n) + TX["cdare"], say=hook_say, mind=3.0)] + F +
+    hook_say = (f"{n} faits flippants {th}. Reste jusqu'au numéro {last_n}... si tu oses." if LANG == "fr"
+                else f"{n} creepy facts {th}. Stay for number {last_n}... if you dare.")
+    SCENES = ([dict(kind="hook", color=base, big=str(n), line=TX["creepy"] + SER["theme"], sub=TX["csub"], last=TX["cwait"] + str(last_n) + TX["cdare"], say=hook_say, mind=3.0, img=img_of(WK[0]))] + F +
+              [take_scene("creepy", IDX, base)] +
               [outro(base, f"{TX['cq']} {TX['com']}, et abonne-toi pour la suite." if LANG == "fr" else f"{TX['cq']} {TX['com']}, and subscribe for more.",
                      [TX["cq"], TX["com"], TX["sub2"]])])
     STYLE = "dark"; MIN_TOTAL = 62
 elif KIND == "mystery":
     V = DARK["mystery"][IDX]; base = tuple(V["color"])
-    SCENES = [dict(kind="stitle", color=base, title=V["title"], label=TX["myst"], say=nice(V["title"]) + ".", mind=3.5)]
+    WK = EXTRAS["mystery"][IDX]["wiki"]; cur = img_of(WK[0])
+    SCENES = [dict(kind="stitle", color=base, title=V["title"], label=f"{'MYSTÈRE' if LANG == 'fr' else 'MYSTERY'} {TX['no']}{IDX + 1}", say=nice(V["title"]) + ".", mind=3.5, img=cur)]
     for i, l in enumerate(V["lines"]):
-        SCENES.append(dict(kind="line", n=i + 1, of=len(V["lines"]), color=base, text=l, say=l, mind=2.5))
+        cur = img_of(WK[i]) or cur
+        SCENES.append(dict(kind="line", n=i + 1, of=len(V["lines"]), color=base, text=l, say=l, mind=2.5, img=cur))
+    SCENES.append(take_scene("mystery", IDX, base, theory=True))
     SCENES.append(outro(base, f"{TX['mq']} {TX['com']}, et {TX['msub'].lower()}." if LANG == "fr" else f"{TX['mq']} {TX['com']}, and {TX['msub'].lower()}.",
                         [TX["mq"], TX["com"], TX["msub"]]))
     STYLE = "dark"; MIN_TOTAL = 61
@@ -205,7 +246,7 @@ def synth(text, path):
     return len(a) / 24000
 
 os.makedirs(OUT, exist_ok=True)
-PAD = {"hook": 0.6, "fact": 0.7, "chapter": 0.4, "vfq": 0.3, "vfa": 0.8, "stitle": 0.7, "line": 0.5, "outro": 1.0}
+PAD = {"take": 0.6, "hook": 0.6, "fact": 0.7, "chapter": 0.4, "vfq": 0.3, "vfa": 0.8, "stitle": 0.7, "line": 0.5, "outro": 1.0}
 for si, sc in enumerate(SCENES):
     sc["vpath"] = f"{OUT}/v{si}.wav"; sc["vlen"] = synth(tts_text(sc["say"]), sc["vpath"])
     sc["dur"] = round(max(sc["mind"], 0.15 + sc["vlen"] + PAD[sc["kind"]] + sc.get("countdown", 0)), 2)
@@ -245,6 +286,7 @@ class Block:
     """Words laid out centered, each pre-rendered; appear one by one."""
     def __init__(self, text, f, fill, y, maxw, stroke=0):
         self.items = []
+        for p in (" ?", " !", " :", " ;", " %", " »"): text = text.replace(p, "\u00a0" + p[1:])
         sp = f.getlength(" ")
         lh = int(f.size * 1.18)
         lines = wrap(text.split(" "), f, maxw)
@@ -385,6 +427,7 @@ def progress(frame, gt, color, track=(60, 60, 75)):
     cv2.rectangle(frame, (m, y), (m + int((W - 2 * m) * gt / TOTAL), y + bh), color, -1)
 
 def build(sc):
+    FSC[0] = 0.78 if (sc.get("img") and VERT) else 1.0
     T = ST(sc); col = T["acc"]; rgba = col + (255,)
     FG = T["fg"] + (255,); SUB = T["sub"] + (255,); SK = 1 if T["stroke"] else 0
     L = {}
@@ -437,7 +480,7 @@ def build(sc):
             L["a"] = Block(sc.get("label", TX["story"]), font(64 if VERT else 54), rgba, 0, WRAP)
             L["b"] = Block(sc["title"], font(104 if VERT else 88), FG, 0, WRAP, int(5 * S) * SK)
         else:
-            L["a"] = Block(f"{sc['n']}/{sc['of']}", font(54 if VERT else 46), rgba, 0, WRAP)
+            L["a"] = Block(sc.get("label") or f"{sc['n']}/{sc['of']}", font(54 if VERT else 46), rgba, 0, WRAP)
             L["b"] = Block(sc["text"], font(88 if VERT else 74), FG, 0, WRAP, int(4 * S) * SK)
         gap = int(40 * S); y = (H - L["a"].height - L["b"].height - gap) // 2
         L["a"].items = [(im, x, yy + y) for im, x, yy in L["a"].items]; y += L["a"].height + gap
@@ -452,13 +495,101 @@ def build(sc):
         L["a"] = Block(sc["lines"][0], font(100 if VERT else 88), FG, 0, WRAP, int(5 * S) * SK)
         L["b"] = Block(sc["lines"][1], font(66 if VERT else 56), rgba, 0, WRAP)
         L["c"] = Block(sc["lines"][2], font(66 if VERT else 56), FG, 0, WRAP)
-        gap = int(50 * S)
-        hs = [L["a"].height, L["b"].height, L["c"].height]
-        y = (H - sum(hs) - 2 * gap) // 2
-        for k, h in zip("abc", hs):
+        L["d"] = Block(TX["src"], font(44 if VERT else 38), SUB, 0, WRAP)
+        L["e"] = Block(TX["slogan"], font(56 if VERT else 48), rgba, 0, WRAP, int(3 * S) * SK)
+        gap = int(44 * S)
+        mh = MASCOT[0].shape[0]
+        hs = [L["a"].height, L["b"].height, L["c"].height, L["d"].height, L["e"].height]
+        y = (H - sum(hs) - 4 * gap - mh - gap) // 2
+        L["my"] = y; y += mh + gap
+        for k, h in zip("abcde", hs):
             L[k].items = [(im, x, yy + y) for im, x, yy in L[k].items]
             y += h + gap
+    if sc.get("img") and VERT:
+        ys = []
+        for k, v in L.items():
+            if isinstance(v, Block): ys += [(yy, yy + im.shape[0]) for im, x, yy in v.items]
+        extra = {"ny": L.get("n"), "by": L.get("badge"), "sy": L.get("stamp")}
+        for k, im in extra.items():
+            if k in L and im is not None: ys.append((L[k], L[k] + im.shape[0]))
+        if "cy" in L: ys.append((L["cy"], L["cy"] + int(220 * S)))
+        if ys:
+            top, bot = CARD[1] + CARD[3] + int(40 * S), H - int(110 * S)
+            lo, hi = min(a for a, b in ys), max(b for a, b in ys)
+            d = int(top + max(0, (bot - top) - (hi - lo)) / 2 - lo)
+            for k, v in L.items():
+                if isinstance(v, Block): v.items = [(im, x, yy + d) for im, x, yy in v.items]
+            for k in ("ny", "by", "sy", "cy"):
+                if k in L: L[k] += d
     return L
+
+CARD = (int(W * 0.09), int(130 * S), int(W * 0.82), int(H * 0.28))
+_IMG = {}
+def load_img(path, w, h, dark):
+    k = (path, w, h, dark)
+    if k not in _IMG:
+        im = cv2.cvtColor(cv2.imread(path), cv2.COLOR_BGR2RGB)
+        ih, iw = im.shape[:2]; sc_ = max(w * 1.12 / iw, h * 1.12 / ih)
+        im = cv2.resize(im, (int(iw * sc_) + 2, int(ih * sc_) + 2), interpolation=cv2.INTER_AREA)
+        if dark:
+            g = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY)
+            im = cv2.merge([cv2.convertScaleAbs(g, alpha=0.88), cv2.convertScaleAbs(g, alpha=0.8), cv2.convertScaleAbs(g, alpha=0.8)])
+        _IMG[k] = im
+    return _IMG[k]
+
+def kenburns(im, w, h, p, seed):
+    """crop a window of the w x h aspect that slowly zooms in (p: 0..1) and drifts, resized to w x h."""
+    ih, iw = im.shape[:2]; z = 1.0 + 0.1 * p
+    cw, ch = int(iw / z), int(ih / z)
+    cw = min(cw, int(ch * w / h)); ch = min(ch, int(cw * h / w))
+    fx = 0.5 + 0.4 * math.sin(seed) * (p - 0.5); fy = 0.5 + 0.4 * math.cos(seed) * (p - 0.5)
+    x0 = int((iw - cw) * fx); y0 = int((ih - ch) * fy)
+    return cv2.resize(im[y0:y0 + ch, x0:x0 + cw], (w, h), interpolation=cv2.INTER_LINEAR)
+
+def card_bg(bg, style):
+    """shadow + frame for the photo card, drawn once into the scene background."""
+    x, y, w, h = CARD; pad = int(12 * S)
+    sh = np.zeros((H // 4, W // 4), np.float32)
+    cv2.rectangle(sh, ((x - pad) // 4, (y - pad + int(16 * S)) // 4), ((x + w + pad) // 4, (y + h + pad + int(16 * S)) // 4), 1.0, -1)
+    sh = cv2.resize(cv2.GaussianBlur(sh, (0, 0), 6), (W, H))[:, :, None] * 0.55
+    out = (bg.astype(np.float32) * (1 - sh)).astype(np.uint8)
+    frame_col = (235, 232, 225) if style != "dark" else (70, 22, 24)
+    cv2.rectangle(out, (x - pad, y - pad), (x + w + pad, y + h + pad), frame_col, -1, lineType=cv2.LINE_AA)
+    return out
+
+def mascot_imgs(size):
+    """Flashy, the channel's original mascot: a smiling pink brain with a lightning bolt. Returns (eyes open, eyes closed) RGBA."""
+    outs = []
+    for closed in (False, True):
+        k = 4; Z = size * k
+        im = Image.new("RGBA", (Z, int(Z * 1.15)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        cx, cy = Z // 2, int(Z * 0.62); body = (255, 128, 172, 255); dark_ = (214, 78, 130, 255)
+        for ox, oy, r in ((-0.26, -0.08, 0.26), (0.26, -0.08, 0.26), (-0.12, -0.2, 0.25), (0.12, -0.2, 0.25), (0, 0.06, 0.34), (-0.3, 0.1, 0.2), (0.3, 0.1, 0.2)):
+            rr = r * Z; d.ellipse([cx + ox * Z - rr, cy + oy * Z - rr, cx + ox * Z + rr, cy + oy * Z + rr], fill=body)
+        for ox, oy, r, a0, a1 in ((-0.22, -0.2, 0.13, 200, 340), (0.18, -0.24, 0.12, 190, 330), (-0.32, 0.05, 0.1, 250, 30), (0.3, 0.02, 0.1, 150, 290), (0, -0.32, 0.09, 20, 160)):
+            rr = r * Z; d.arc([cx + ox * Z - rr, cy + oy * Z - rr, cx + ox * Z + rr, cy + oy * Z + rr], a0, a1, fill=dark_, width=int(0.022 * Z))
+        for ex in (-0.12, 0.12):
+            x0 = cx + ex * Z; y0 = cy + 0.02 * Z; rw, rh = 0.075 * Z, 0.09 * Z
+            if closed:
+                d.arc([x0 - rw, y0 - rh * 0.3, x0 + rw, y0 + rh * 0.9], 200, 340, fill=(40, 20, 40, 255), width=int(0.02 * Z))
+            else:
+                d.ellipse([x0 - rw, y0 - rh, x0 + rw, y0 + rh], fill=(255, 255, 255, 255), outline=(40, 20, 40, 255), width=int(0.01 * Z))
+                pr = 0.038 * Z; d.ellipse([x0 - pr + 0.01 * Z, y0 - pr + 0.015 * Z, x0 + pr + 0.01 * Z, y0 + pr + 0.015 * Z], fill=(30, 20, 40, 255))
+                d.ellipse([x0 - pr * 0.3 + 0.02 * Z, y0 - pr * 0.6, x0 + pr * 0.3 + 0.02 * Z, y0], fill=(255, 255, 255, 255))
+        d.arc([cx - 0.11 * Z, cy + 0.06 * Z, cx + 0.11 * Z, cy + 0.24 * Z], 20, 160, fill=(90, 20, 50, 255), width=int(0.025 * Z))
+        bx, by = cx + 0.3 * Z, int(Z * 0.05)
+        bolt = [(0.0, 0.0), (-0.12, 0.2), (-0.03, 0.2), (-0.1, 0.38), (0.1, 0.14), (0.01, 0.14), (0.08, 0.0)]
+        d.polygon([(bx + px * Z, by + py * Z) for px, py in bolt], fill=(255, 214, 10, 255), outline=(150, 100, 0, 255), width=int(0.01 * Z))
+        im = im.resize((size, int(size * 1.15)), Image.LANCZOS)
+        outs.append(np.array(im))
+    return outs
+MASCOT = mascot_imgs(int(230 * S))
+MASCOT_S = mascot_imgs(int(150 * S))
+
+def mascot(frame, x, y, t, big=False):
+    m = (MASCOT if big else MASCOT_S)[1 if (t % 3.1) < 0.12 else 0]
+    bob = int(math.sin(t * 3.2) * 8 * S)
+    blit(frame, m, x, y + bob, alpha=min(1, t / 0.3), scale=max(0.05, ease_back(t / 0.45)))
 
 CUR = {"style": "neon"}
 def words(frame, block, t, start, per):
@@ -478,7 +609,18 @@ def words(frame, block, t, start, per):
 
 def draw(sc, L, bg, t, gt):
     f = bg.copy(); T = ST(sc); col = T["acc"]; CUR["style"] = T["name"]
+    p_ = t / max(sc["dur"], 0.1)
+    if sc.get("img") and not VERT:
+        kb = kenburns(load_img(sc["img"], W, H, T["name"] == "dark"), W, H, p_, hash(sc["img"]) % 7)
+        f = cv2.addWeighted(kb, 0.42 if T["name"] != "paper" else 0.3, f, 0.58 if T["name"] != "paper" else 0.7, 0)
+        if T["name"] == "paper": f = cv2.addWeighted(f, 0.55, np.full_like(f, 245), 0.45, 0)
     particles(f, gt, sc["color"], T["name"])
+    if sc.get("img") and VERT:
+        x, y, w, h = CARD
+        kb = kenburns(load_img(sc["img"], w, h, T["name"] == "dark"), w, h, p_, hash(sc["img"]) % 7)
+        a = min(1.0, t / 0.25)
+        roi = f[y:y + h, x:x + w]
+        f[y:y + h, x:x + w] = cv2.addWeighted(kb, a, roi, 1 - a, 0) if a < 1 else kb
     tw = t / sc.get("pace", 1.0)
     if sc["kind"] == "hook":
         s = ease_back(t / 0.45)
@@ -522,9 +664,21 @@ def draw(sc, L, bg, t, gt):
         words(f, L["a"], t, 0.1, 0.1)
         words(f, L["b"], t, 0.4, 0.12)
     else:
-        words(f, L["a"], t, 0.1, 0.1)
-        words(f, L["b"], t, 1.0, 0.1)
+        mascot(f, (W - MASCOT[0].shape[1]) // 2, L["my"], t, big=True)
+        words(f, L["a"], t, 0.3, 0.1)
+        words(f, L["b"], t, 1.1, 0.1)
         words(f, L["c"], t, 1.7, 0.1)
+        words(f, L["d"], t, 2.2, 0.06)
+        words(f, L["e"], t, 2.6, 0.08)
+    if sc["kind"] == "hook":
+        mw = MASCOT_S[0].shape[1]
+        if sc.get("img") and VERT:
+            mascot(f, CARD[0] + CARD[2] - mw + int(30 * S), CARD[1] + CARD[3] - MASCOT_S[0].shape[0] // 2, max(0, t - 0.6))
+        else:
+            mascot(f, W - mw - int(40 * S), H - MASCOT_S[0].shape[0] - int(60 * S), max(0, t - 0.6))
+    if t < 0.25 and T["name"] != "paper":
+        z = 1 + 0.05 * (1 - ease_out(t / 0.25))
+        M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, z); f = cv2.warpAffine(f, M, (W, H), borderMode=cv2.BORDER_REFLECT)
     if T["name"] == "dark":
         ph = (gt * 0.9) % 7.0
         if 3.0 < ph < 3.12 or 3.2 < ph < 3.26: f = cv2.convertScaleAbs(f, alpha=0.62)
@@ -544,6 +698,7 @@ for si, sc in enumerate(SCENES):
     if ONLY is not None and si != int(ONLY) and not STILLS:
         files.append(f"{OUT}/scene{si}.mp4"); gt0 += sc["dur"]; continue
     bg = background(sc["color"], sc.get("style", "neon")); L = build(sc)
+    if sc.get("img") and VERT: bg = card_bg(bg, sc.get("style", "neon"))
     if STILLS:
         for frac in (0.95,):
             t = sc["dur"] * frac
