@@ -76,6 +76,12 @@ def render(lang):
         print(r.stdout[-400:], r.stderr[-2000:], flush=True)
         return j, r.returncode
 
+    if os.environ.get("SHARD"):
+        k, n = map(int, os.environ["SHARD"].split("/"))
+        order = [j for j in jobs if j[1] == "compil"] + [j for j in jobs if j[1] != "compil"]
+        shards = [[order[0]]] + [[] for _ in range(n - 1)]
+        for i, j in enumerate(order[1:]): shards[1 + i % (n - 1)].append(j)
+        jobs = shards[k]
     if os.environ.get("LIMIT"):
         keep = int(os.environ["LIMIT"]); jobs = [j for j in jobs if j[0] in (0, 1, 2)][:keep]
     results = list(ThreadPoolExecutor(int(os.environ.get("JOBS", "2"))).map(run, sorted(jobs, key=lambda j: j[1] != "compil")))
@@ -87,13 +93,20 @@ def render(lang):
         manifest.append(dict(order=n, kind=kind, idx=idx, voice=voice, file=os.path.relpath(path, ROOT),
                              **(meta(lang, kind, idx) if not os.environ.get("LIMIT") else {})))
     if not os.environ.get("LIMIT"):
-        json.dump(manifest, open(os.path.join(out, "manifest.json"), "w"), ensure_ascii=False, indent=1)
+        name = "manifest.json" if not os.environ.get("SHARD") else f"manifest_part{os.environ['SHARD'].split('/')[0]}.json"
+        json.dump(manifest, open(os.path.join(out, name), "w"), ensure_ascii=False, indent=1)
 
 
 def queue():
     old = os.path.join(ROOT, "queue.json")
     if os.path.exists(old):
         os.replace(old, os.path.join(ROOT, "queue_old.json"))
+    for lang in ("fr", "en"):
+        d = os.path.join(ROOT, "videos2", lang); parts = sorted(f for f in os.listdir(d) if f.startswith("manifest_part"))
+        if parts:
+            merged = sorted(sum((json.load(open(os.path.join(d, f))) for f in parts), []), key=lambda m: m["order"])
+            json.dump(merged, open(os.path.join(d, "manifest.json"), "w"), ensure_ascii=False, indent=1)
+            for f in parts: os.remove(os.path.join(d, f))
     items = []
     for n in range(len(ORDER)):
         for lang in ("fr", "en"):

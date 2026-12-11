@@ -116,6 +116,25 @@ def synth(text, path):
     if mode == "dummy":
         sec = 0.36 * len(text.split()) + 0.3
         a = np.zeros(int(24000 * sec), np.float32)
+    elif LANG == "fr" and os.environ.get("FR_TTS") == "chatterbox":
+        import torchaudio
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        if "cb" not in _PIPES: _PIPES["cb"] = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+        m = _PIPES["cb"]
+        ref = os.environ.get("FR_REF_MALE") if VOICE == "male" else os.environ.get("FR_REF_FEMALE")
+        pitch = float(os.environ.get("FR_PITCH_MALE" if VOICE == "male" else "FR_PITCH_FEMALE", "1.0"))
+        parts = [p for p in re.split(r"(?<=[.!?])\s+", text) if p.strip()]
+        a = []
+        for ptxt in parts:
+            wav = m.generate(ptxt, language_id="fr", audio_prompt_path=ref) if ref else m.generate(ptxt, language_id="fr")
+            raw = path + ".cb.wav"; torchaudio.save(raw, wav, m.sr)
+            af = ["-af", f"rubberband=pitch={pitch}"] if abs(pitch - 1) > 1e-3 else []
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, *af, "-ar", "24000", "-ac", "1", raw + ".24.wav"], check=True)
+            with wave.open(raw + ".24.wav") as wf: seg = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float32) / 32767
+            nz = np.where(np.abs(seg) > 0.01)[0]
+            if len(nz): seg = seg[max(0, nz[0] - 1200):nz[-1] + 2400]
+            a.append(seg); a.append(np.zeros(int(24000 * 0.18), np.float32))
+        a = np.concatenate(a) if a else np.zeros(2400, np.float32)
     elif LANG == "fr" and VOICE == "male":
         from piper import PiperVoice
         if "piper" not in _PIPES:

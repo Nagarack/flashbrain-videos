@@ -1,0 +1,52 @@
+name: Render French videos (Chatterbox, sharded)
+on:
+  workflow_dispatch:
+    inputs:
+      pitch_female:
+        default: "0.92"
+      pitch_male:
+        default: "0.92"
+      male_ref:
+        description: "pierre = clone a male French reference voice for male slots; none = same voice as female"
+        default: "pierre"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: gen
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng rubberband-cli
+      - run: pip install chatterbox-tts piper-tts opencv-python-headless pillow numpy
+      - name: Male reference voice
+        if: inputs.male_ref == 'pierre'
+        run: |
+          mkdir -p gen/models
+          curl -sSfL -o gen/models/fr_FR-upmc-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx
+          curl -sSfL -o gen/models/fr_FR-upmc-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx.json
+          python -c "
+          import wave
+          from piper import PiperVoice, SynthesisConfig
+          v=PiperVoice.load('gen/models/fr_FR-upmc-medium.onnx')
+          with wave.open('gen/models/ref_pierre.wav','wb') as wf: v.synthesize_wav('Bonjour à tous, aujourd’hui je vais vous raconter des histoires vraies et surprenantes, que très peu de gens connaissent. Restez bien jusqu’à la fin.', wf, syn_config=SynthesisConfig(speaker_id=1))"
+          echo "FR_REF_MALE=$PWD/gen/models/ref_pierre.wav" >> $GITHUB_ENV
+      - run: python gen/build.py render fr
+        env:
+          FR_TTS: chatterbox
+          FR_PITCH_FEMALE: ${{ inputs.pitch_female }}
+          FR_PITCH_MALE: ${{ inputs.pitch_male }}
+          SHARD: ${{ matrix.shard }}/5
+          JOBS: "2"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: videos-fr-${{ matrix.shard }}
+          path: videos2/fr
+          retention-days: 7
