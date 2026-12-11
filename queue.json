@@ -136,6 +136,48 @@
    }
   },
   {
+   "file": "videos2/fr/04-compil0.mp4",
+   "account": "178788",
+   "channel": "Flash Brain France (FR)",
+   "publish_time_paris": "18:30",
+   "status": "pending",
+   "params": {
+    "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/04-compil0.mp4",
+    "title": "80 faits surprenants que 99 % des gens ignorent",
+    "description": "80 faits incroyables sur les animaux, l'espace, le corps humain, l'histoire, la science et bien plus. Combien en connaissais-tu ? Dis-le en commentaire !\nAbonne-toi pour plus de culture générale.\n\nChapitres :\n0:00 Introduction\n0:07 Sur les animaux\n1:14 Sur l'espace\n2:23 Sur ton corps\n3:37 Sur l'histoire\n4:49 Sur la nourriture\n5:47 Sur les océans\n6:49 De science\n7:59 De géographie\n9:35 Sur la technologie\n10:45 Sur les animaux (bis)\n\nVoix off : voix de synthèse.\n#lesavaistu #culturegenerale #faitsurprenant",
+    "tags": [
+     "faits surprenants",
+     "le savais-tu",
+     "culture générale",
+     "compilation"
+    ],
+    "category_id": "27",
+    "made_for_kids": false,
+    "privacy_status": "private"
+   }
+  },
+  {
+   "file": "videos2/en/04-compil0.mp4",
+   "account": "178769",
+   "channel": "Flash Brain Eng (EN)",
+   "publish_time_paris": "20:00",
+   "status": "pending",
+   "params": {
+    "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/en/04-compil0.mp4",
+    "title": "80 Surprising Facts 99% of People Don't Know",
+    "description": "80 mind-blowing facts about animals, space, the human body, history, science and more. How many did you already know? Tell me in the comments!\nSubscribe for more fun facts.\n\nChapters:\n0:00 Intro\n0:05 About animals\n0:59 About space\n2:04 About your body\n3:04 About history\n4:11 About food\n5:01 About the ocean\n5:58 About science\n7:01 About geography\n8:09 About technology\n9:15 About animals (part 2)\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+    "tags": [
+     "fun facts",
+     "did you know",
+     "facts",
+     "compilation"
+    ],
+    "category_id": "27",
+    "made_for_kids": false,
+    "privacy_status": "private"
+   }
+  },
+  {
    "file": "videos3/fr/02-mystery0.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
@@ -265,48 +307,6 @@
      "creepy facts",
      "scary facts",
      "creepy"
-    ],
-    "category_id": "27",
-    "made_for_kids": false,
-    "privacy_status": "private"
-   }
-  },
-  {
-   "file": "videos2/fr/04-compil0.mp4",
-   "account": "178788",
-   "channel": "Flash Brain France (FR)",
-   "publish_time_paris": "18:30",
-   "status": "pending",
-   "params": {
-    "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/04-compil0.mp4",
-    "title": "80 faits surprenants que 99 % des gens ignorent",
-    "description": "80 faits incroyables sur les animaux, l'espace, le corps humain, l'histoire, la science et bien plus. Combien en connaissais-tu ? Dis-le en commentaire !\nAbonne-toi pour plus de culture générale.\n\nChapitres :\n0:00 Introduction\n0:07 Sur les animaux\n1:14 Sur l'espace\n2:23 Sur ton corps\n3:37 Sur l'histoire\n4:49 Sur la nourriture\n5:47 Sur les océans\n6:49 De science\n7:59 De géographie\n9:35 Sur la technologie\n10:45 Sur les animaux (bis)\n\nVoix off : voix de synthèse.\n#lesavaistu #culturegenerale #faitsurprenant",
-    "tags": [
-     "faits surprenants",
-     "le savais-tu",
-     "culture générale",
-     "compilation"
-    ],
-    "category_id": "27",
-    "made_for_kids": false,
-    "privacy_status": "private"
-   }
-  },
-  {
-   "file": "videos2/en/04-compil0.mp4",
-   "account": "178769",
-   "channel": "Flash Brain Eng (EN)",
-   "publish_time_paris": "20:00",
-   "status": "pending",
-   "params": {
-    "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/en/04-compil0.mp4",
-    "title": "80 Surprising Facts 99% of People Don't Know",
-    "description": "80 mind-blowing facts about animals, space, the human body, history, science and more. How many did you already know? Tell me in the comments!\nSubscribe for more fun facts.\n\nChapters:\n0:00 Intro\n0:05 About animals\n0:59 About space\n2:04 About your body\n3:04 About history\n4:11 About food\n5:01 About the ocean\n5:58 About science\n7:01 About geography\n8:09 About technology\n9:15 About animals (part 2)\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
-    "tags": [
-     "fun facts",
-     "did you know",
-     "facts",
-     "compilation"
     ],
     "category_id": "27",
     "made_for_kids": false,
@@ -621,6 +621,52 @@
      "creepy facts",
      "scary facts",
      "creepy"
+    ],
+    "category_id": "27",
+    "made_for_kids": false,
+    "privacy_status": "private"
+   }
+  },
+  {
+   "file": "videos3/fr/21-ccompil0.mp4",
+   "account": "178788",
+   "channel": "Flash Brain France (FR)",
+   "publish_time_paris": "18:30",
+   "status": "pending",
+   "params": {
+    "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/21-ccompil0.mp4",
+    "title": "80 faits flippants qui vont te donner des frissons 😱",
+    "description": "80 faits réels et flippants : abysses, parasites, espace, lieux interdits, sommeil, médecine d'autrefois... Lequel t'a le plus fait flipper ? Dis-le en commentaire !\n\nChapitres :\n0:00 Introduction\n0:06 Faits flippants sur les abysses\n1:20 Faits flippants sur ton corps\n2:27 Faits flippants sur les parasites\n3:37 Faits flippants sur l'espace\n4:46 Faits flippants sur les animaux\n5:54 Faits flippants sur des lieux réels\n7:08 Faits flippants sur le sommeil\n8:18 Faits flippants sur la médecine d'autrefois\n9:24 Faits flippants sur la nature\n10:44 Faits flippants sur des phénomènes étranges\n\nVoix off : voix de synthèse.\n#lesavaistu #culturegenerale #faitsurprenant",
+    "tags": [
+     "faits surprenants",
+     "le savais-tu",
+     "culture générale",
+     "faits flippants",
+     "frissons",
+     "compilation"
+    ],
+    "category_id": "27",
+    "made_for_kids": false,
+    "privacy_status": "private"
+   }
+  },
+  {
+   "file": "videos3/en/21-ccompil0.mp4",
+   "account": "178769",
+   "channel": "Flash Brain Eng (EN)",
+   "publish_time_paris": "20:00",
+   "status": "pending",
+   "params": {
+    "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/21-ccompil0.mp4",
+    "title": "80 Creepy Facts That Will Give You Chills 😱",
+    "description": "80 real and creepy facts: the deep ocean, parasites, space, forbidden places, sleep, old medicine... Which one creeped you out the most? Tell me in the comments!\n\nChapters:\n0:00 Intro\n0:05 Creepy facts about the deep ocean\n1:24 Creepy facts about your body\n2:32 Creepy facts about parasites\n3:44 Creepy facts about space\n4:52 Creepy facts about animals\n6:02 Creepy facts about real places\n7:19 Creepy facts about sleep\n8:26 Creepy facts about old medicine\n9:36 Creepy facts about nature\n10:50 Creepy facts about strange phenomena\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+    "tags": [
+     "fun facts",
+     "did you know",
+     "facts",
+     "creepy facts",
+     "scary facts",
+     "compilation"
     ],
     "category_id": "27",
     "made_for_kids": false,
@@ -1203,6 +1249,52 @@
      "true or false",
      "myths",
      "quiz"
+    ],
+    "category_id": "27",
+    "made_for_kids": false,
+    "privacy_status": "private"
+   }
+  },
+  {
+   "file": "videos3/fr/22-mcompil0.mp4",
+   "account": "178788",
+   "channel": "Flash Brain France (FR)",
+   "publish_time_paris": "18:30",
+   "status": "pending",
+   "params": {
+    "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/22-mcompil0.mp4",
+    "title": "10 mystères que personne n'a jamais résolus 🔍",
+    "description": "Col Diatlov, Mary Celeste, signal Wow!, manuscrit de Voynich, D.B. Cooper... 10 mystères réels toujours sans réponse. Et toi, tu as une théorie ?\n\nChapitres :\n0:00 Introduction\n0:05 Le mystère du col Diatlov\n0:51 Le navire fantôme Mary Celeste\n1:36 Le signal Wow!\n2:23 Le livre que personne ne peut lire\n3:09 L'homme qui a sauté d'un avion avec la rançon\n3:59 La colonie qui a disparu\n4:45 Les gardiens du phare disparus\n5:28 L'homme de la plage et son code\n6:10 Le piratage télé jamais résolu\n6:55 Les lumières de Hessdalen\n\nVoix off : voix de synthèse.\n#lesavaistu #culturegenerale #faitsurprenant",
+    "tags": [
+     "faits surprenants",
+     "le savais-tu",
+     "culture générale",
+     "mystère",
+     "mystères non résolus",
+     "compilation"
+    ],
+    "category_id": "27",
+    "made_for_kids": false,
+    "privacy_status": "private"
+   }
+  },
+  {
+   "file": "videos3/en/22-mcompil0.mp4",
+   "account": "178769",
+   "channel": "Flash Brain Eng (EN)",
+   "publish_time_paris": "20:00",
+   "status": "pending",
+   "params": {
+    "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/22-mcompil0.mp4",
+    "title": "10 Mysteries No One Has Ever Solved 🔍",
+    "description": "Dyatlov Pass, the Mary Celeste, the Wow! signal, the Voynich manuscript, D.B. Cooper... 10 real mysteries still unanswered. What's your theory?\n\nChapters:\n0:00 Intro\n0:06 The Dyatlov pass mystery\n0:53 The ghost ship Mary Celeste\n1:38 The Wow! signal\n2:27 The book no one can read\n3:11 The man who jumped from a plane with the ransom\n4:01 The colony that vanished\n4:49 The lighthouse keepers who vanished\n5:30 The man on the beach and his code\n6:12 The tv hijacking that was never solved\n6:58 The Hessdalen lights\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts",
+    "tags": [
+     "fun facts",
+     "did you know",
+     "facts",
+     "mystery",
+     "unsolved mysteries",
+     "compilation"
     ],
     "category_id": "27",
     "made_for_kids": false,
