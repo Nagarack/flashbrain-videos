@@ -1,0 +1,110 @@
+"""Plan, render and queue the voiced video batch.
+
+  python gen/build.py render LANG      -> renders every video of LANG into videos2/LANG/ and writes videos2/LANG/manifest.json
+  python gen/build.py queue            -> builds queue.json from both manifests (old queue kept in queue_old.json)
+"""
+import json, os, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+F = json.load(open(os.path.join(HERE, "formats.json")))
+ACCOUNT = {"fr": "178788", "en": "178769"}
+CHANNEL = {"fr": "Flash Brain France (FR)", "en": "Flash Brain Eng (EN)"}
+TIME = {"fr": "18:30", "en": "20:00"}
+# publication order for each channel: lists, true-or-false and stories interleaved, compilation 4th
+ORDER = [("list", 0), ("vf", 0), ("story", 0), ("compil", 0), ("list", 1), ("vf", 1), ("list", 2), ("story", 1), ("list", 3), ("vf", 2),
+         ("list", 4), ("story", 2), ("list", 5), ("vf", 3), ("list", 6), ("story", 3), ("list", 7), ("vf", 4), ("list", 8), ("story", 4), ("list", 9)]
+
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from names import nice
+
+
+def meta(lang, kind, idx):
+    lists = json.load(open(os.path.join(HERE, f"lists_{lang}.json")))
+    fr = lang == "fr"
+    tags_base = ["faits surprenants", "le savais-tu", "culture générale"] if fr else ["fun facts", "did you know", "facts"]
+    tail = ("\n\nVoix off : voix de synthèse.\n#lesavaistu #culturegenerale #faitsurprenant" if fr
+            else "\n\nVoice-over: synthetic voice.\n#didyouknow #funfacts #facts")
+    if kind == "list":
+        s = lists[idx]; th = s["theme"].replace(" (2)", "").lower()
+        title = (f"8 faits {th} que 99 % des gens ignorent" + (" (partie 2)" if "(2)" in s["theme"] else "") if fr
+                 else f"8 facts {th} 99% of people don't know" + (" (part 2)" if "(2)" in s["theme"] else ""))
+        desc = ("Lequel t'a le plus surpris ? Dis-le en commentaire 👇\nAbonne-toi pour un nouveau fait surprenant chaque jour !" if fr
+                else "Which one surprised you most? Tell me in the comments 👇\nSubscribe for a new mind-blowing fact every day!")
+        tags = tags_base + [th.replace("sur ", "").replace("de ", "").replace("about ", "")]
+    elif kind == "vf":
+        v = F["vf"][lang][idx]; th = v["theme"].replace(" (2)", "").lower()
+        p2 = (" (partie 2)" if fr else " (part 2)") if "(2)" in v["theme"] else ""
+        title = f"Vrai ou faux : {th}{p2} 🤔 Tu fais combien ?" if fr else f"True or false: {th}{p2} 🤔 How many can you get?"
+        desc = ("5 idées reçues et vérités surprenantes. Dis-moi ton score en commentaire 👇" if fr
+                else "5 myths and surprising truths. Tell me your score in the comments 👇")
+        tags = tags_base + (["vrai ou faux", "idées reçues", "quiz"] if fr else ["true or false", "myths", "quiz"])
+    elif kind == "story":
+        v = F["story"][lang][idx]
+        title = nice(v["title"])
+        desc = ("Une histoire vraie incroyable, racontée en une minute. Tu la connaissais ? 👇" if fr
+                else "An incredible true story, told in one minute. Did you know it? 👇")
+        tags = tags_base + (["histoire vraie", "histoire"] if fr else ["true story", "history"])
+    else:
+        lists_desc = open(os.path.join(HERE, f"compil_{lang}.txt")).read().strip()
+        durs = json.load(open(os.path.join(ROOT, "videos2", lang, f"04-compil0.mp4.durs.json")))
+        ch = ["0:00 Intro" if not fr else "0:00 Introduction"]
+        for ci, s in enumerate(lists):
+            t = sum(durs[:1 + 9 * ci]); th = s["theme"].replace(" (2)", " (bis)" if fr else " (part 2)").lower()
+            ch.append(f"{int(t // 60)}:{int(t % 60):02d} {th[:1].upper() + th[1:]}")
+        lists_desc += ("\n\nChapitres :\n" if fr else "\n\nChapters:\n") + "\n".join(ch)
+        return dict(title="80 faits surprenants que 99 % des gens ignorent" if fr else "80 Surprising Facts 99% of People Don't Know",
+                    description=lists_desc + tail, tags=tags_base + ["compilation"])
+    if kind != "compil":
+        title = (title + " #shorts")[:100]
+    return dict(title=title, description=desc + tail, tags=tags)
+
+
+def render(lang):
+    out = os.path.join(ROOT, "videos2", lang); os.makedirs(out, exist_ok=True)
+    jobs = []
+    for n, (kind, idx) in enumerate(ORDER):
+        voice = "male" if n % 2 == 0 else "female"
+        name = f"{n + 1:02d}-{kind}{idx}.mp4"
+        jobs.append((n, kind, idx, voice, os.path.join(out, name)))
+
+    def run(j):
+        n, kind, idx, voice, path = j
+        r = subprocess.run([sys.executable, os.path.join(HERE, "render.py"), lang, kind, str(idx), voice, path], capture_output=True, text=True)
+        print(r.stdout[-400:], r.stderr[-2000:], flush=True)
+        return j, r.returncode
+
+    if os.environ.get("LIMIT"):
+        keep = int(os.environ["LIMIT"]); jobs = [j for j in jobs if j[0] in (0, 1, 2)][:keep]
+    results = list(ThreadPoolExecutor(int(os.environ.get("JOBS", "2"))).map(run, sorted(jobs, key=lambda j: j[1] != "compil")))
+    manifest = []
+    for (n, kind, idx, voice, path), rc in sorted(results):
+        if rc != 0 or not os.path.exists(path):
+            raise SystemExit(f"render failed: {lang} {kind} {idx}")
+        subprocess.run(["rm", "-rf", path + ".parts"])
+        manifest.append(dict(order=n, kind=kind, idx=idx, voice=voice, file=os.path.relpath(path, ROOT),
+                             **(meta(lang, kind, idx) if not os.environ.get("LIMIT") else {})))
+    if not os.environ.get("LIMIT"):
+        json.dump(manifest, open(os.path.join(out, "manifest.json"), "w"), ensure_ascii=False, indent=1)
+
+
+def queue():
+    old = os.path.join(ROOT, "queue.json")
+    if os.path.exists(old):
+        os.replace(old, os.path.join(ROOT, "queue_old.json"))
+    items = []
+    for n in range(len(ORDER)):
+        for lang in ("fr", "en"):
+            m = json.load(open(os.path.join(ROOT, "videos2", lang, "manifest.json")))[n]
+            items.append(dict(file=m["file"], account=ACCOUNT[lang], channel=CHANNEL[lang], publish_time_paris=TIME[lang], status="pending",
+                              params=dict(video_url="https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/" + m["file"],
+                                          title=m["title"], description=m["description"], tags=m["tags"], category_id="27",
+                                          made_for_kids=False, privacy_status="private")))
+    json.dump(dict(done=[], queue=items), open(old, "w"), ensure_ascii=False, indent=1)
+    print(len(items), "videos queued")
+
+
+if __name__ == "__main__":
+    render(sys.argv[2]) if sys.argv[1] == "render" else queue()

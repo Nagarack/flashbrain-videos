@@ -1,0 +1,156 @@
+{
+ "vf": {
+  "fr": [
+   {"slug": "vf-animaux", "theme": "LES ANIMAUX", "color": [255,196,0], "items": [
+    ["Les poissons rouges ont une mémoire de 3 secondes.", false, "Ils peuvent se souvenir de choses pendant des mois."],
+    ["Les chauves-souris sont aveugles.", false, "Elles voient, et beaucoup chassent aussi grâce à l'écholocation."],
+    ["Les ours polaires ont la peau noire.", true, "Sous leur fourrure, leur peau noire absorbe la chaleur du soleil."],
+    ["Les autruches cachent leur tête dans le sable.", false, "C'est un mythe : elles se couchent au sol pour se faire discrètes."],
+    ["Seuls les moustiques femelles piquent.", true, "Elles ont besoin de sang pour produire leurs œufs."]]},
+   {"slug": "vf-corps", "theme": "TON CORPS", "color": [255,90,90], "items": [
+    ["On n'utilise que 10 % de notre cerveau.", false, "On utilise tout notre cerveau, simplement pas toutes les zones en même temps."],
+    ["Chaque zone de la langue détecte un goût différent.", false, "Toute la langue perçoit tous les goûts."],
+    ["Le sang est bleu dans les veines.", false, "Il est toujours rouge, plus foncé quand il manque d'oxygène."],
+    ["Les humains ont plus de cinq sens.", true, "L'équilibre ou la sensation de chaleur sont aussi des sens."],
+    ["Ton squelette se renouvelle complètement en une dizaine d'années.", true, "Tes os sont détruits et reconstruits en permanence."]]},
+   {"slug": "vf-nature", "theme": "LA NATURE", "color": [80,210,140], "items": [
+    ["Les bananes poussent sur des arbres.", false, "Le bananier est en fait une herbe géante."],
+    ["Il y a plus d'arbres sur Terre que d'étoiles dans la Voie lactée.", true, "Environ 3 000 milliards d'arbres, contre quelques centaines de milliards d'étoiles."],
+    ["La tomate est un fruit.", true, "Pour les botanistes, elle contient des graines : c'est un fruit."],
+    ["Les caméléons changent de couleur surtout pour se camoufler.", false, "Ils le font surtout pour communiquer et réguler leur température."],
+    ["La foudre ne tombe jamais deux fois au même endroit.", false, "L'Empire State Building est frappé plus de vingt fois par an."]]},
+   {"slug": "vf-espace", "theme": "L'ESPACE", "color": [120,140,255], "items": [
+    ["On peut voir la Grande Muraille de Chine depuis l'espace à l'œil nu.", false, "Elle est bien trop étroite pour être vue à l'œil nu depuis l'orbite."],
+    ["Le Soleil est jaune.", false, "Vue de l'espace, sa lumière est blanche."],
+    ["Il fait plus chaud sur Vénus que sur Mercure.", true, "Son atmosphère épaisse piège la chaleur : environ 465 °C."],
+    ["On peut faire brûler un diamant.", true, "C'est du carbone : à très haute température, il brûle."],
+    ["Le verre est un liquide qui coule très lentement.", false, "C'est un solide. Les vieux vitraux étaient simplement fabriqués irréguliers."]]},
+   {"slug": "vf-mix", "theme": "LES ANIMAUX (2)", "color": [255,80,160], "items": [
+    ["Les chats retombent toujours sur leurs pattes.", false, "Ils ont un très bon réflexe, mais ils peuvent quand même se blesser."],
+    ["Les taureaux détestent la couleur rouge.", false, "Ils voient mal le rouge : c'est le mouvement de la cape qui les excite."],
+    ["Les pieuvres ont trois cœurs.", true, "Deux pour les branchies, un pour le reste du corps."],
+    ["Les koalas ont des empreintes digitales presque comme les nôtres.", true, "Elles sont si proches qu'on pourrait les confondre."],
+    ["Le cœur d'une crevette se trouve dans sa tête.", true, "Il est logé dans la partie avant de son corps."]]}
+  ],
+  "en": [
+   {"slug": "vf-animaux", "theme": "ANIMALS", "color": [255,196,0], "items": [
+    ["Goldfish have a 3-second memory.", false, "They can remember things for months."],
+    ["Bats are blind.", false, "They can see, and many also hunt using echolocation."],
+    ["Polar bears have black skin.", true, "Under their fur, black skin soaks up the sun's heat."],
+    ["Ostriches bury their heads in the sand.", false, "It's a myth: they lie flat on the ground to hide."],
+    ["Only female mosquitoes bite.", true, "They need blood to produce their eggs."]]},
+   {"slug": "vf-corps", "theme": "YOUR BODY", "color": [255,90,90], "items": [
+    ["We only use 10% of our brain.", false, "We use all of it, just not every part at the same time."],
+    ["Each part of your tongue tastes something different.", false, "Your whole tongue can detect every taste."],
+    ["Blood is blue inside your veins.", false, "It's always red, just darker when it's low on oxygen."],
+    ["Humans have more than five senses.", true, "Balance and feeling heat are senses too."],
+    ["Your skeleton completely renews itself in about ten years.", true, "Your bones are constantly broken down and rebuilt."]]},
+   {"slug": "vf-nature", "theme": "NATURE", "color": [80,210,140], "items": [
+    ["Bananas grow on trees.", false, "The banana plant is actually a giant herb."],
+    ["There are more trees on Earth than stars in the Milky Way.", true, "About 3 trillion trees, versus a few hundred billion stars."],
+    ["A tomato is a fruit.", true, "To botanists, it holds seeds, so it's a fruit."],
+    ["Chameleons change color mainly to camouflage.", false, "They mostly do it to communicate and control their temperature."],
+    ["Lightning never strikes the same place twice.", false, "The Empire State Building gets hit more than twenty times a year."]]},
+   {"slug": "vf-espace", "theme": "SPACE", "color": [120,140,255], "items": [
+    ["You can see the Great Wall of China from space with the naked eye.", false, "It's far too narrow to see with the naked eye from orbit."],
+    ["The Sun is yellow.", false, "Seen from space, its light is white."],
+    ["Venus is hotter than Mercury.", true, "Its thick atmosphere traps heat: around 465 °C."],
+    ["You can set a diamond on fire.", true, "It's carbon: at very high temperatures, it burns."],
+    ["Glass is a liquid that flows very slowly.", false, "It's a solid. Old windows were simply made uneven."]]},
+   {"slug": "vf-mix", "theme": "ANIMALS (2)", "color": [255,80,160], "items": [
+    ["Cats always land on their feet.", false, "They have a great reflex, but they can still get hurt."],
+    ["Bulls hate the color red.", false, "They barely see red: it's the cape's movement that sets them off."],
+    ["Octopuses have three hearts.", true, "Two for the gills, one for the rest of the body."],
+    ["Koalas have fingerprints almost like ours.", true, "They're so close they could be mistaken for human ones."],
+    ["A shrimp's heart is in its head.", true, "It sits in the front part of its body."]]}
+  ]
+ },
+ "story": {
+  "fr": [
+   {"slug": "histoire-guerre", "title": "LA GUERRE LA PLUS COURTE DE L'HISTOIRE", "color": [230,170,90], "lines": [
+    "Le 27 août 1896, une guerre éclate entre le Royaume-Uni et Zanzibar.",
+    "Deux jours plus tôt, le sultan de Zanzibar est mort.",
+    "Son cousin Khalid prend le pouvoir, sans l'accord des Britanniques.",
+    "Ils lui lancent un ultimatum : quitter le palais avant 9 heures.",
+    "Khalid refuse. À 9 heures, les navires britanniques ouvrent le feu.",
+    "Moins de 45 minutes plus tard, le palais est en ruines et le drapeau tombe.",
+    "Khalid s'enfuit au consulat allemand.",
+    "C'est la guerre la plus courte jamais enregistrée."]},
+   {"slug": "histoire-penicilline", "title": "LA DÉCOUVERTE PAR ERREUR QUI A SAUVÉ DES MILLIONS DE VIES", "color": [80,210,140], "lines": [
+    "En 1928, le biologiste Alexander Fleming part en vacances.",
+    "Il laisse traîner des boîtes de culture de bactéries dans son laboratoire.",
+    "À son retour, l'une d'elles est envahie par une moisissure.",
+    "Mais autour de cette moisissure, les bactéries ont disparu.",
+    "Fleming vient de découvrir la pénicilline, le premier antibiotique.",
+    "Produite en masse dans les années 1940, elle a sauvé des millions de vies.",
+    "Tout ça grâce à un labo mal rangé."]},
+   {"slug": "histoire-joconde", "title": "LE VOL QUI A RENDU LA JOCONDE CÉLÈBRE", "color": [255,120,60], "lines": [
+    "En août 1911, la Joconde disparaît du Louvre.",
+    "Le voleur, Vincenzo Peruggia, avait travaillé au musée.",
+    "Il s'est caché dans le Louvre, puis il est reparti avec le tableau sous sa blouse.",
+    "Pendant plus de deux ans, personne ne sait où elle est.",
+    "Les journaux du monde entier en parlent tous les jours.",
+    "En 1913, Peruggia est arrêté à Florence en essayant de la vendre.",
+    "Ce vol a fait de la Joconde le tableau le plus célèbre du monde."]},
+   {"slug": "histoire-microondes", "title": "LE MICRO-ONDES EST NÉ D'UNE BARRE CHOCOLATÉE", "color": [255,214,10], "lines": [
+    "En 1945, l'ingénieur Percy Spencer travaille sur des radars.",
+    "Un jour, il remarque que la barre chocolatée dans sa poche a fondu.",
+    "Il essaie alors avec du maïs : le pop-corn éclate partout.",
+    "Les ondes de son radar chauffent les aliments.",
+    "En 1947, le premier four à micro-ondes est vendu.",
+    "Il est presque aussi grand qu'un homme et pèse plus de 300 kilos.",
+    "Aujourd'hui, il tient sur un plan de travail."]},
+   {"slug": "histoire-apollo13", "title": "LE RETOUR MIRACULEUX D'APOLLO 13", "color": [120,140,255], "lines": [
+    "Avril 1970, trois astronautes partent vers la Lune à bord d'Apollo 13.",
+    "Après deux jours de voyage, un réservoir d'oxygène explose.",
+    "« Houston, nous avons eu un problème. »",
+    "Impossible d'aller sur la Lune : il faut survivre et rentrer.",
+    "Les astronautes se réfugient dans le petit module lunaire.",
+    "Avec du ruban adhésif et des pochettes de plan de vol, ils bricolent un filtre à air.",
+    "Le 17 avril, ils amerrissent sains et saufs dans le Pacifique."]}
+  ],
+  "en": [
+   {"slug": "histoire-guerre", "title": "THE SHORTEST WAR IN HISTORY", "color": [230,170,90], "lines": [
+    "On August 27, 1896, a war breaks out between Britain and Zanzibar.",
+    "Two days earlier, the Sultan of Zanzibar had died.",
+    "His cousin Khalid takes power without British approval.",
+    "The British give him an ultimatum: leave the palace by 9 a.m.",
+    "Khalid refuses. At 9 o'clock, British warships open fire.",
+    "Less than 45 minutes later, the palace is in ruins and the flag comes down.",
+    "Khalid flees to the German consulate.",
+    "It's the shortest war ever recorded."]},
+   {"slug": "histoire-penicilline", "title": "THE ACCIDENT THAT SAVED MILLIONS OF LIVES", "color": [80,210,140], "lines": [
+    "In 1928, biologist Alexander Fleming goes on vacation.",
+    "He leaves dishes of bacteria lying around his lab.",
+    "When he returns, one of them is covered in mold.",
+    "But all around that mold, the bacteria have vanished.",
+    "Fleming has just discovered penicillin, the first antibiotic.",
+    "Mass-produced in the 1940s, it went on to save millions of lives.",
+    "All thanks to a messy lab."]},
+   {"slug": "histoire-joconde", "title": "THE THEFT THAT MADE THE MONA LISA FAMOUS", "color": [255,120,60], "lines": [
+    "In August 1911, the Mona Lisa vanishes from the Louvre.",
+    "The thief, Vincenzo Peruggia, had once worked at the museum.",
+    "He hid inside the Louvre, then walked out with the painting under his smock.",
+    "For more than two years, nobody knows where it is.",
+    "Newspapers around the world talk about it every day.",
+    "In 1913, Peruggia is caught in Florence trying to sell it.",
+    "That theft turned the Mona Lisa into the most famous painting in the world."]},
+   {"slug": "histoire-microondes", "title": "THE MICROWAVE WAS BORN FROM A CANDY BAR", "color": [255,214,10], "lines": [
+    "In 1945, engineer Percy Spencer is working on radar equipment.",
+    "One day, he notices the candy bar in his pocket has melted.",
+    "So he tries corn kernels: popcorn bursts everywhere.",
+    "The waves from his radar are heating the food.",
+    "In 1947, the first microwave oven goes on sale.",
+    "It's almost as tall as a man and weighs over 300 kilos.",
+    "Today, it fits on a kitchen counter."]},
+   {"slug": "histoire-apollo13", "title": "THE MIRACLE RETURN OF APOLLO 13", "color": [120,140,255], "lines": [
+    "April 1970: three astronauts head for the Moon aboard Apollo 13.",
+    "Two days into the trip, an oxygen tank explodes.",
+    "\"Houston, we've had a problem.\"",
+    "Landing on the Moon is out. Now they just have to survive and get home.",
+    "The astronauts take shelter in the tiny lunar module.",
+    "With duct tape and flight plan covers, they rig up an air filter.",
+    "On April 17, they splash down safely in the Pacific."]}
+  ]
+ }
+}

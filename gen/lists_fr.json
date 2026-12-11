@@ -1,0 +1,512 @@
+[
+ {
+  "slug": "01-animaux",
+  "theme": "SUR LES ANIMAUX",
+  "color": [
+   255,
+   196,
+   0
+  ],
+  "facts": [
+   [
+    "LES FLAMANTS ROSES",
+    "naissent gris",
+    "leur couleur vient des crevettes et des algues qu'ils mangent"
+   ],
+   [
+    "LES LOUTRES DE MER",
+    "se tiennent par la patte pour dormir",
+    "pour ne pas dériver chacune de son côté"
+   ],
+   [
+    "LE KOALA",
+    "dort jusqu'à 20 heures par jour",
+    "l'eucalyptus lui apporte très peu d'énergie"
+   ],
+   [
+    "LA GIRAFE",
+    "a autant de vertèbres dans le cou que toi",
+    "sept, comme presque tous les mammifères"
+   ],
+   [
+    "LES ÉLÉPHANTS",
+    "ne peuvent pas sauter",
+    "leurs pattes ne sont pas faites pour décoller du sol"
+   ],
+   [
+    "LES HIBOUX",
+    "ne peuvent pas bouger leurs yeux",
+    "alors ils tournent la tête jusqu'à 270°"
+   ],
+   [
+    "CHAQUE ZÈBRE",
+    "a des rayures uniques",
+    "comme une empreinte digitale"
+   ],
+   [
+    "LE COLIBRI",
+    "est le seul oiseau qui peut voler en arrière",
+    "ses ailes battent jusqu'à 80 fois par seconde"
+   ]
+  ]
+ },
+ {
+  "slug": "02-espace",
+  "theme": "SUR L'ESPACE",
+  "color": [
+   120,
+   140,
+   255
+  ],
+  "facts": [
+   [
+    "LA LUNE",
+    "s'éloigne de la Terre",
+    "d'environ 3,8 cm chaque année"
+   ],
+   [
+    "DANS L'ESPACE",
+    "les astronautes grandissent jusqu'à 5 cm",
+    "sans gravité, leur colonne vertébrale s'étire"
+   ],
+   [
+    "SUR MARS",
+    "les couchers de soleil sont bleus",
+    "à cause de la poussière fine de son atmosphère"
+   ],
+   [
+    "LE SOLEIL",
+    "pèse 99,8 % de tout le système solaire",
+    "toutes les planètes réunies ne font presque rien"
+   ],
+   [
+    "SATURNE",
+    "pourrait flotter sur l'eau",
+    "elle est moins dense que l'eau"
+   ],
+   [
+    "DANS L'ESPACE",
+    "il n'y a aucun son",
+    "pas d'air pour transporter les vibrations"
+   ],
+   [
+    "LE MONT OLYMPE SUR MARS",
+    "est environ 2,5 fois plus haut que l'Everest",
+    "environ 22 km de haut"
+   ],
+   [
+    "UNE CUILLÈRE D'ÉTOILE À NEUTRONS",
+    "pèserait des milliards de tonnes",
+    "c'est la matière la plus dense qu'on connaisse"
+   ]
+  ]
+ },
+ {
+  "slug": "03-corps-humain",
+  "theme": "SUR TON CORPS",
+  "color": [
+   255,
+   90,
+   90
+  ],
+  "facts": [
+   [
+    "TES YEUX",
+    "clignent plus de 10 000 fois par jour",
+    "environ 15 à 20 fois par minute"
+   ],
+   [
+    "TON CŒUR",
+    "bat environ 100 000 fois par jour",
+    "soit plus de 2 milliards de fois dans une vie"
+   ],
+   [
+    "LES BÉBÉS",
+    "naissent sans rotules en os",
+    "elles sont en cartilage et durcissent en grandissant"
+   ],
+   [
+    "TON CERVEAU",
+    "consomme 20 % de ton énergie",
+    "alors qu'il ne pèse que 2 % de ton corps"
+   ],
+   [
+    "UN BÉBÉ",
+    "a environ 300 os",
+    "un adulte n'en a plus que 206, certains fusionnent"
+   ],
+   [
+    "TES EMPREINTES DIGITALES",
+    "sont uniques",
+    "même les vrais jumeaux n'ont pas les mêmes"
+   ],
+   [
+    "TON INTESTIN GRÊLE",
+    "mesure environ 6 mètres",
+    "replié dans ton ventre"
+   ],
+   [
+    "TON ESTOMAC",
+    "renouvelle sa paroi en quelques jours",
+    "sinon son acide finirait par le digérer"
+   ]
+  ]
+ },
+ {
+  "slug": "04-histoire",
+  "theme": "SUR L'HISTOIRE",
+  "color": [
+   230,
+   170,
+   90
+  ],
+  "facts": [
+   [
+    "NAPOLÉON",
+    "n'était pas petit",
+    "il mesurait environ 1,69 m, la moyenne de son époque"
+   ],
+   [
+    "LA GUERRE LA PLUS COURTE",
+    "a duré moins de 45 minutes",
+    "entre le Royaume-Uni et Zanzibar, en 1896"
+   ],
+   [
+    "L'UNIVERSITÉ D'OXFORD",
+    "est plus ancienne que l'Empire aztèque",
+    "on y enseignait déjà vers 1096"
+   ],
+   [
+    "LES MAMMOUTHS",
+    "vivaient encore quand les pyramides ont été construites",
+    "sur une île isolée de l'Arctique"
+   ],
+   [
+    "LES VIKINGS",
+    "n'avaient pas de cornes sur leurs casques",
+    "c'est une invention du XIXe siècle"
+   ],
+   [
+    "LA TOUR EIFFEL",
+    "devait être démontée après 20 ans",
+    "elle a été sauvée par ses antennes radio"
+   ],
+   [
+    "LES ROMAINS",
+    "lavaient leurs vêtements avec de l'urine",
+    "grâce à l'ammoniac qu'elle contient"
+   ],
+   [
+    "CLÉOPÂTRE",
+    "a vécu plus près de l'iPhone que des pyramides",
+    "la grande pyramide avait déjà près de 2 500 ans à sa naissance"
+   ]
+  ]
+ },
+ {
+  "slug": "05-nourriture",
+  "theme": "SUR LA NOURRITURE",
+  "color": [
+   255,
+   120,
+   60
+  ],
+  "facts": [
+   [
+    "LES CAROTTES",
+    "n'étaient pas orange à l'origine",
+    "elles étaient violettes ou jaunes"
+   ],
+   [
+    "LES CACAHUÈTES",
+    "ne sont pas des noix",
+    "ce sont des légumineuses, comme les lentilles"
+   ],
+   [
+    "LE KETCHUP",
+    "était vendu comme médicament",
+    "aux États-Unis, dans les années 1830"
+   ],
+   [
+    "LE PIMENT",
+    "ne brûle pas vraiment ta bouche",
+    "la capsaïcine trompe tes capteurs de chaleur"
+   ],
+   [
+    "LES POMMES",
+    "flottent dans l'eau",
+    "elles contiennent environ 25 % d'air"
+   ],
+   [
+    "LE CHOCOLAT",
+    "est toxique pour les chiens",
+    "à cause de la théobromine"
+   ],
+   [
+    "LE CONCOMBRE",
+    "est composé à environ 95 % d'eau",
+    "c'est l'un des aliments les plus riches en eau"
+   ],
+   [
+    "LES FRAISES",
+    "ne sont pas des baies",
+    "mais les bananes, si"
+   ]
+  ]
+ },
+ {
+  "slug": "06-oceans",
+  "theme": "SUR LES OCÉANS",
+  "color": [
+   0,
+   190,
+   230
+  ],
+  "facts": [
+   [
+    "LES HIPPOCAMPES",
+    "c'est le mâle qui porte les bébés",
+    "dans une poche sur son ventre"
+   ],
+   [
+    "LES MÉDUSES",
+    "existent depuis plus de 500 millions d'années",
+    "bien avant les dinosaures"
+   ],
+   [
+    "LA FOSSE DES MARIANNES",
+    "est plus profonde que l'Everest est haut",
+    "près de 11 000 mètres sous la surface"
+   ],
+   [
+    "LA BALEINE BLEUE",
+    "est le plus grand animal ayant jamais existé",
+    "plus grande que n'importe quel dinosaure"
+   ],
+   [
+    "LES REQUINS",
+    "existaient avant les arbres",
+    "depuis plus de 400 millions d'années"
+   ],
+   [
+    "LES ÉTOILES DE MER",
+    "n'ont pas de cerveau",
+    "et peuvent faire repousser leurs bras"
+   ],
+   [
+    "L'OCÉAN",
+    "produit au moins la moitié de l'oxygène",
+    "grâce au plancton microscopique"
+   ],
+   [
+    "LES TROIS QUARTS DES FONDS MARINS",
+    "n'ont jamais été cartographiés en détail",
+    "on connaît mieux la surface de Mars"
+   ]
+  ]
+ },
+ {
+  "slug": "07-science",
+  "theme": "DE SCIENCE",
+  "color": [
+   150,
+   230,
+   80
+  ],
+  "facts": [
+   [
+    "LA LUMIÈRE DU SOLEIL",
+    "met environ 8 minutes à nous atteindre",
+    "tu vois donc le Soleil tel qu'il était avant"
+   ],
+   [
+    "LE SON",
+    "va environ 4 fois plus vite dans l'eau",
+    "que dans l'air"
+   ],
+   [
+    "L'ADN D'UNE SEULE CELLULE",
+    "mesure environ 2 mètres une fois déroulé",
+    "et il tient dans un noyau microscopique"
+   ],
+   [
+    "UN ÉCLAIR",
+    "est environ 5 fois plus chaud que la surface du Soleil",
+    "autour de 30 000 °C"
+   ],
+   [
+    "L'EAU",
+    "peut bouillir et geler en même temps",
+    "au point triple, à très basse pression"
+   ],
+   [
+    "LES DIAMANTS",
+    "sont faits de carbone",
+    "comme la mine de ton crayon"
+   ],
+   [
+    "LA TERRE",
+    "tourne à environ 1 670 km/h",
+    "à l'équateur, sans que tu le sentes"
+   ],
+   [
+    "UNE GOUTTE D'EAU",
+    "contient plus de molécules que la Voie lactée n'a d'étoiles",
+    "environ mille milliards de milliards"
+   ]
+  ]
+ },
+ {
+  "slug": "08-geographie",
+  "theme": "DE GÉOGRAPHIE",
+  "color": [
+   80,
+   210,
+   140
+  ],
+  "facts": [
+   [
+    "LE SAHARA",
+    "était vert il y a environ 10 000 ans",
+    "avec des lacs, des girafes et des hippopotames"
+   ],
+   [
+    "L'AUSTRALIE",
+    "est plus large que la Lune",
+    "environ 4 000 km contre 3 474 km"
+   ],
+   [
+    "LE CANADA",
+    "possède environ 60 % des lacs de la planète",
+    "plus que tous les autres pays réunis"
+   ],
+   [
+    "LA RUSSIE",
+    "a une surface plus grande que Pluton",
+    "17,1 millions de km² contre 16,7 pour Pluton"
+   ],
+   [
+    "LE LAC BAÏKAL",
+    "contient environ 20 % de l'eau douce des lacs",
+    "c'est le lac le plus profond du monde"
+   ],
+   [
+    "L'ALASKA",
+    "est l'État le plus à l'ouest et le plus à l'est",
+    "ses îles traversent le 180e méridien"
+   ],
+   [
+    "L'ANTARCTIQUE",
+    "est le plus grand désert du monde",
+    "il n'y pleut presque jamais"
+   ],
+   [
+    "LA FRANCE",
+    "est le pays qui a le plus de fuseaux horaires",
+    "12, grâce à ses territoires d'outre-mer"
+   ]
+  ]
+ },
+ {
+  "slug": "09-technologie",
+  "theme": "SUR LA TECHNOLOGIE",
+  "color": [
+   170,
+   110,
+   255
+  ],
+  "facts": [
+   [
+    "LA PREMIÈRE SOURIS D'ORDINATEUR",
+    "était en bois",
+    "inventée par Douglas Engelbart en 1964"
+   ],
+   [
+    "LE PREMIER SITE WEB",
+    "est toujours en ligne",
+    "créé au CERN en 1991"
+   ],
+   [
+    "LE PREMIER APPAREIL PHOTO NUMÉRIQUE",
+    "pesait près de 4 kg",
+    "et mettait 23 secondes pour une photo"
+   ],
+   [
+    "LA PREMIÈRE PHOTO DE L'HISTOIRE",
+    "a demandé des heures de pose",
+    "prise par Nicéphore Niépce vers 1827"
+   ],
+   [
+    "LE PREMIER SMS",
+    "disait « Merry Christmas »",
+    "envoyé en décembre 1992"
+   ],
+   [
+    "LE PREMIER DISQUE DUR",
+    "pesait près d'une tonne",
+    "pour moins de 5 Mo de stockage, en 1956"
+   ],
+   [
+    "LE PREMIER ORDINATEUR ÉLECTRONIQUE",
+    "pesait environ 27 tonnes",
+    "l'ENIAC, en 1946"
+   ],
+   [
+    "TON SMARTPHONE",
+    "est plus puissant que les ordinateurs d'Apollo 11",
+    "ceux qui ont envoyé l'homme sur la Lune"
+   ]
+  ]
+ },
+ {
+  "slug": "10-animaux-2",
+  "theme": "SUR LES ANIMAUX (2)",
+  "color": [
+   255,
+   80,
+   160
+  ],
+  "facts": [
+   [
+    "LES PAPILLONS",
+    "goûtent avec leurs pattes",
+    "ils ont des capteurs de goût sous les pieds"
+   ],
+   [
+    "LES CHATS",
+    "ne sentent pas le goût sucré",
+    "il leur manque le récepteur nécessaire"
+   ],
+   [
+    "LES ABEILLES",
+    "dansent pour se parler",
+    "leur danse indique où trouver des fleurs"
+   ],
+   [
+    "LES DAUPHINS",
+    "dorment avec la moitié du cerveau",
+    "l'autre moitié reste éveillée pour respirer"
+   ],
+   [
+    "LES ESCARGOTS",
+    "ont des milliers de dents",
+    "minuscules, sur une langue râpeuse"
+   ],
+   [
+    "LES CHIENS",
+    "ont un odorat des milliers de fois plus fin que le nôtre",
+    "ils peuvent détecter certaines maladies"
+   ],
+   [
+    "CERTAINS PERROQUETS",
+    "peuvent vivre plus de 80 ans",
+    "plus longtemps que beaucoup d'humains"
+   ],
+   [
+    "LES CORBEAUX",
+    "reconnaissent les visages humains",
+    "et peuvent garder rancune pendant des années"
+   ]
+  ]
+ }
+]

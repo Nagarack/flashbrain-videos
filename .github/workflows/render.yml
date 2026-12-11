@@ -1,0 +1,62 @@
+name: Render voiced videos
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Test run: render only this many videos per language (empty = full batch)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency: render
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [fr, en]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: gen
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+      - run: pip install "kokoro>=0.9.4" "misaki[en]" soundfile piper-tts opencv-python-headless pillow numpy
+      - name: French male voice (Piper)
+        if: matrix.lang == 'fr'
+        run: |
+          mkdir -p gen/models
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/tom/medium
+          curl -sSfL -o gen/models/fr_FR-tom-medium.onnx $base/fr_FR-tom-medium.onnx
+          curl -sSfL -o gen/models/fr_FR-tom-medium.onnx.json $base/fr_FR-tom-medium.onnx.json
+      - run: python gen/build.py render ${{ matrix.lang }}
+        env:
+          JOBS: "3"
+          LIMIT: ${{ inputs.limit }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ matrix.lang }}
+          path: videos2/${{ matrix.lang }}
+          retention-days: 7
+  commit:
+    needs: render
+    if: ${{ inputs.limit == '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - run: |
+          mkdir -p videos2/fr videos2/en
+          cp dl/videos-fr/* videos2/fr/ && cp dl/videos-en/* videos2/en/
+          python gen/build.py queue
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos2 queue.json queue_old.json
+          git commit -m "Add voiced video batch and new upload queue"
+          git push

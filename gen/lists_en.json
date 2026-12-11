@@ -1,0 +1,512 @@
+[
+ {
+  "slug": "01-animaux",
+  "theme": "ABOUT ANIMALS",
+  "color": [
+   255,
+   196,
+   0
+  ],
+  "facts": [
+   [
+    "FLAMINGOS",
+    "are born grey",
+    "their pink comes from the shrimp and algae they eat"
+   ],
+   [
+    "SEA OTTERS",
+    "hold hands while they sleep",
+    "so they don't drift apart"
+   ],
+   [
+    "KOALAS",
+    "sleep up to 20 hours a day",
+    "eucalyptus gives them very little energy"
+   ],
+   [
+    "GIRAFFES",
+    "have as many neck bones as you",
+    "seven, like almost every mammal"
+   ],
+   [
+    "ELEPHANTS",
+    "can't jump",
+    "their legs aren't built to leave the ground"
+   ],
+   [
+    "OWLS",
+    "can't move their eyes",
+    "so they turn their heads up to 270°"
+   ],
+   [
+    "EVERY ZEBRA",
+    "has unique stripes",
+    "just like a fingerprint"
+   ],
+   [
+    "HUMMINGBIRDS",
+    "are the only birds that can fly backwards",
+    "some beat their wings 80 times a second"
+   ]
+  ]
+ },
+ {
+  "slug": "02-espace",
+  "theme": "ABOUT SPACE",
+  "color": [
+   120,
+   140,
+   255
+  ],
+  "facts": [
+   [
+    "THE MOON",
+    "is drifting away from Earth",
+    "about 3.8 cm (1.5 in) every year"
+   ],
+   [
+    "IN SPACE",
+    "astronauts grow up to 5 cm (2 in) taller",
+    "without gravity, their spine stretches out"
+   ],
+   [
+    "ON MARS",
+    "sunsets are blue",
+    "because of the fine dust in its atmosphere"
+   ],
+   [
+    "THE SUN",
+    "holds 99.8% of the solar system's mass",
+    "all the planets together are almost nothing"
+   ],
+   [
+    "SATURN",
+    "could float on water",
+    "it's less dense than water"
+   ],
+   [
+    "IN SPACE",
+    "there is no sound at all",
+    "there's no air to carry the vibrations"
+   ],
+   [
+    "OLYMPUS MONS ON MARS",
+    "is about 2.5 times taller than Everest",
+    "around 22 km (14 miles) high"
+   ],
+   [
+    "A TEASPOON OF NEUTRON STAR",
+    "would weigh billions of tons",
+    "the densest matter we know of"
+   ]
+  ]
+ },
+ {
+  "slug": "03-corps-humain",
+  "theme": "ABOUT YOUR BODY",
+  "color": [
+   255,
+   90,
+   90
+  ],
+  "facts": [
+   [
+    "YOUR EYES",
+    "blink over 10,000 times a day",
+    "about 15 to 20 times a minute"
+   ],
+   [
+    "YOUR HEART",
+    "beats about 100,000 times a day",
+    "that's over 2 billion times in a lifetime"
+   ],
+   [
+    "BABIES",
+    "are born without bony kneecaps",
+    "they're cartilage and harden as they grow"
+   ],
+   [
+    "YOUR BRAIN",
+    "uses 20% of your energy",
+    "but it's only 2% of your body weight"
+   ],
+   [
+    "A BABY",
+    "has about 300 bones",
+    "adults only have 206, some fuse together"
+   ],
+   [
+    "YOUR FINGERPRINTS",
+    "are unique",
+    "even identical twins don't share them"
+   ],
+   [
+    "YOUR SMALL INTESTINE",
+    "is about 6 meters (20 ft) long",
+    "folded up inside your belly"
+   ],
+   [
+    "YOUR STOMACH",
+    "renews its lining every few days",
+    "or its acid would digest it"
+   ]
+  ]
+ },
+ {
+  "slug": "04-histoire",
+  "theme": "ABOUT HISTORY",
+  "color": [
+   230,
+   170,
+   90
+  ],
+  "facts": [
+   [
+    "NAPOLEON",
+    "wasn't short",
+    "he was about 1.69 m (5'7\"), average for his time"
+   ],
+   [
+    "THE SHORTEST WAR",
+    "lasted less than 45 minutes",
+    "Britain vs Zanzibar, in 1896"
+   ],
+   [
+    "OXFORD UNIVERSITY",
+    "is older than the Aztec Empire",
+    "teaching there began around 1096"
+   ],
+   [
+    "MAMMOTHS",
+    "were still alive when the pyramids were built",
+    "on a remote Arctic island"
+   ],
+   [
+    "VIKINGS",
+    "didn't have horns on their helmets",
+    "that was invented in the 19th century"
+   ],
+   [
+    "THE EIFFEL TOWER",
+    "was supposed to be taken down after 20 years",
+    "its radio antennas saved it"
+   ],
+   [
+    "ANCIENT ROMANS",
+    "washed their clothes with urine",
+    "thanks to the ammonia it contains"
+   ],
+   [
+    "CLEOPATRA",
+    "lived closer to the iPhone than to the pyramids",
+    "the Great Pyramid was nearly 2,500 years old when she was born"
+   ]
+  ]
+ },
+ {
+  "slug": "05-nourriture",
+  "theme": "ABOUT FOOD",
+  "color": [
+   255,
+   120,
+   60
+  ],
+  "facts": [
+   [
+    "CARROTS",
+    "weren't originally orange",
+    "they were purple or yellow"
+   ],
+   [
+    "PEANUTS",
+    "aren't nuts",
+    "they're legumes, like lentils"
+   ],
+   [
+    "KETCHUP",
+    "was once sold as medicine",
+    "in the United States, in the 1830s"
+   ],
+   [
+    "CHILI PEPPERS",
+    "don't actually burn your mouth",
+    "capsaicin tricks your heat sensors"
+   ],
+   [
+    "APPLES",
+    "float in water",
+    "they're about 25% air"
+   ],
+   [
+    "CHOCOLATE",
+    "is toxic to dogs",
+    "because of a compound called theobromine"
+   ],
+   [
+    "CUCUMBERS",
+    "are about 95% water",
+    "one of the most water-rich foods there is"
+   ],
+   [
+    "STRAWBERRIES",
+    "aren't berries",
+    "but bananas are"
+   ]
+  ]
+ },
+ {
+  "slug": "06-oceans",
+  "theme": "ABOUT THE OCEAN",
+  "color": [
+   0,
+   190,
+   230
+  ],
+  "facts": [
+   [
+    "SEAHORSES",
+    "the males carry the babies",
+    "in a pouch on their belly"
+   ],
+   [
+    "JELLYFISH",
+    "have existed for over 500 million years",
+    "long before the dinosaurs"
+   ],
+   [
+    "THE MARIANA TRENCH",
+    "is deeper than Everest is tall",
+    "almost 11,000 meters below the surface"
+   ],
+   [
+    "THE BLUE WHALE",
+    "is the largest animal that ever lived",
+    "bigger than any dinosaur"
+   ],
+   [
+    "SHARKS",
+    "existed before trees",
+    "for over 400 million years"
+   ],
+   [
+    "STARFISH",
+    "have no brain",
+    "and can regrow their arms"
+   ],
+   [
+    "THE OCEAN",
+    "produces at least half of Earth's oxygen",
+    "thanks to microscopic plankton"
+   ],
+   [
+    "THREE QUARTERS OF THE SEAFLOOR",
+    "has never been mapped in detail",
+    "we know the surface of Mars better"
+   ]
+  ]
+ },
+ {
+  "slug": "07-science",
+  "theme": "ABOUT SCIENCE",
+  "color": [
+   150,
+   230,
+   80
+  ],
+  "facts": [
+   [
+    "SUNLIGHT",
+    "takes about 8 minutes to reach us",
+    "so you see the Sun as it was in the past"
+   ],
+   [
+    "SOUND",
+    "travels about 4 times faster in water",
+    "than in air"
+   ],
+   [
+    "THE DNA IN ONE CELL",
+    "is about 2 meters long when unwound",
+    "yet it fits inside a microscopic nucleus"
+   ],
+   [
+    "LIGHTNING",
+    "is about 5 times hotter than the Sun's surface",
+    "around 30,000 °C"
+   ],
+   [
+    "WATER",
+    "can boil and freeze at the same time",
+    "at its triple point, at very low pressure"
+   ],
+   [
+    "DIAMONDS",
+    "are made of carbon",
+    "just like your pencil lead"
+   ],
+   [
+    "THE EARTH",
+    "spins at about 1,670 km/h (1,000 mph)",
+    "at the equator, and you can't feel it"
+   ],
+   [
+    "ONE DROP OF WATER",
+    "has more molecules than the Milky Way has stars",
+    "around a sextillion of them"
+   ]
+  ]
+ },
+ {
+  "slug": "08-geographie",
+  "theme": "ABOUT GEOGRAPHY",
+  "color": [
+   80,
+   210,
+   140
+  ],
+  "facts": [
+   [
+    "THE SAHARA",
+    "was green about 10,000 years ago",
+    "with lakes, giraffes and hippos"
+   ],
+   [
+    "AUSTRALIA",
+    "is wider than the Moon",
+    "about 4,000 km versus 3,474 km"
+   ],
+   [
+    "CANADA",
+    "has about 60% of the world's lakes",
+    "more than every other country combined"
+   ],
+   [
+    "RUSSIA",
+    "has a bigger surface area than Pluto",
+    "17.1 million km² versus 16.7 for Pluto"
+   ],
+   [
+    "LAKE BAIKAL",
+    "holds about 20% of the world's lake fresh water",
+    "it's the deepest lake on Earth"
+   ],
+   [
+    "ALASKA",
+    "is the westernmost and easternmost US state",
+    "its islands cross the 180th meridian"
+   ],
+   [
+    "ANTARCTICA",
+    "is the largest desert in the world",
+    "it almost never rains or snows there"
+   ],
+   [
+    "FRANCE",
+    "has more time zones than any other country",
+    "12, thanks to its overseas territories"
+   ]
+  ]
+ },
+ {
+  "slug": "09-technologie",
+  "theme": "ABOUT TECHNOLOGY",
+  "color": [
+   170,
+   110,
+   255
+  ],
+  "facts": [
+   [
+    "THE FIRST COMPUTER MOUSE",
+    "was made of wood",
+    "invented by Douglas Engelbart in 1964"
+   ],
+   [
+    "THE FIRST WEBSITE",
+    "is still online",
+    "created at CERN in 1991"
+   ],
+   [
+    "THE FIRST DIGITAL CAMERA",
+    "weighed almost 4 kg (8 lbs)",
+    "and took 23 seconds per photo"
+   ],
+   [
+    "THE FIRST PHOTO EVER",
+    "needed hours of exposure",
+    "taken by Nicéphore Niépce around 1827"
+   ],
+   [
+    "THE FIRST TEXT MESSAGE",
+    "said “Merry Christmas”",
+    "sent in December 1992"
+   ],
+   [
+    "THE FIRST HARD DRIVE",
+    "weighed about a ton",
+    "for less than 5 MB of storage, in 1956"
+   ],
+   [
+    "THE FIRST ELECTRONIC COMPUTER",
+    "weighed about 27 tons",
+    "the ENIAC, in 1946"
+   ],
+   [
+    "YOUR SMARTPHONE",
+    "is more powerful than Apollo 11's computers",
+    "the ones that put humans on the Moon"
+   ]
+  ]
+ },
+ {
+  "slug": "10-animaux-2",
+  "theme": "ABOUT ANIMALS (2)",
+  "color": [
+   255,
+   80,
+   160
+  ],
+  "facts": [
+   [
+    "BUTTERFLIES",
+    "taste with their feet",
+    "they have taste sensors on their legs"
+   ],
+   [
+    "CATS",
+    "can't taste sweetness",
+    "they lack the receptor for it"
+   ],
+   [
+    "HONEYBEES",
+    "dance to talk to each other",
+    "the dance shows where to find flowers"
+   ],
+   [
+    "DOLPHINS",
+    "sleep with half their brain",
+    "the other half stays awake to breathe"
+   ],
+   [
+    "SNAILS",
+    "have thousands of teeth",
+    "tiny ones, on a rough tongue"
+   ],
+   [
+    "DOGS",
+    "have a sense of smell thousands of times better than ours",
+    "some can even detect diseases"
+   ],
+   [
+    "SOME PARROTS",
+    "can live over 80 years",
+    "longer than many humans"
+   ],
+   [
+    "CROWS",
+    "recognize human faces",
+    "and can hold grudges for years"
+   ]
+  ]
+ }
+]

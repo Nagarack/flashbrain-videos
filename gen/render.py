@@ -1,0 +1,477 @@
+"""Flash Brain video renderer: list / compilation / true-or-false / story videos with voice-over.
+
+usage: python render.py LANG KIND IDX VOICE OUT.mp4 [--stills] [--vertical|--horizontal]
+  KIND: list | compil | vf | story      VOICE: male | female      TTS engine: env TTS=auto|dummy
+"""
+import sys, os, subprocess, math, random, json, re, tempfile, wave
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LANG, KIND, IDX, VOICE, OUTFILE = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4], sys.argv[5]
+STILLS = "--stills" in sys.argv
+HORIZ = "--horizontal" in sys.argv or KIND == "compil"
+W, H = (1920, 1080) if HORIZ else (1080, 1920)
+FPS = 30
+S = min(W, H) / 1080
+VERT = H > W
+WRAP = W * (0.86 if VERT else 0.62)
+OUT = OUTFILE + ".parts"
+
+BLACK = os.path.join(HERE, "fonts", "Poppins-Bold.ttf")
+def font(px): return ImageFont.truetype(BLACK, int(px * S * (1.15 if VERT else 1)))
+
+TX = dict(fr=dict(facts="FAITS ", sub="que 99 % des gens ignorent", wait="Reste jusqu'au n°", big="FAITS SURPRENANTS", topics="10 thèmes, 80 faits",
+                  chap="CHAPITRE", q="Lequel t'a le plus surpris ?", com="Dis-le en commentaire", sub2="Abonne-toi pour la suite",
+                  vf="VRAI OU FAUX ?", true="VRAI !", false="FAUX !", score="Compte tes points !", vfq="Combien de bonnes réponses ?",
+                  story="HISTOIRE VRAIE", storyq="Tu connaissais cette histoire ?", num="Numéro", sub3="Abonne-toi pour plus d'histoires vraies"),
+          en=dict(facts="FACTS ", sub="99% of people don't know", wait="Wait for #", big="SURPRISING FACTS", topics="10 topics, 80 facts",
+                  chap="CHAPTER", q="Which one surprised you most?", com="Tell me in the comments", sub2="Subscribe for more",
+                  vf="TRUE OR FALSE?", true="TRUE!", false="FALSE!", score="Keep score!", vfq="How many did you get right?",
+                  story="TRUE STORY", storyq="Did you know this story?", num="Number", sub3="Subscribe for more true stories"))[LANG]
+PAL = [(255,214,10),(255,120,60),(90,160,255),(0,220,170),(255,80,140),(170,110,255),(150,230,80)]
+STYLES = ["neon", "paper", "pop"]
+LISTS = json.load(open(os.path.join(HERE, f"lists_{LANG}.json")))
+FORMATS = json.load(open(os.path.join(HERE, "formats.json")))
+
+from names import nice
+
+def facts_of(SER, k0=0):
+    base = tuple(SER["color"]); off = [p for p in PAL if p != base]; out = []
+    for i, (ti, bo, ki) in enumerate(SER["facts"]):
+        say = f"{TX['num']} {i + 1}. {nice(ti)} {bo}. {ki}."
+        out.append(dict(kind="fact", n=i + 1, color=off[(i + k0) % len(off)], title=ti, body=bo, kicker=ki, say=say, mind=4.0))
+    return out
+
+def outro(color, say, lines, mind=3.5):
+    return dict(kind="outro", color=color, say=say, lines=lines, mind=mind)
+
+if KIND == "list":
+    SER = LISTS[IDX]; base = tuple(SER["color"]); F = facts_of(SER, len(SER["slug"])); n = len(F)
+    th = SER["theme"].replace(" (2)", "").lower()
+    hook_say = (f"{n} faits {th} que 99 pour cent des gens ignorent. Reste jusqu'au numéro {n} !" if LANG == "fr"
+                else f"{n} facts {th} that 99 percent of people don't know. Wait for number {n}!")
+    SCENES = ([dict(kind="hook", color=base, big=str(n), line=TX["facts"] + SER["theme"], last=TX["wait"] + str(n), say=hook_say, mind=3.0)] + F +
+              [outro(base, f"{TX['q']} {TX['com']}, et abonne-toi pour la suite !" if LANG == "fr" else f"{TX['q']} {TX['com']}, and subscribe for more!",
+                     [TX["q"], TX["com"], TX["sub2"]])])
+    STYLE = STYLES[(IDX + (1 if LANG == "en" else 0)) % 3]
+    MIN_TOTAL = 62
+elif KIND == "compil":
+    SCENES = [dict(kind="hook", color=(255,196,0), big="80", line=TX["big"], last=TX["topics"], mind=4.0,
+                   say="80 faits surprenants que 99 pour cent des gens ignorent. C'est parti !" if LANG == "fr" else "80 surprising facts that 99 percent of people don't know. Let's go!")]
+    for ci, SER in enumerate(LISTS):
+        th = SER["theme"].replace(" (2)", " (BIS)" if LANG == "fr" else " (PART 2)")
+        SCENES.append(dict(kind="chapter", color=tuple(SER["color"]), num=ci + 1, theme=th, mind=2.5,
+                           say=f"{TX['chap'].capitalize()} {ci + 1} : {TX['facts'].strip().lower()} {th.lower()}."))
+        SCENES += facts_of(SER, ci)
+        for s_ in SCENES[-9:]: s_["style"] = STYLES[(ci + (1 if LANG == "en" else 0)) % 3]
+    SCENES.append(outro((0,220,170), f"{TX['q']} {TX['com']} !", [TX["q"], TX["com"], TX["sub2"]], mind=24.0))
+    STYLE = "neon"; MIN_TOTAL = 481
+elif KIND == "vf":
+    V = FORMATS["vf"][LANG][IDX]; base = tuple(V["color"]); off = [p for p in PAL if p != base]
+    SCENES = [dict(kind="hook", color=base, big=str(len(V["items"])), line=f"VRAI OU FAUX\u00a0: {V['theme']}" if LANG == "fr" else f"TRUE OR FALSE: {V['theme']}",
+                   sub="Teste ta culture générale !" if LANG == "fr" else "Test your general knowledge!",
+                   last=TX["score"], mind=3.0,
+                   say=(f"Vrai ou faux, spécial {V['theme'].replace(' (2)', '').lower()}. Compte tes points !" if LANG == "fr"
+                        else f"True or false, {V['theme'].replace(' (2)', '').lower()} edition. Keep score!"))]
+    for i, (st, ok, ex) in enumerate(V["items"]):
+        c = off[i % len(off)]
+        SCENES.append(dict(kind="vfq", n=i + 1, color=c, text=st, say=st, mind=3.0, countdown=3.0))
+        SCENES.append(dict(kind="vfa", n=i + 1, color=c, ok=ok, text=st, expl=ex, say=f"{TX['true'] if ok else TX['false']} {ex}", mind=3.0))
+    SCENES.append(outro(base, f"{TX['vfq']} {TX['com']} !", [TX["vfq"], TX["com"], TX["sub2"]]))
+    STYLE = STYLES[(IDX + 2 + (1 if LANG == "en" else 0)) % 3]; MIN_TOTAL = 62
+elif KIND == "story":
+    V = FORMATS["story"][LANG][IDX]; base = tuple(V["color"]); off = [p for p in PAL if p != base]
+    SCENES = [dict(kind="stitle", color=base, title=V["title"], say=nice(V["title"]) + ".", mind=3.5)]
+    for i, l in enumerate(V["lines"]):
+        SCENES.append(dict(kind="line", n=i + 1, of=len(V["lines"]), color=off[i % len(off)] if i % 3 == 2 else base, text=l, say=l, mind=2.5))
+    SCENES.append(outro(base, f"{TX['storyq']} {TX['sub3']} !", [TX["storyq"], TX["com"], TX["sub3"]]))
+    STYLE = STYLES[(IDX + 1 + (1 if LANG == "en" else 0)) % 3]; MIN_TOTAL = 61
+for s_ in SCENES: s_.setdefault("style", STYLE)
+
+# ---------------- voice-over ----------------
+def tts_text(t):
+    t = t.replace("\u00a0", " ").replace("«", "").replace("»", "").replace("\"", "").replace("“", "").replace("”", "")
+    t = re.sub(r"(\d) (\d{3})", r"\1\2", t); t = re.sub(r"(\d) (\d{3})", r"\1\2", t)
+    t = re.sub(r"(\d),(\d{3})", r"\1\2", t)
+    if LANG == "fr":
+        rep = [("km/h", "kilomètres heure"), ("km²", "kilomètres carrés"), ("°C", " degrés"), ("°", " degrés"), ("%", " pour cent"),
+               (" cm", " centimètres"), (" km", " kilomètres"), (" kg", " kilos"), (" Mo", " mégaoctets"), ("XIXe", "dix-neuvième"),
+               ("n°", "numéro "), ("180e", "180ème"), (" m ", " mètres "), ("1,69 m", "1 mètre 69"), ("2,5", "2 virgule 5"), ("3,8", "3 virgule 8"),
+               ("99,8", "99 virgule 8"), ("17,1", "17 virgule 1"), ("16,7", "16 virgule 7")]
+    else:
+        rep = [("km/h", "kilometers per hour"), ("km²", "square kilometers"), ("°C", " degrees Celsius"), ("°", " degrees"), ("%", " percent"),
+               ("(1.5 in)", ", or 1.5 inches,"), ("(2 in)", ", or 2 inches,"), ("(20 ft)", ", or 20 feet,"), ("(14 miles)", ", or 14 miles,"),
+               ("(8 lbs)", ", or 8 pounds,"), ("(1,000 mph)", ", or 1000 miles per hour,"), ("(1000 mph)", ", or 1000 miles per hour,"),
+               ("(5'7)", ", or five foot seven,"), (" cm", " centimeters"), (" km", " kilometers"), (" kg", " kilograms"), (" MB", " megabytes"),
+               ("#", "number "), ("a.m.", "a m"), (" m ", " meters "), ("1.69 m", "1.69 meters")]
+    for a, b in rep: t = t.replace(a, b)
+    t = t.replace("(", ", ").replace(")", ",").replace(" ,", ",")
+    return re.sub(r"\s+", " ", t).strip()
+
+_PIPES = {}
+def synth(text, path):
+    """Write a mono 24 kHz wav for text; returns seconds."""
+    mode = os.environ.get("TTS", "auto")
+    if mode == "dummy":
+        sec = 0.36 * len(text.split()) + 0.3
+        a = np.zeros(int(24000 * sec), np.float32)
+    elif LANG == "fr" and VOICE == "male":
+        from piper import PiperVoice
+        if "piper" not in _PIPES:
+            _PIPES["piper"] = PiperVoice.load(os.environ.get("PIPER_FR_MALE", os.path.join(HERE, "models", "fr_FR-tom-medium.onnx")))
+        v = _PIPES["piper"]; tmp = path + ".raw.wav"
+        with wave.open(tmp, "wb") as wf:
+            if hasattr(v, "synthesize_wav"):
+                from piper import SynthesisConfig
+                v.synthesize_wav(text, wf, syn_config=SynthesisConfig(length_scale=0.92))
+            else:
+                v.synthesize(text, wf, length_scale=0.92)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-ar", "24000", "-ac", "1", path], check=True)
+        with wave.open(path) as wf: return wf.getnframes() / 24000
+    else:
+        from kokoro import KPipeline
+        code = "f" if LANG == "fr" else "a"
+        if code not in _PIPES: _PIPES[code] = KPipeline(lang_code=code)
+        voice = "ff_siwis" if LANG == "fr" else {"male": "am_michael", "female": "af_heart"}[VOICE]
+        chunks = [np.asarray(a, np.float32) for _, _, a in _PIPES[code](text, voice=voice, speed=1.08 if LANG == "en" else 1.02)]
+        a = np.concatenate(chunks) if chunks else np.zeros(2400, np.float32)
+    a = np.clip(a, -1, 1)
+    with wave.open(path, "wb") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(24000); wf.writeframes((a * 32767).astype(np.int16).tobytes())
+    return len(a) / 24000
+
+os.makedirs(OUT, exist_ok=True)
+PAD = {"hook": 0.6, "fact": 0.7, "chapter": 0.4, "vfq": 0.3, "vfa": 0.8, "stitle": 0.7, "line": 0.5, "outro": 1.0}
+for si, sc in enumerate(SCENES):
+    sc["vpath"] = f"{OUT}/v{si}.wav"; sc["vlen"] = synth(tts_text(sc["say"]), sc["vpath"])
+    sc["dur"] = round(max(sc["mind"], 0.15 + sc["vlen"] + PAD[sc["kind"]] + sc.get("countdown", 0)), 2)
+    if sc["kind"] in ("fact", "line", "vfa", "vfq", "hook", "stitle"):
+        sc["pace"] = max(0.8, min(3.0, (sc["vlen"] * 0.8) / {"fact": 2.4, "line": 1.6, "vfa": 1.4, "vfq": 1.4, "hook": 2.2, "stitle": 1.6}[sc["kind"]]))
+tot = sum(s["dur"] for s in SCENES)
+if tot < MIN_TOTAL:
+    body = [s for s in SCENES if s["kind"] in ("fact", "line", "vfa")] or SCENES
+    for s in body: s["dur"] = round(s["dur"] + (MIN_TOTAL - tot) / len(body), 2)
+TOTAL = sum(s["dur"] for s in SCENES)
+
+def ease_out(t): t = max(0, min(1, t)); return 1 - (1 - t) ** 3
+def ease_back(t):
+    t = max(0, min(1, t)); c = 1.7
+    return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2
+
+def text_img(txt, f, fill, stroke=0):
+    box = f.getbbox(txt, stroke_width=stroke)
+    w, h = box[2] - box[0] + 8, f.getmetrics()[0] + f.getmetrics()[1] + 8
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.text((4 - box[0], 4), txt, font=f, fill=fill, stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
+    return np.array(im)
+
+def wrap(words, f, maxw):
+    lines, cur = [], []
+    for w in words:
+        test = " ".join(cur + [w])
+        if cur and f.getlength(test) > maxw:
+            lines.append(cur); cur = [w]
+        else:
+            cur.append(w)
+    if cur: lines.append(cur)
+    return lines
+
+class Block:
+    """Words laid out centered, each pre-rendered; appear one by one."""
+    def __init__(self, text, f, fill, y, maxw, stroke=0):
+        self.items = []
+        sp = f.getlength(" ")
+        lh = int(f.size * 1.18)
+        lines = wrap(text.split(" "), f, maxw)
+        for li, line in enumerate(lines):
+            imgs = [text_img(w, f, fill, stroke) for w in line]
+            tw = sum(i.shape[1] - 8 for i in imgs) + sp * (len(imgs) - 1)
+            x = (W - tw) / 2
+            for im in imgs:
+                self.items.append((im, int(x) - 4, int(y + li * lh)))
+                x += im.shape[1] - 8 + sp
+        self.height = len(lines) * lh
+
+def blit(frame, im, x, y, alpha=1.0, scale=1.0):
+    if alpha <= 0.01: return
+    if scale != 1.0:
+        h0, w0 = im.shape[:2]
+        nw, nh = max(1, int(w0 * scale)), max(1, int(h0 * scale))
+        im = cv2.resize(im, (nw, nh), interpolation=cv2.INTER_LINEAR)
+        x += (w0 - nw) // 2; y += (h0 - nh) // 2
+    h, w = im.shape[:2]
+    x0, y0 = max(0, x), max(0, y); x1, y1 = min(W, x + w), min(H, y + h)
+    if x1 <= x0 or y1 <= y0: return
+    src = im[y0 - y:y1 - y, x0 - x:x1 - x]
+    a = (src[:, :, 3:4].astype(np.uint16) * int(alpha * 256)) >> 8
+    dst = frame[y0:y1, x0:x1]
+    dst[:] = ((src[:, :, :3].astype(np.uint16) * a + dst.astype(np.uint16) * (255 - a)) // 255).astype(np.uint8)
+
+DEEP = [(38,20,96),(122,22,64),(8,72,92),(96,34,12),(18,66,36),(70,16,100)]
+def deep(color): return DEEP[sum(color) % len(DEEP)]
+def ST(sc):
+    s = sc.get("style", "neon"); col = sc["color"]
+    if s == "paper":
+        acc = tuple(int(v * 0.72) for v in col)
+        return dict(name=s, fg=(30,30,40), sub=(95,95,112), acc=acc, stroke=False, track=(215,208,190), fade=(244,239,227), badge_fg=(255,255,255), badge_bg=acc)
+    if s == "pop":
+        return dict(name=s, fg=(255,255,255), sub=(235,235,245), acc=tuple(min(255, int(v * 0.5 + 128)) for v in col), stroke=True, track=(255,255,255,), fade=deep(col), badge_fg=deep(col), badge_bg=(255,255,255))
+    return dict(name=s, fg=(255,255,255), sub=(190,190,210), acc=col, stroke=True, track=(60,60,75), fade=(0,0,0), badge_fg=None, badge_bg=None)
+
+def background(color, style="neon"):
+    if style == "paper":
+        yy = np.linspace(0, 1, H)[:, None, None]
+        bg = (np.array([250,246,236]) * (1 - yy) + np.array([236,229,212]) * yy) * np.ones((1, W, 1))
+        small = np.zeros((H // 4, W // 4, 3), np.float32)
+        cv2.circle(small, (int(W / 4 * 0.85), int(H / 4 * 0.88)), int(min(W, H) / 4 * 0.55), (1, 1, 1), -1)
+        cv2.circle(small, (int(W / 4 * 0.1), int(H / 4 * 0.12)), int(min(W, H) / 4 * 0.35), (1, 1, 1), -1)
+        small = cv2.GaussianBlur(small, (0, 0), min(W, H) / 4 * 0.12)
+        m = cv2.resize(small, (W, H)) * 0.22
+        bg = bg * (1 - m) + np.array(color, np.float32) * m
+        return np.clip(bg, 0, 255).astype(np.uint8)
+    if style == "pop":
+        d = np.array(deep(color), np.float32)
+        yy = np.linspace(0, 1, H)[:, None, None]
+        bg = (d * 1.25 * (1 - yy) + d * 0.6 * yy) * np.ones((1, W, 1))
+        # diagonal stripes
+        xx = np.arange(W)[None, :] + np.arange(H)[:, None]
+        stripe = ((xx // int(90 * S)) % 2 == 0)[:, :, None] * 10.0
+        return np.clip(bg + stripe, 0, 255).astype(np.uint8)
+    return background_neon(color)
+
+def background_neon(color):
+    yy = np.linspace(0, 1, H)[:, None, None]
+    top = np.array([18, 14, 34]); bot = np.array([6, 6, 14])
+    bg = (top * (1 - yy) + bot * yy) * np.ones((1, W, 1))
+    small = np.zeros((H // 4, W // 4, 3), np.float32)
+    c = np.array(color, np.float32)
+    cv2.circle(small, (W // 8, int(H // 4 * 0.42)), int(min(W, H) / 4 * 0.45), c.tolist(), -1)
+    small = cv2.GaussianBlur(small, (0, 0), min(W, H) / 4 * 0.18)
+    glow = cv2.resize(small, (W, H)) * 0.32
+    return np.clip(bg + glow, 0, 255).astype(np.uint8)
+
+random.seed(4)
+PARTS = [(random.random(), random.random(), random.uniform(0.02, 0.06), random.uniform(1.5, 4)) for _ in range(40)]
+
+def particles(frame, t, color, style="neon"):
+    if style == "paper":
+        for k, (px, py, sp, r) in enumerate(PARTS[:22]):
+            y = ((py + t * sp * 0.6) % 1.0) * H; x = px * W + math.sin(t + k) * 15 * S
+            a = t * (1 + k % 3) + k; rr = r * 4 * S
+            pts = np.array([[x + rr * math.cos(a + j * math.pi / 2), y + rr * math.sin(a + j * math.pi / 2)] for j in range(4)], np.int32)
+            c = tuple(int(v * 0.35 + 165) for v in (PAL[k % len(PAL)] if 'PAL' in globals() else color))
+            cv2.fillPoly(frame, [pts], c, lineType=cv2.LINE_AA)
+        return
+    if style == "pop":
+        d = deep(color)
+        for k in range(5):
+            cx = int(W * (0.15 + 0.7 * ((k * 0.37) % 1))); cy = int(H * (0.15 + 0.7 * ((k * 0.61) % 1)))
+            r = int((120 + 60 * k) * S * (1 + 0.08 * math.sin(t * 1.3 + k)))
+            c = tuple(min(255, int(v * 1.6 + 30)) for v in d)
+            cv2.ellipse(frame, (cx, cy), (r, r), (t * 20 + k * 40) % 360, 0, 250, c, max(2, int(6 * S)), lineType=cv2.LINE_AA)
+        return
+    for px, py, sp, r in PARTS:
+        y = ((py - t * sp) % 1.0) * H
+        x = px * W + math.sin(t * 0.8 + py * 9) * 20 * S
+        c = tuple(int(v * 0.55) for v in color)
+        cv2.circle(frame, (int(x), int(y)), int(r * S), c, -1, lineType=cv2.LINE_AA)
+
+def progress(frame, gt, color, track=(60, 60, 75)):
+    bh = int(12 * S); m = int(40 * S)
+    y = int(70 * S) if VERT else int(30 * S)
+    cv2.rectangle(frame, (m, y), (W - m, y + bh), track, -1)
+    cv2.rectangle(frame, (m, y), (m + int((W - 2 * m) * gt / TOTAL), y + bh), color, -1)
+
+def build(sc):
+    T = ST(sc); col = T["acc"]; rgba = col + (255,)
+    FG = T["fg"] + (255,); SUB = T["sub"] + (255,); SK = 1 if T["stroke"] else 0
+    L = {}
+    if sc["kind"] == "hook":
+        big = font(330 if VERT else 300)
+        L["n"] = text_img(sc["big"], big, rgba, int(10 * S) * SK)
+        L["a"] = Block(sc["line"], font(110 if VERT else 96), FG, 0, WRAP, int(5 * S) * SK)
+        L["b"] = Block(sc.get("sub", TX["sub"]).replace("99 %", "99\u00a0%"), font(64 if VERT else 56), SUB, 0, WRAP)
+        L["c"] = Block(sc["last"], font(58 if VERT else 50), rgba, 0, WRAP)
+        hs = [L["n"].shape[0], L["a"].height, L["b"].height, L["c"].height]
+        gap = int(30 * S); total = sum(hs) + gap * 3
+        y = (H - total) // 2
+        L["ny"] = y; y += hs[0] + gap
+        for k, h in zip("abc", hs[1:]):
+            for i, (im, x, yy) in enumerate(L[k].items):
+                L[k].items[i] = (im, x, yy + y)
+            y += h + gap
+    elif sc["kind"] == "fact":
+        L["badge"] = text_img((f"#{sc['n']}" if T["badge_fg"] is None else str(sc['n'])), font(200 if VERT else 170), (rgba if T["badge_fg"] is None else T["badge_fg"] + (255,)), int(8 * S) * (SK if T["badge_fg"] is None else 0))
+        L["t"] = Block(sc["title"], font(120 if VERT else 104), rgba, 0, WRAP, int(5 * S) * SK)
+        L["b"] = Block(sc["body"], font(92 if VERT else 78), FG, 0, WRAP, int(4 * S) * SK)
+        L["k"] = Block(sc["kicker"], font(52 if VERT else 44), SUB, 0, WRAP * 0.95)
+        gap = int(36 * S)
+        hs = [L["badge"].shape[0], L["t"].height, L["b"].height, L["k"].height]
+        total = sum(hs) + gap * 3
+        y = (H - total) // 2 + (int(60 * S) if VERT else 0)
+        L["by"] = y; y += hs[0] + gap
+        for k, h in zip("tbk", hs[1:]):
+            L[k].items = [(im, x, yy + y) for im, x, yy in L[k].items]
+            y += h + gap + (int(20 * S) if k == "b" else 0)
+    elif sc["kind"] in ("vfq", "vfa"):
+        L["lab"] = Block(f"{TX['vf']}  {sc['n']}/5", font(58 if VERT else 50), rgba, 0, WRAP)
+        L["q"] = Block(sc["text"], font(92 if VERT else 76), FG, 0, WRAP, int(4 * S) * SK)
+        if sc["kind"] == "vfa":
+            good = (40, 200, 90) if sc["ok"] else (235, 60, 60)
+            L["stamp"] = text_img(TX["true"] if sc["ok"] else TX["false"], font(170 if VERT else 150), good + (255,), int(8 * S))
+            L["e"] = Block(sc["expl"], font(64 if VERT else 54), SUB, 0, WRAP)
+            L["q"] = Block(sc["text"], font(56 if VERT else 48), SUB, 0, WRAP)
+            parts = [("lab", L["lab"].height), ("q", L["q"].height), ("stamp", L["stamp"].shape[0]), ("e", L["e"].height)]
+        else:
+            parts = [("lab", L["lab"].height), ("q", L["q"].height)]
+        gap = int(44 * S); y = (H - sum(h for _, h in parts) - gap * (len(parts) - 1)) // 2 - (int(80 * S) if sc["kind"] == "vfq" else 0)
+        for k, h in parts:
+            if k == "stamp": L["sy"] = y
+            else: L[k].items = [(im, x, yy + y) for im, x, yy in L[k].items]
+            y += h + gap
+        L["cy"] = y + int(60 * S)
+    elif sc["kind"] in ("stitle", "line"):
+        if sc["kind"] == "stitle":
+            L["a"] = Block(TX["story"], font(64 if VERT else 54), rgba, 0, WRAP)
+            L["b"] = Block(sc["title"], font(104 if VERT else 88), FG, 0, WRAP, int(5 * S) * SK)
+        else:
+            L["a"] = Block(f"{sc['n']}/{sc['of']}", font(54 if VERT else 46), rgba, 0, WRAP)
+            L["b"] = Block(sc["text"], font(88 if VERT else 74), FG, 0, WRAP, int(4 * S) * SK)
+        gap = int(40 * S); y = (H - L["a"].height - L["b"].height - gap) // 2
+        L["a"].items = [(im, x, yy + y) for im, x, yy in L["a"].items]; y += L["a"].height + gap
+        L["b"].items = [(im, x, yy + y) for im, x, yy in L["b"].items]
+    elif sc["kind"] == "chapter":
+        L["a"] = Block(f"{TX['chap']} {sc['num']}", font(60), SUB, 0, WRAP)
+        L["b"] = Block(TX["facts"] + sc["theme"], font(120), rgba, 0, WRAP, int(5 * S) * SK)
+        gap = int(30 * S); y = (H - L["a"].height - L["b"].height - gap) // 2
+        L["a"].items = [(im, x, yy + y) for im, x, yy in L["a"].items]; y += L["a"].height + gap
+        L["b"].items = [(im, x, yy + y) for im, x, yy in L["b"].items]
+    else:
+        L["a"] = Block(sc["lines"][0], font(100 if VERT else 88), FG, 0, WRAP, int(5 * S) * SK)
+        L["b"] = Block(sc["lines"][1], font(66 if VERT else 56), rgba, 0, WRAP)
+        L["c"] = Block(sc["lines"][2], font(66 if VERT else 56), FG, 0, WRAP)
+        gap = int(50 * S)
+        hs = [L["a"].height, L["b"].height, L["c"].height]
+        y = (H - sum(hs) - 2 * gap) // 2
+        for k, h in zip("abc", hs):
+            L[k].items = [(im, x, yy + y) for im, x, yy in L[k].items]
+            y += h + gap
+    return L
+
+CUR = {"style": "neon"}
+def words(frame, block, t, start, per):
+    st = CUR["style"]
+    for i, (im, x, y) in enumerate(block.items):
+        p = ease_out((t - start - i * per) / 0.25)
+        if p <= 0: continue
+        if st == "paper":
+            blit(frame, im, x - int((1 - p) * 60 * S), y, alpha=p)
+        elif st == "pop":
+            blit(frame, im, x, y, alpha=p, scale=1.0 + 0.5 * (1 - ease_back((t - start - i * per) / 0.3)))
+        else:
+            blit(frame, im, x, y + int((1 - p) * 30 * S), alpha=p, scale=0.85 + 0.15 * ease_back((t - start - i * per) / 0.3))
+
+def draw(sc, L, bg, t, gt):
+    f = bg.copy(); T = ST(sc); col = T["acc"]; CUR["style"] = T["name"]
+    particles(f, gt, sc["color"], T["name"])
+    tw = t / sc.get("pace", 1.0)
+    if sc["kind"] == "hook":
+        s = ease_back(t / 0.45)
+        pulse = 1 + 0.04 * math.sin(t * 6)
+        nw = L["n"].shape[1]
+        blit(f, L["n"], (W - nw) // 2, L["ny"], alpha=min(1, t / 0.2), scale=max(0.01, s * pulse))
+        words(f, L["a"], tw, 0.35, 0.12)
+        words(f, L["b"], tw, 1.0, 0.07)
+        words(f, L["c"], tw, 1.9, 0.08)
+    elif sc["kind"] == "fact":
+        bw = L["badge"].shape[1]
+        if T["badge_bg"] is not None:
+            bh_ = L["badge"].shape[0]; sc_ = max(0.01, ease_back(t / 0.4))
+            cv2.circle(f, (W // 2, L["by"] + bh_ // 2 + int(6 * S)), int(max(bw, bh_) * 0.62 * sc_), T["badge_bg"], -1, lineType=cv2.LINE_AA)
+        blit(f, L["badge"], (W - bw) // 2, L["by"], alpha=min(1, t / 0.15), scale=max(0.01, ease_back(t / 0.4)))
+        words(f, L["t"], tw, 0.3, 0.1)
+        words(f, L["b"], tw, 0.85, 0.13)
+        nb = len(L["b"].items)
+        words(f, L["k"], tw, 0.85 + nb * 0.13 + 0.5, 0.06)
+    elif sc["kind"] == "vfq":
+        words(f, L["lab"], t, 0.05, 0.05)
+        words(f, L["q"], tw, 0.25, 0.1)
+        cd = sc["countdown"]; t0 = sc["dur"] - cd - 0.1
+        if t >= t0:
+            k = min(cd, t - t0); num = max(1, int(math.ceil(cd - k)))
+            r = int(110 * S); cx, cy = W // 2, L["cy"] + r
+            cv2.circle(f, (cx, cy), r, T["track"][:3], max(3, int(10 * S)), lineType=cv2.LINE_AA)
+            cv2.ellipse(f, (cx, cy), (r, r), -90, 0, 360 * (1 - k / cd), col, max(4, int(12 * S)), lineType=cv2.LINE_AA)
+            im = text_img(str(num), font(130 if VERT else 110), T["fg"] + (255,), 0)
+            blit(f, im, cx - im.shape[1] // 2, cy - im.shape[0] // 2 - int(8 * S), scale=1 + 0.25 * (1 - ease_out((k % 1) / 0.3)))
+    elif sc["kind"] == "vfa":
+        words(f, L["lab"], 99, 0, 0)
+        words(f, L["q"], 99, 0, 0)
+        sw = L["stamp"].shape[1]
+        blit(f, L["stamp"], (W - sw) // 2, L["sy"], alpha=min(1, t / 0.1), scale=max(0.01, 1.6 - 0.6 * ease_back(t / 0.35)))
+        words(f, L["e"], tw, 0.6, 0.08)
+    elif sc["kind"] in ("stitle", "line"):
+        words(f, L["a"], t, 0.05, 0.05)
+        words(f, L["b"], tw, 0.2, 0.12 if sc["kind"] == "line" else 0.1)
+    elif sc["kind"] == "chapter":
+        words(f, L["a"], t, 0.1, 0.1)
+        words(f, L["b"], t, 0.4, 0.12)
+    else:
+        words(f, L["a"], t, 0.1, 0.1)
+        words(f, L["b"], t, 1.0, 0.1)
+        words(f, L["c"], t, 1.7, 0.1)
+    progress(f, gt, col, T["track"])
+    # fade in / out at scene edges
+    edge = min(t / 0.12, (sc["dur"] - t) / 0.12, 1)
+    if edge < 1:
+        e = max(0.0, edge)
+        f = cv2.addWeighted(f, e, np.full_like(f, T["fade"]), 1 - e, 0)
+    return f
+
+os.makedirs(OUT, exist_ok=True)
+gt0 = 0.0
+files = []
+ONLY = os.environ.get("ONLY")
+for si, sc in enumerate(SCENES):
+    if ONLY is not None and si != int(ONLY) and not STILLS:
+        files.append(f"{OUT}/scene{si}.mp4"); gt0 += sc["dur"]; continue
+    bg = background(sc["color"], sc.get("style", "neon")); L = build(sc)
+    if STILLS:
+        for frac in (0.95,):
+            t = sc["dur"] * frac
+            if si % max(1, len(SCENES) // 12) == 0 or si < 3: cv2.imwrite(f"{OUT}/still_{si}.jpg", cv2.cvtColor(draw(sc, L, bg, t, gt0 + t), cv2.COLOR_RGB2BGR))
+        gt0 += sc["dur"]; continue
+    tmp = f"{OUT}/scene{si}.tmp.mp4"; fin = f"{OUT}/scene{si}.mp4"
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
+                          "-crf", "20", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+    for fi in range(int(round(sc["dur"] * FPS))):
+        t = fi / FPS
+        p.stdin.write(draw(sc, L, bg, t, gt0 + t).tobytes())
+    p.stdin.close()
+    if p.wait() == 0: os.rename(tmp, fin)
+    files.append(fin); gt0 += sc["dur"]
+
+if not STILLS:
+    with open(f"{OUT}/list.txt", "w") as fh:
+        for fn in files: fh.write(f"file '{os.path.abspath(fn)}'\n")
+    json.dump([s["dur"] for s in SCENES], open(f"{OUT}/durs.json", "w"))
+    json.dump([s["dur"] for s in SCENES], open(OUTFILE + ".durs.json", "w"))
+    # voice track: each scene's clip starts 0.15 s into the scene
+    voice = np.zeros(int(24000 * (TOTAL + 1)), np.float32); t0 = 0.0
+    for sc in SCENES:
+        with wave.open(sc["vpath"]) as wf:
+            a = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float32) / 32767
+        st = int(24000 * (t0 + 0.15)); voice[st:st + len(a)] += a[:len(voice) - st]; t0 += sc["dur"]
+    pk = np.max(np.abs(voice)) or 1.0; voice = voice / pk * 0.89
+    with wave.open(f"{OUT}/voice.wav", "wb") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(24000); wf.writeframes((voice * 32767).astype(np.int16).tobytes())
+    subprocess.run([sys.executable, os.path.join(HERE, "music.py"), f"{OUT}/durs.json", str(IDX + (5 if KIND == "vf" else 7 if KIND == "story" else 0)), f"{OUT}/music.wav"], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{OUT}/list.txt", "-c", "copy", f"{OUT}/silent.mp4"], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{OUT}/silent.mp4", "-i", f"{OUT}/voice.wav", "-i", f"{OUT}/music.wav",
+                    "-filter_complex", "[1:a]aresample=44100,asplit=2[v1][v2];[2:a]volume=0.30[m];[m][v1]sidechaincompress=threshold=0.03:ratio=10:attack=20:release=400[md];[md][v2]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]",
+                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", OUTFILE + ".tmp.mp4"], check=True)
+    os.replace(OUTFILE + ".tmp.mp4", OUTFILE)
+    print(f"OK {OUTFILE} {TOTAL:.1f}s")
