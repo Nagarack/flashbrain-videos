@@ -14,5 +14,6 @@ jobs:
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN_FR: ${{ secrets.YT_REFRESH_TOKEN_FR }}
-          YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
+          YT_TOKEN_FRANCE: ${{ secrets.YT_TOKEN_FRANCE }}
+          # The secret YT_REFRESH_TOKEN_FR actually holds the Flash Brain Eng token
+          YT_TOKEN_ENG: ${{ secrets.YT_REFRESH_TOKEN_FR }}

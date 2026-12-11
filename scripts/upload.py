@@ -9,7 +9,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 PARIS = zoneinfo.ZoneInfo("Europe/Paris")
-TOKENS = {"178788": "YT_REFRESH_TOKEN_FR", "178769": "YT_REFRESH_TOKEN_EN"}
+TOKENS = {"178788": "YT_TOKEN_FRANCE", "178769": "YT_TOKEN_ENG"}  # Flash Brain France / Flash Brain Eng
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "50"))
 
 def client(account):

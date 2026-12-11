@@ -4,7 +4,7 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-for name in ("YT_REFRESH_TOKEN_FR", "YT_REFRESH_TOKEN_EN"):
+for name in ("YT_TOKEN_FRANCE", "YT_TOKEN_ENG"):
     creds = Credentials(None, refresh_token=os.environ[name], client_id=os.environ["YT_CLIENT_ID"],
                         client_secret=os.environ["YT_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token",
                         scopes=["https://www.googleapis.com/auth/youtube.upload"])
