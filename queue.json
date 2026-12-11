@@ -30,15 +30,13 @@
    },
    "video_id": "1Bmb054E2gE",
    "publish_at": "2026-12-11T20:00:00+01:00"
-  }
- ],
- "queue": [
+  },
   {
    "file": "fr/1.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/fr/1.mp4",
     "title": "8 faits sur l'espace que 99 % des gens ignorent #shorts",
@@ -52,14 +50,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "h4TTosy_coU",
+   "publish_at": "2026-12-12T18:30:00+01:00"
   },
   {
    "file": "en/1.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/en/1.mp4",
     "title": "8 facts about space 99% of people don't know #shorts",
@@ -73,14 +73,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "nuQKwAHx1KU",
+   "publish_at": "2026-12-12T20:00:00+01:00"
   },
   {
    "file": "fr/compilation-fr.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/fr/compilation-fr.mp4",
     "title": "80 faits surprenants que 99 % des gens ignorent",
@@ -94,14 +96,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "mzl4CYTg2Bw",
+   "publish_at": "2026-12-13T18:30:00+01:00"
   },
   {
    "file": "en/compilation-en.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/en/compilation-en.mp4",
     "title": "80 Surprising Facts 99% of People Don't Know",
@@ -115,14 +119,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "VZrfZ6m0OoU",
+   "publish_at": "2026-12-13T20:00:00+01:00"
   },
   {
    "file": "fr/2.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/fr/2.mp4",
     "title": "8 faits sur ton corps que 99 % des gens ignorent #shorts",
@@ -136,14 +142,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "SaNPXfz-RdU",
+   "publish_at": "2026-12-14T18:30:00+01:00"
   },
   {
    "file": "en/2.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/en/2.mp4",
     "title": "8 facts about your body 99% of people don't know #shorts",
@@ -157,14 +165,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "7WR1TpjEn58",
+   "publish_at": "2026-12-14T20:00:00+01:00"
   },
   {
    "file": "fr/3.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/fr/3.mp4",
     "title": "8 faits sur l'histoire que 99 % des gens ignorent #shorts",
@@ -178,14 +188,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "EyPyJr6qMv4",
+   "publish_at": "2026-12-15T18:30:00+01:00"
   },
   {
    "file": "en/3.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/en/3.mp4",
     "title": "8 facts about history 99% of people don't know #shorts",
@@ -199,14 +211,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "nqGbpNtLvTw",
+   "publish_at": "2026-12-15T20:00:00+01:00"
   },
   {
    "file": "fr/4.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/fr/4.mp4",
     "title": "8 faits sur la nourriture que 99 % des gens ignorent #shorts",
@@ -220,14 +234,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "xJk8pYCfWGc",
+   "publish_at": "2026-12-16T18:30:00+01:00"
   },
   {
    "file": "en/4.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/en/4.mp4",
     "title": "8 facts about food 99% of people don't know #shorts",
@@ -241,14 +257,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "KGjStbA-U4k",
+   "publish_at": "2026-12-16T20:00:00+01:00"
   },
   {
    "file": "fr/5.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/fr/5.mp4",
     "title": "8 faits sur les océans que 99 % des gens ignorent #shorts",
@@ -262,14 +280,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "B736iD3oBSw",
+   "publish_at": "2026-12-17T18:30:00+01:00"
   },
   {
    "file": "en/5.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/en/5.mp4",
     "title": "8 facts about the ocean 99% of people don't know #shorts",
@@ -283,14 +303,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "n3sZqg954Cc",
+   "publish_at": "2026-12-17T20:00:00+01:00"
   },
   {
    "file": "fr/6.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/fr/6.mp4",
     "title": "8 faits de science que 99 % des gens ignorent #shorts",
@@ -304,14 +326,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "G8VNSIJENkc",
+   "publish_at": "2026-12-18T18:30:00+01:00"
   },
   {
    "file": "en/6.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/en/6.mp4",
     "title": "8 facts about science 99% of people don't know #shorts",
@@ -325,14 +349,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "xKc79x3b3RQ",
+   "publish_at": "2026-12-18T20:00:00+01:00"
   },
   {
    "file": "fr/7.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/fr/7.mp4",
     "title": "8 faits de géographie que 99 % des gens ignorent #shorts",
@@ -346,14 +372,18 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
-  },
+   },
+   "video_id": "MOwJkhoSyCw",
+   "publish_at": "2026-12-19T18:30:00+01:00"
+  }
+ ],
+ "queue": [
   {
    "file": "en/7.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "error",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/en/7.mp4",
     "title": "8 facts about geography 99% of people don't know #shorts",
@@ -367,7 +397,8 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "error": "<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they may upload.\". Details: \"[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]\">"
   },
   {
    "file": "fr/8.mp4",
