@@ -9,6 +9,9 @@ on:
       male_ref:
         description: "pierre = clone a male French reference voice for male slots; none = same voice as female"
         default: "pierre"
+      shards:
+        description: "JSON list of shards to render (0-4)"
+        default: "[0,1,2,3,4]"
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -16,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4]
+        shard: ${{ fromJSON(inputs.shards) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,6 +43,8 @@ jobs:
           with wave.open('gen/models/ref_jessica.wav','wb') as wf: v.synthesize_wav(T, wf, syn_config=SynthesisConfig(speaker_id=0))"
           echo "FR_REF_MALE=$PWD/gen/models/ref_pierre.wav" >> $GITHUB_ENV
           echo "FR_REF_FEMALE=$PWD/gen/models/ref_jessica.wav" >> $GITHUB_ENV
+      - name: Warm up the voice model (avoids parallel download races)
+        run: python -c "from chatterbox.mtl_tts import ChatterboxMultilingualTTS as M; m=M.from_pretrained(device='cpu'); m.generate('Bonjour.', language_id='fr')"
       - run: python gen/build.py render fr
         env:
           FR_TTS: chatterbox
@@ -48,6 +53,7 @@ jobs:
           SHARD: ${{ matrix.shard }}/5
           JOBS: "2"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: videos-fr-${{ matrix.shard }}
           path: videos2/fr
