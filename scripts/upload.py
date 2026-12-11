@@ -47,6 +47,9 @@ def main():
         try:
             r = yt[acc].videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(path, resumable=True)).execute()
         except Exception as e:
+            if "uploadLimitExceeded" in str(e) or "quotaExceeded" in str(e):
+                print("Daily limit reached, will retry on the next run:", item["file"])
+                break
             item["status"] = "error"; item["error"] = str(e)[:500]
             print("ERROR", item["file"], e, file=sys.stderr)
             break
