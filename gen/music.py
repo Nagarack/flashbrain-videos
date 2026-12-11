@@ -1,5 +1,38 @@
 import numpy as np, wave, sys, json
-DURS=json.load(open(sys.argv[1])); IDX=int(sys.argv[2]); OUTW=sys.argv[3]
+DURS=json.load(open(sys.argv[1])); IDX=int(sys.argv[2]); OUTW=sys.argv[3]; MODE=sys.argv[4] if len(sys.argv)>4 else 'pop'
+
+def dark():
+    SR=44100; T=sum(DURS); n=int(SR*T); t=np.arange(n)/SR; out=np.zeros(n)
+    rng=np.random.default_rng(IDX+11)
+    root=[41.2,43.65,38.89,46.25,36.71][IDX%5]  # E1..D1-ish drones
+    lfo=0.5+0.5*np.sin(2*np.pi*0.07*t)
+    for mult,amp in ((1,0.30),(1.5,0.14),(2.0,0.10),(2.996,0.05)):
+        out+=amp*np.sin(2*np.pi*root*mult*t+0.3*np.sin(2*np.pi*0.11*t*mult))*(0.6+0.4*lfo)
+    # filtered noise wind
+    wnd=rng.standard_normal(n); k=np.ones(400)/400; wnd=np.convolve(wnd,k,'same')
+    out+=wnd*3.0*(0.5+0.5*np.sin(2*np.pi*0.05*t+1))
+    # heartbeat lub-dub every ~1.1 s
+    hb=1.1; hx=np.arange(int(SR*0.18))/SR
+    thump=np.sin(2*np.pi*(48+40*np.exp(-hx*30))*hx)*np.exp(-hx*22)
+    b=0.0
+    while b<T:
+        for off,a in ((0,0.55),(0.24,0.35)):
+            s=int((b+off)*SR)
+            if s+len(thump)<n: out[s:s+len(thump)]+=a*thump
+        b+=hb
+    # eerie high tone with vibrato, fading in and out
+    eer=np.sin(2*np.pi*(root*24)*t+4*np.sin(2*np.pi*5.5*t))*0.035*np.clip(np.sin(2*np.pi*t/23.0),0,1)**2
+    out+=eer
+    # low boom at scene starts
+    for st in np.cumsum([0]+DURS[:-1]):
+        s=int(st*SR); L=int(0.9*SR); x=np.arange(L)/SR
+        if s+L<n: out[s:s+L]+=0.45*np.sin(2*np.pi*(38+30*np.exp(-x*8))*x)*np.exp(-x*4)
+    out=out/np.max(np.abs(out))*0.8
+    fi=int(SR*1.5); out[:fi]*=np.linspace(0,1,fi); fade=int(SR*1.5); out[-fade:]*=np.linspace(1,0,fade)
+    d=(out*32767).astype(np.int16); d=np.stack([d,d],1)
+    w=wave.open(OUTW,'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(d.tobytes()); w.close()
+    sys.exit(0)
+if MODE=='dark': dark()
 SR=44100; T=sum(DURS)
 n=int(SR*T); t=np.arange(n)/SR; out=np.zeros(n)
 bpm=[104,110,116,98,120][IDX%5]; beat=60/bpm

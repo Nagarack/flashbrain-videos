@@ -1,0 +1,113 @@
+name: Render dark batch (creepy facts + unsolved mysteries)
+on:
+  workflow_dispatch:
+    inputs:
+      fr_shards:
+        description: "JSON list of French shards to render (0-4)"
+        default: "[0,1,2,3,4]"
+      en_shards:
+        description: "JSON list of English shards to render (0-1)"
+        default: "[0,1]"
+      commit:
+        description: "Commit the videos and mix them into queue.json when done"
+        default: "yes"
+permissions:
+  contents: write
+  actions: read
+jobs:
+  en:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.en_shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: gen
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+      - run: pip install "kokoro>=0.9.4" "misaki[en]" soundfile opencv-python-headless pillow numpy
+      - run: python gen/build.py render en
+        env:
+          BATCH: dark
+          SHARD: ${{ matrix.shard }}/2
+          JOBS: "2"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dark-en-${{ matrix.shard }}
+          path: videos3/en
+          retention-days: 7
+  fr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.fr_shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: gen
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng rubberband-cli
+      - run: pip install chatterbox-tts piper-tts opencv-python-headless pillow numpy
+      - name: French reference voices (Pierre = male, Jessica = female)
+        run: |
+          mkdir -p gen/models
+          curl -sSfL -o gen/models/fr_FR-upmc-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx
+          curl -sSfL -o gen/models/fr_FR-upmc-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx.json
+          python -c "
+          import wave
+          from piper import PiperVoice, SynthesisConfig
+          v=PiperVoice.load('gen/models/fr_FR-upmc-medium.onnx')
+          T='Bonjour à tous, aujourd’hui je vais vous raconter des histoires vraies et surprenantes, que très peu de gens connaissent. Restez bien jusqu’à la fin.'
+          with wave.open('gen/models/ref_pierre.wav','wb') as wf: v.synthesize_wav(T, wf, syn_config=SynthesisConfig(speaker_id=1))
+          with wave.open('gen/models/ref_jessica.wav','wb') as wf: v.synthesize_wav(T, wf, syn_config=SynthesisConfig(speaker_id=0))"
+          echo "FR_REF_MALE=$PWD/gen/models/ref_pierre.wav" >> $GITHUB_ENV
+          echo "FR_REF_FEMALE=$PWD/gen/models/ref_jessica.wav" >> $GITHUB_ENV
+      - name: Warm up the voice model
+        run: python -c "from chatterbox.mtl_tts import ChatterboxMultilingualTTS as M; m=M.from_pretrained(device='cpu'); m.generate('Bonjour.', language_id='fr')"
+      - run: python gen/build.py render fr
+        env:
+          BATCH: dark
+          FR_TTS: chatterbox
+          SHARD: ${{ matrix.shard }}/5
+          JOBS: "2"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dark-fr-${{ matrix.shard }}
+          path: videos3/fr
+          retention-days: 7
+  commit:
+    needs: [en, fr]
+    if: ${{ inputs.commit == 'yes' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dark-fr-*
+          merge-multiple: true
+          path: videos3/fr
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dark-en-*
+          merge-multiple: true
+          path: videos3/en
+      - run: |
+          rm -rf videos3/*/*.parts
+          ls videos3/fr videos3/en
+          python gen/build.py mix
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos3 queue.json
+          git commit -m "Add dark batch (creepy facts + mysteries) and mix it into the queue"
+          git pull --rebase && git push

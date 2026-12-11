@@ -13,6 +13,8 @@ ACCOUNT = {"fr": "178788", "en": "178769"}
 CHANNEL = {"fr": "Flash Brain France (FR)", "en": "Flash Brain Eng (EN)"}
 TIME = {"fr": "18:30", "en": "20:00"}
 # publication order for each channel: lists, true-or-false and stories interleaved, compilation 4th
+ORDER_DARK = [(k, i) for i in range(10) for k in ("creepy", "mystery")]
+BATCH = os.environ.get("BATCH", "main")
 ORDER = [("list", 0), ("vf", 0), ("story", 0), ("compil", 0), ("list", 1), ("vf", 1), ("list", 2), ("story", 1), ("list", 3), ("vf", 2),
          ("list", 4), ("story", 2), ("list", 5), ("vf", 3), ("list", 6), ("story", 3), ("list", 7), ("vf", 4), ("list", 8), ("story", 4), ("list", 9)]
 
@@ -41,6 +43,19 @@ def meta(lang, kind, idx):
         desc = ("5 idées reçues et vérités surprenantes. Dis-moi ton score en commentaire 👇" if fr
                 else "5 myths and surprising truths. Tell me your score in the comments 👇")
         tags = tags_base + (["vrai ou faux", "idées reçues", "quiz"] if fr else ["true or false", "myths", "quiz"])
+    elif kind == "creepy":
+        D = json.load(open(os.path.join(HERE, f"dark_{lang}.json")))
+        s = D["creepy"][idx]; th = s["theme"].lower()
+        title = f"8 faits flippants {th} 😱" if fr else f"8 creepy facts {th} 😱"
+        desc = ("Lequel t'a le plus fait flipper ? Dis-le en commentaire 👇\nAbonne-toi pour d'autres faits flippants !" if fr
+                else "Which one creeped you out the most? Tell me in the comments 👇\nSubscribe for more creepy facts!")
+        tags = tags_base + (["faits flippants", "frissons", "flippant"] if fr else ["creepy facts", "scary facts", "creepy"])
+    elif kind == "mystery":
+        D = json.load(open(os.path.join(HERE, f"dark_{lang}.json")))
+        v = D["mystery"][idx]; title = nice(v["title"]) + " 🔍"
+        desc = ("Un mystère jamais résolu, raconté en une minute. Et toi, tu as une théorie ? 👇" if fr
+                else "An unsolved mystery, told in one minute. What's your theory? 👇")
+        tags = tags_base + (["mystère", "mystère non résolu", "histoire vraie"] if fr else ["mystery", "unsolved mystery", "true story"])
     elif kind == "story":
         v = F["story"][lang][idx]
         title = nice(v["title"])
@@ -63,9 +78,9 @@ def meta(lang, kind, idx):
 
 
 def render(lang):
-    out = os.path.join(ROOT, "videos2", lang); os.makedirs(out, exist_ok=True)
+    out = os.path.join(ROOT, "videos3" if BATCH == "dark" else "videos2", lang); os.makedirs(out, exist_ok=True)
     jobs = []
-    for n, (kind, idx) in enumerate(ORDER):
+    for n, (kind, idx) in enumerate(ORDER_DARK if BATCH == "dark" else ORDER):
         voice = "male" if n % 2 == 0 else "female"
         name = f"{n + 1:02d}-{kind}{idx}.mp4"
         jobs.append((n, kind, idx, voice, os.path.join(out, name)))
@@ -79,8 +94,11 @@ def render(lang):
     if os.environ.get("SHARD"):
         k, n = map(int, os.environ["SHARD"].split("/"))
         order = [j for j in jobs if j[1] == "compil"] + [j for j in jobs if j[1] != "compil"]
-        shards = [[order[0]]] + [[] for _ in range(n - 1)]
-        for i, j in enumerate(order[1:]): shards[1 + i % (n - 1)].append(j)
+        if BATCH == "dark":
+            shards = [order[i::n] for i in range(n)]
+        else:
+            shards = [[order[0]]] + [[] for _ in range(n - 1)]
+            for i, j in enumerate(order[1:]): shards[1 + i % (n - 1)].append(j)
         jobs = shards[k]
     if os.environ.get("LIMIT"):
         keep = int(os.environ["LIMIT"]); jobs = [j for j in jobs if j[0] in (0, 1, 2)][:keep]
@@ -122,5 +140,39 @@ def queue():
     print(len(items), "videos queued")
 
 
+def mix():
+    """Insert the dark batch (videos3) into queue.json, alternating with the pending videos of each channel."""
+    q = json.load(open(os.path.join(ROOT, "queue.json")))
+    for lang in ("fr", "en"):
+        d = os.path.join(ROOT, "videos3", lang); parts = sorted(f for f in os.listdir(d) if f.startswith("manifest_part"))
+        if parts:
+            merged = sorted(sum((json.load(open(os.path.join(d, f))) for f in parts), []), key=lambda m: m["order"])
+            json.dump(merged, open(os.path.join(d, "manifest.json"), "w"), ensure_ascii=False, indent=1)
+            for f in parts: os.remove(os.path.join(d, f))
+    have = {i["file"] for i in q["queue"] + q["done"]}
+    out = []
+    for lang in ("fr", "en"):
+        acc = ACCOUNT[lang]
+        old = [i for i in q["queue"] if i["account"] == acc]
+        comp = [i for i in old if "compil" in i["file"]]; old = [i for i in old if "compil" not in i["file"]]
+        for c in comp:
+            c["publish_time_paris"] = TIME[lang]; old.insert(3, c)
+        new = []
+        for m in json.load(open(os.path.join(ROOT, "videos3", lang, "manifest.json"))):
+            if m["file"] in have: continue
+            new.append(dict(file=m["file"], account=acc, channel=CHANNEL[lang], publish_time_paris=TIME[lang], status="pending",
+                            params=dict(video_url="https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/" + m["file"],
+                                        title=m["title"], description=m["description"], tags=m["tags"], category_id="27",
+                                        made_for_kids=False, privacy_status="private")))
+        seq = []
+        for k in range(max(len(old), len(new))):
+            if k < len(old): seq.append(old[k])
+            if k < len(new): seq.append(new[k])
+        out.append(seq)
+    q["queue"] = [x for pair in zip(*out) for x in pair] + out[0][len(out[1]):] + out[1][len(out[0]):]
+    json.dump(q, open(os.path.join(ROOT, "queue.json"), "w"), ensure_ascii=False, indent=1)
+    print(len(q["queue"]), "videos queued")
+
+
 if __name__ == "__main__":
-    render(sys.argv[2]) if sys.argv[1] == "render" else queue()
+    {"render": lambda: render(sys.argv[2]), "queue": queue, "mix": mix}[sys.argv[1]]()

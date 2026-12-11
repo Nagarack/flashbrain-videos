@@ -24,15 +24,20 @@ def font(px): return ImageFont.truetype(BLACK, int(px * S * (1.15 if VERT else 1
 TX = dict(fr=dict(facts="FAITS ", sub="que 99 % des gens ignorent", wait="Reste jusqu'au n°", big="FAITS SURPRENANTS", topics="10 thèmes, 80 faits",
                   chap="CHAPITRE", q="Lequel t'a le plus surpris ?", com="Dis-le en commentaire", sub2="Abonne-toi pour la suite",
                   vf="VRAI OU FAUX ?", true="VRAI !", false="FAUX !", score="Compte tes points !", vfq="Combien de bonnes réponses ?",
-                  story="HISTOIRE VRAIE", storyq="Tu connaissais cette histoire ?", num="Numéro", sub3="Abonne-toi pour plus d'histoires vraies"),
+                  story="HISTOIRE VRAIE", storyq="Tu connaissais cette histoire ?", num="Numéro", sub3="Abonne-toi pour plus d'histoires vraies",
+                  creepy="FAITS FLIPPANTS ", csub="qui vont te donner des frissons", cwait="Reste jusqu'au n°", cdare="... si tu oses",
+                  cq="Lequel t'a le plus fait flipper ?", myst="MYSTÈRE NON RÉSOLU", mq="Et toi, tu as une théorie ?", msub="Abonne-toi pour d'autres mystères"),
           en=dict(facts="FACTS ", sub="99% of people don't know", wait="Wait for #", big="SURPRISING FACTS", topics="10 topics, 80 facts",
                   chap="CHAPTER", q="Which one surprised you most?", com="Tell me in the comments", sub2="Subscribe for more",
                   vf="TRUE OR FALSE?", true="TRUE!", false="FALSE!", score="Keep score!", vfq="How many did you get right?",
-                  story="TRUE STORY", storyq="Did you know this story?", num="Number", sub3="Subscribe for more true stories"))[LANG]
+                  story="TRUE STORY", storyq="Did you know this story?", num="Number", sub3="Subscribe for more true stories",
+                  creepy="CREEPY FACTS ", csub="that will give you chills", cwait="Stay for #", cdare="... if you dare",
+                  cq="Which one creeped you out most?", myst="UNSOLVED MYSTERY", mq="What's your theory?", msub="Subscribe for more mysteries"))[LANG]
 PAL = [(255,214,10),(255,120,60),(90,160,255),(0,220,170),(255,80,140),(170,110,255),(150,230,80)]
 STYLES = ["neon", "paper", "pop"]
 LISTS = json.load(open(os.path.join(HERE, f"lists_{LANG}.json")))
 FORMATS = json.load(open(os.path.join(HERE, "formats.json")))
+DARK = json.load(open(os.path.join(HERE, f"dark_{LANG}.json")))
 
 from names import nice
 
@@ -87,6 +92,23 @@ elif KIND == "story":
         SCENES.append(dict(kind="line", n=i + 1, of=len(V["lines"]), color=off[i % len(off)] if i % 3 == 2 else base, text=l, say=l, mind=2.5))
     SCENES.append(outro(base, f"{TX['storyq']} {TX['sub3']} !", [TX["storyq"], TX["com"], TX["sub3"]]))
     STYLE = STYLES[(IDX + 1 + (1 if LANG == "en" else 0)) % 3]; MIN_TOTAL = 61
+elif KIND == "creepy":
+    SER = DARK["creepy"][IDX]; base = tuple(SER["color"]); F = facts_of(SER, len(SER["slug"])); n = len(F)
+    th = SER["theme"].lower()
+    hook_say = (f"{n} faits flippants {th}. Reste jusqu'au numéro {n}... si tu oses." if LANG == "fr"
+                else f"{n} creepy facts {th}. Stay for number {n}... if you dare.")
+    SCENES = ([dict(kind="hook", color=base, big=str(n), line=TX["creepy"] + SER["theme"], sub=TX["csub"], last=TX["cwait"] + str(n) + TX["cdare"], say=hook_say, mind=3.0)] + F +
+              [outro(base, f"{TX['cq']} {TX['com']}, et abonne-toi pour la suite." if LANG == "fr" else f"{TX['cq']} {TX['com']}, and subscribe for more.",
+                     [TX["cq"], TX["com"], TX["sub2"]])])
+    STYLE = "dark"; MIN_TOTAL = 62
+elif KIND == "mystery":
+    V = DARK["mystery"][IDX]; base = tuple(V["color"])
+    SCENES = [dict(kind="stitle", color=base, title=V["title"], label=TX["myst"], say=nice(V["title"]) + ".", mind=3.5)]
+    for i, l in enumerate(V["lines"]):
+        SCENES.append(dict(kind="line", n=i + 1, of=len(V["lines"]), color=base, text=l, say=l, mind=2.5))
+    SCENES.append(outro(base, f"{TX['mq']} {TX['com']}, et {TX['msub'].lower()}." if LANG == "fr" else f"{TX['mq']} {TX['com']}, and {TX['msub'].lower()}.",
+                        [TX["mq"], TX["com"], TX["msub"]]))
+    STYLE = "dark"; MIN_TOTAL = 61
 for s_ in SCENES: s_.setdefault("style", STYLE)
 
 # ---------------- voice-over ----------------
@@ -237,6 +259,9 @@ def ST(sc):
         return dict(name=s, fg=(30,30,40), sub=(95,95,112), acc=acc, stroke=False, track=(215,208,190), fade=(244,239,227), badge_fg=(255,255,255), badge_bg=acc)
     if s == "pop":
         return dict(name=s, fg=(255,255,255), sub=(235,235,245), acc=tuple(min(255, int(v * 0.5 + 128)) for v in col), stroke=True, track=(255,255,255,), fade=deep(col), badge_fg=deep(col), badge_bg=(255,255,255))
+    if s == "dark":
+        acc = tuple(int(0.15 * v + 0.85 * r) for v, r in zip(col, (225, 38, 38)))
+        return dict(name=s, fg=(236,230,224), sub=(165,155,155), acc=acc, stroke=True, track=(45,38,40), fade=(0,0,0), badge_fg=None, badge_bg=None)
     return dict(name=s, fg=(255,255,255), sub=(190,190,210), acc=col, stroke=True, track=(60,60,75), fade=(0,0,0), badge_fg=None, badge_bg=None)
 
 def background(color, style="neon"):
@@ -258,7 +283,35 @@ def background(color, style="neon"):
         xx = np.arange(W)[None, :] + np.arange(H)[:, None]
         stripe = ((xx // int(90 * S)) % 2 == 0)[:, :, None] * 10.0
         return np.clip(bg + stripe, 0, 255).astype(np.uint8)
+    if style == "dark":
+        yy = np.linspace(0, 1, H)[:, None, None]
+        bg = (np.array([16, 12, 14]) * (1 - yy) + np.array([4, 3, 5]) * yy) * np.ones((1, W, 1))
+        small = np.zeros((H // 4, W // 4, 3), np.float32)
+        cv2.circle(small, (W // 8, int(H // 4 * 0.55)), int(min(W, H) / 4 * 0.5), (120, 14, 18), -1)
+        small = cv2.GaussianBlur(small, (0, 0), min(W, H) / 4 * 0.22)
+        bg = bg + cv2.resize(small, (W, H)) * 0.35
+        # vignette
+        vx = np.linspace(-1, 1, W)[None, :]; vy = np.linspace(-1, 1, H)[:, None]
+        vig = np.clip(1 - 0.55 * (vx ** 2 + vy ** 2), 0.25, 1)[:, :, None]
+        return np.clip(bg * vig, 0, 255).astype(np.uint8)
     return background_neon(color)
+
+_FOG = {}
+def fog(frame, t):
+    """slow drifting fog: a quarter-size noise texture scrolled sideways, added at low strength."""
+    if "tex" not in _FOG:
+        rng = np.random.default_rng(7); w, h = W // 4, H // 4
+        n = np.zeros((h, w * 2), np.float32)
+        for sc_, amp in ((70, 1.0), (32, 0.45)):
+            m = rng.random((h // sc_ + 2, (2 * w) // sc_ + 2)).astype(np.float32)
+            n += cv2.resize(m, (2 * w, h), interpolation=cv2.INTER_CUBIC) * amp
+        n = cv2.GaussianBlur(n, (0, 0), 6); n = (n - n.min()) / (n.max() - n.min())
+        n = np.clip((n - 0.35) * 1.6, 0, 1) * 20
+        n = np.concatenate([n, n[:, :1]], 1)
+        _FOG["tex"] = n; _FOG["w"] = w
+    w = _FOG["w"]; off = int(t * 6) % w
+    layer = cv2.resize(_FOG["tex"][:, off:off + w], (W, H), interpolation=cv2.INTER_LINEAR).astype(np.uint8)
+    cv2.add(frame, cv2.merge([layer, layer, layer]), dst=frame)
 
 def background_neon(color):
     yy = np.linspace(0, 1, H)[:, None, None]
@@ -282,6 +335,12 @@ def particles(frame, t, color, style="neon"):
             pts = np.array([[x + rr * math.cos(a + j * math.pi / 2), y + rr * math.sin(a + j * math.pi / 2)] for j in range(4)], np.int32)
             c = tuple(int(v * 0.35 + 165) for v in (PAL[k % len(PAL)] if 'PAL' in globals() else color))
             cv2.fillPoly(frame, [pts], c, lineType=cv2.LINE_AA)
+        return
+    if style == "dark":
+        fog(frame, t)
+        for k, (px, py, sp, r) in enumerate(PARTS[:30]):
+            y = ((py + t * sp * 0.35) % 1.0) * H; x = px * W + math.sin(t * 0.5 + k) * 25 * S
+            cv2.circle(frame, (int(x), int(y)), max(1, int(r * 0.6 * S)), (70, 62, 60), -1, lineType=cv2.LINE_AA)
         return
     if style == "pop":
         d = deep(color)
@@ -353,7 +412,7 @@ def build(sc):
         L["cy"] = y + int(60 * S)
     elif sc["kind"] in ("stitle", "line"):
         if sc["kind"] == "stitle":
-            L["a"] = Block(TX["story"], font(64 if VERT else 54), rgba, 0, WRAP)
+            L["a"] = Block(sc.get("label", TX["story"]), font(64 if VERT else 54), rgba, 0, WRAP)
             L["b"] = Block(sc["title"], font(104 if VERT else 88), FG, 0, WRAP, int(5 * S) * SK)
         else:
             L["a"] = Block(f"{sc['n']}/{sc['of']}", font(54 if VERT else 46), rgba, 0, WRAP)
@@ -389,6 +448,9 @@ def words(frame, block, t, start, per):
             blit(frame, im, x - int((1 - p) * 60 * S), y, alpha=p)
         elif st == "pop":
             blit(frame, im, x, y, alpha=p, scale=1.0 + 0.5 * (1 - ease_back((t - start - i * per) / 0.3)))
+        elif st == "dark":
+            j = int((1 - p) * 10 * S * math.sin((t + i) * 47))
+            blit(frame, im, x + j, y, alpha=p * p)
         else:
             blit(frame, im, x, y + int((1 - p) * 30 * S), alpha=p, scale=0.85 + 0.15 * ease_back((t - start - i * per) / 0.3))
 
@@ -441,6 +503,9 @@ def draw(sc, L, bg, t, gt):
         words(f, L["a"], t, 0.1, 0.1)
         words(f, L["b"], t, 1.0, 0.1)
         words(f, L["c"], t, 1.7, 0.1)
+    if T["name"] == "dark":
+        ph = (gt * 0.9) % 7.0
+        if 3.0 < ph < 3.12 or 3.2 < ph < 3.26: f = cv2.convertScaleAbs(f, alpha=0.62)
     progress(f, gt, col, T["track"])
     # fade in / out at scene edges
     edge = min(t / 0.12, (sc["dur"] - t) / 0.12, 1)
@@ -487,7 +552,7 @@ if not STILLS:
     pk = np.max(np.abs(voice)) or 1.0; voice = voice / pk * 0.89
     with wave.open(f"{OUT}/voice.wav", "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(24000); wf.writeframes((voice * 32767).astype(np.int16).tobytes())
-    subprocess.run([sys.executable, os.path.join(HERE, "music.py"), f"{OUT}/durs.json", str(IDX + (5 if KIND == "vf" else 7 if KIND == "story" else 0)), f"{OUT}/music.wav"], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, "music.py"), f"{OUT}/durs.json", str(IDX + (5 if KIND == "vf" else 7 if KIND == "story" else 0)), f"{OUT}/music.wav", "dark" if KIND in ("creepy", "mystery") else "pop"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{OUT}/list.txt", "-c", "copy", f"{OUT}/silent.mp4"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{OUT}/silent.mp4", "-i", f"{OUT}/voice.wav", "-i", f"{OUT}/music.wav",
                     "-filter_complex", "[1:a]aresample=44100,asplit=2[v1][v2];[2:a]volume=0.30[m];[m][v1]sidechaincompress=threshold=0.03:ratio=10:attack=20:release=400[md];[md][v2]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]",
