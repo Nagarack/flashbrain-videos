@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       pitch_female:
-        default: "0.92"
+        default: "1.0"
       pitch_male:
-        default: "0.92"
+        default: "1.0"
       male_ref:
         description: "pierre = clone a male French reference voice for male slots; none = same voice as female"
         default: "pierre"
@@ -26,8 +26,7 @@ jobs:
           python-version: "3.11"
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng rubberband-cli
       - run: pip install chatterbox-tts piper-tts opencv-python-headless pillow numpy
-      - name: Male reference voice
-        if: inputs.male_ref == 'pierre'
+      - name: French reference voices (Pierre = male, Jessica = female)
         run: |
           mkdir -p gen/models
           curl -sSfL -o gen/models/fr_FR-upmc-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx
@@ -36,8 +35,11 @@ jobs:
           import wave
           from piper import PiperVoice, SynthesisConfig
           v=PiperVoice.load('gen/models/fr_FR-upmc-medium.onnx')
-          with wave.open('gen/models/ref_pierre.wav','wb') as wf: v.synthesize_wav('Bonjour à tous, aujourd’hui je vais vous raconter des histoires vraies et surprenantes, que très peu de gens connaissent. Restez bien jusqu’à la fin.', wf, syn_config=SynthesisConfig(speaker_id=1))"
+          T='Bonjour à tous, aujourd’hui je vais vous raconter des histoires vraies et surprenantes, que très peu de gens connaissent. Restez bien jusqu’à la fin.'
+          with wave.open('gen/models/ref_pierre.wav','wb') as wf: v.synthesize_wav(T, wf, syn_config=SynthesisConfig(speaker_id=1))
+          with wave.open('gen/models/ref_jessica.wav','wb') as wf: v.synthesize_wav(T, wf, syn_config=SynthesisConfig(speaker_id=0))"
           echo "FR_REF_MALE=$PWD/gen/models/ref_pierre.wav" >> $GITHUB_ENV
+          echo "FR_REF_FEMALE=$PWD/gen/models/ref_jessica.wav" >> $GITHUB_ENV
       - run: python gen/build.py render fr
         env:
           FR_TTS: chatterbox
