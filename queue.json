@@ -383,7 +383,7 @@
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "cancelled",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/en/7.mp4",
     "title": "8 facts about geography 99% of people don't know #shorts",
@@ -404,7 +404,7 @@
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "cancelled",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/fr/8.mp4",
     "title": "8 faits sur la technologie que 99 % des gens ignorent #shorts",
@@ -425,7 +425,7 @@
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "cancelled",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/en/8.mp4",
     "title": "8 facts about technology 99% of people don't know #shorts",
@@ -446,7 +446,7 @@
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "cancelled",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/fr/9.mp4",
     "title": "8 faits sur les animaux que 99 % des gens ignorent (partie 2) #shorts",
@@ -467,7 +467,7 @@
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "cancelled",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/en/9.mp4",
     "title": "8 facts about animals 99% of people don't know (part 2) #shorts",
