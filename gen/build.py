@@ -108,9 +108,12 @@ def queue():
             json.dump(merged, open(os.path.join(d, "manifest.json"), "w"), ensure_ascii=False, indent=1)
             for f in parts: os.remove(os.path.join(d, f))
     items = []
+    mans = {lang: {e["order"]: e for e in json.load(open(os.path.join(ROOT, "videos2", lang, "manifest.json")))} for lang in ("fr", "en")}
     for n in range(len(ORDER)):
         for lang in ("fr", "en"):
-            m = json.load(open(os.path.join(ROOT, "videos2", lang, "manifest.json")))[n]
+            m = mans[lang].get(n)
+            if m is None:
+                print("missing (will be added later):", lang, ORDER[n]); continue
             items.append(dict(file=m["file"], account=ACCOUNT[lang], channel=CHANNEL[lang], publish_time_paris=TIME[lang], status="pending",
                               params=dict(video_url="https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/" + m["file"],
                                           title=m["title"], description=m["description"], tags=m["tags"], category_id="27",
