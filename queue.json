@@ -891,6 +891,27 @@
     "made_for_kids": false,
     "privacy_status": "private"
    }
+  },
+  {
+   "file": "videos2/fr/04-compil0.mp4",
+   "account": "178788",
+   "channel": "Flash Brain France (FR)",
+   "publish_time_paris": "17:00",
+   "status": "pending",
+   "params": {
+    "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/04-compil0.mp4",
+    "title": "80 faits surprenants que 99 % des gens ignorent",
+    "description": "80 faits incroyables sur les animaux, l'espace, le corps humain, l'histoire, la science et bien plus. Combien en connaissais-tu ? Dis-le en commentaire !\nAbonne-toi pour plus de culture générale.\n\nChapitres :\n0:00 Introduction\n0:07 Sur les animaux\n1:14 Sur l'espace\n2:23 Sur ton corps\n3:37 Sur l'histoire\n4:49 Sur la nourriture\n5:47 Sur les océans\n6:49 De science\n7:59 De géographie\n9:35 Sur la technologie\n10:45 Sur les animaux (bis)\n\nVoix off : voix de synthèse.\n#lesavaistu #culturegenerale #faitsurprenant",
+    "tags": [
+     "faits surprenants",
+     "le savais-tu",
+     "culture générale",
+     "compilation"
+    ],
+    "category_id": "27",
+    "made_for_kids": false,
+    "privacy_status": "private"
+   }
   }
  ]
 }
