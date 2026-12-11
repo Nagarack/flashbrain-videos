@@ -14,6 +14,7 @@ CHANNEL = {"fr": "Flash Brain France (FR)", "en": "Flash Brain Eng (EN)"}
 TIME = {"fr": "18:30", "en": "20:00"}
 # publication order for each channel: lists, true-or-false and stories interleaved, compilation 4th
 ORDER_DARK = [(k, i) for i in range(10) for k in ("creepy", "mystery")]
+ORDER_DCOMP = [("ccompil", 0), ("mcompil", 0)]
 BATCH = os.environ.get("BATCH", "main")
 ORDER = [("list", 0), ("vf", 0), ("story", 0), ("compil", 0), ("list", 1), ("vf", 1), ("list", 2), ("story", 1), ("list", 3), ("vf", 2),
          ("list", 4), ("story", 2), ("list", 5), ("vf", 3), ("list", 6), ("story", 3), ("list", 7), ("vf", 4), ("list", 8), ("story", 4), ("list", 9)]
@@ -62,6 +63,25 @@ def meta(lang, kind, idx):
         desc = ("Une histoire vraie incroyable, racontée en une minute. Tu la connaissais ? 👇" if fr
                 else "An incredible true story, told in one minute. Did you know it? 👇")
         tags = tags_base + (["histoire vraie", "histoire"] if fr else ["true story", "history"])
+    elif kind in ("ccompil", "mcompil"):
+        D = json.load(open(os.path.join(HERE, f"dark_{lang}.json")))
+        durs = json.load(open(os.path.join(ROOT, "videos3", lang, f"{21 if kind == 'ccompil' else 22}-{kind}0.mp4.durs.json")))
+        ch = ["0:00 Introduction" if fr else "0:00 Intro"]
+        for ci, s in enumerate(D["creepy" if kind == "ccompil" else "mystery"]):
+            t = sum(durs[:1 + 9 * ci])
+            name = (("Faits flippants " if fr else "Creepy facts ") + s["theme"].lower()) if kind == "ccompil" else nice(s["title"])
+            ch.append(f"{int(t // 60)}:{int(t % 60):02d} {name}")
+        if kind == "ccompil":
+            title = "80 faits flippants qui vont te donner des frissons 😱" if fr else "80 Creepy Facts That Will Give You Chills 😱"
+            intro = ("80 faits réels et flippants : abysses, parasites, espace, lieux interdits, sommeil, médecine d'autrefois... Lequel t'a le plus fait flipper ? Dis-le en commentaire !"
+                     if fr else "80 real and creepy facts: the deep ocean, parasites, space, forbidden places, sleep, old medicine... Which one creeped you out the most? Tell me in the comments!")
+            tags = tags_base + (["faits flippants", "frissons", "compilation"] if fr else ["creepy facts", "scary facts", "compilation"])
+        else:
+            title = "10 mystères que personne n'a jamais résolus 🔍" if fr else "10 Mysteries No One Has Ever Solved 🔍"
+            intro = ("Col Diatlov, Mary Celeste, signal Wow!, manuscrit de Voynich, D.B. Cooper... 10 mystères réels toujours sans réponse. Et toi, tu as une théorie ?"
+                     if fr else "Dyatlov Pass, the Mary Celeste, the Wow! signal, the Voynich manuscript, D.B. Cooper... 10 real mysteries still unanswered. What's your theory?")
+            tags = tags_base + (["mystère", "mystères non résolus", "compilation"] if fr else ["mystery", "unsolved mysteries", "compilation"])
+        return dict(title=title, description=intro + ("\n\nChapitres :\n" if fr else "\n\nChapters:\n") + "\n".join(ch) + tail, tags=tags)
     else:
         lists_desc = open(os.path.join(HERE, f"compil_{lang}.txt")).read().strip()
         durs = json.load(open(os.path.join(ROOT, "videos2", lang, f"04-compil0.mp4.durs.json")))
@@ -72,15 +92,16 @@ def meta(lang, kind, idx):
         lists_desc += ("\n\nChapitres :\n" if fr else "\n\nChapters:\n") + "\n".join(ch)
         return dict(title="80 faits surprenants que 99 % des gens ignorent" if fr else "80 Surprising Facts 99% of People Don't Know",
                     description=lists_desc + tail, tags=tags_base + ["compilation"])
-    if kind != "compil":
+    if kind not in ("compil", "ccompil", "mcompil"):
         title = (title + " #shorts")[:100]
     return dict(title=title, description=desc + tail, tags=tags)
 
 
 def render(lang):
-    out = os.path.join(ROOT, "videos3" if BATCH == "dark" else "videos2", lang); os.makedirs(out, exist_ok=True)
+    out = os.path.join(ROOT, "videos3" if BATCH in ("dark", "dcomp") else "videos2", lang); os.makedirs(out, exist_ok=True)
     jobs = []
-    for n, (kind, idx) in enumerate(ORDER_DARK if BATCH == "dark" else ORDER):
+    order_ = ORDER_DARK if BATCH == "dark" else ORDER_DCOMP if BATCH == "dcomp" else ORDER
+    for n, (kind, idx) in enumerate(order_, start=20 if BATCH == "dcomp" else 0):
         voice = "male" if n % 2 == 0 else "female"
         name = f"{n + 1:02d}-{kind}{idx}.mp4"
         jobs.append((n, kind, idx, voice, os.path.join(out, name)))
@@ -94,7 +115,7 @@ def render(lang):
     if os.environ.get("SHARD"):
         k, n = map(int, os.environ["SHARD"].split("/"))
         order = [j for j in jobs if j[1] == "compil"] + [j for j in jobs if j[1] != "compil"]
-        if BATCH == "dark":
+        if BATCH in ("dark", "dcomp"):
             shards = [order[i::n] for i in range(n)]
         else:
             shards = [[order[0]]] + [[] for _ in range(n - 1)]
@@ -111,7 +132,7 @@ def render(lang):
         manifest.append(dict(order=n, kind=kind, idx=idx, voice=voice, file=os.path.relpath(path, ROOT),
                              **(meta(lang, kind, idx) if not os.environ.get("LIMIT") else {})))
     if not os.environ.get("LIMIT"):
-        name = "manifest.json" if not os.environ.get("SHARD") else f"manifest_part{os.environ['SHARD'].split('/')[0]}.json"
+        name = "manifest.json" if not os.environ.get("SHARD") else f"manifest_{'c' if BATCH == 'dcomp' else ''}part{os.environ['SHARD'].split('/')[0]}.json"
         json.dump(manifest, open(os.path.join(out, name), "w"), ensure_ascii=False, indent=1)
 
 
@@ -141,33 +162,46 @@ def queue():
 
 
 def mix():
-    """Insert the dark batch (videos3) into queue.json, alternating with the pending videos of each channel."""
+    """Insert the dark batch (videos3) into queue.json: Shorts alternate with the pending videos of each channel,
+    long compilations are spread evenly through the channel's queue."""
     q = json.load(open(os.path.join(ROOT, "queue.json")))
+    mans = []
     for lang in ("fr", "en"):
-        d = os.path.join(ROOT, "videos3", lang); parts = sorted(f for f in os.listdir(d) if f.startswith("manifest_part"))
-        if parts:
-            merged = sorted(sum((json.load(open(os.path.join(d, f))) for f in parts), []), key=lambda m: m["order"])
-            json.dump(merged, open(os.path.join(d, "manifest.json"), "w"), ensure_ascii=False, indent=1)
-            for f in parts: os.remove(os.path.join(d, f))
+        d = os.path.join(ROOT, "videos3", lang)
+        if not os.path.isdir(d): continue
+        for pre, target in (("manifest_part", "manifest.json"), ("manifest_cpart", "manifest_compil.json")):
+            parts = sorted(f for f in os.listdir(d) if f.startswith(pre))
+            if parts:
+                old = json.load(open(os.path.join(d, target))) if os.path.exists(os.path.join(d, target)) else []
+                merged = sorted(old + sum((json.load(open(os.path.join(d, f))) for f in parts), []), key=lambda m: m["order"])
+                json.dump(merged, open(os.path.join(d, target), "w"), ensure_ascii=False, indent=1)
+                for f in parts: os.remove(os.path.join(d, f))
     have = {i["file"] for i in q["queue"] + q["done"]}
     out = []
     for lang in ("fr", "en"):
         acc = ACCOUNT[lang]
         old = [i for i in q["queue"] if i["account"] == acc]
-        comp = [i for i in old if "compil" in i["file"]]; old = [i for i in old if "compil" not in i["file"]]
-        for c in comp:
-            c["publish_time_paris"] = TIME[lang]; old.insert(3, c)
-        new = []
-        for m in json.load(open(os.path.join(ROOT, "videos3", lang, "manifest.json"))):
-            if m["file"] in have: continue
-            new.append(dict(file=m["file"], account=acc, channel=CHANNEL[lang], publish_time_paris=TIME[lang], status="pending",
-                            params=dict(video_url="https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/" + m["file"],
-                                        title=m["title"], description=m["description"], tags=m["tags"], category_id="27",
-                                        made_for_kids=False, privacy_status="private")))
+        first = [i for i in old if i["file"].startswith("videos2/") and "compil" in i["file"]]
+        old = [i for i in old if i not in first]
+        for c in first:
+            c["publish_time_paris"] = TIME[lang]; old.insert(min(3, len(old)), c)
+        shorts, longs = [], []
+        for fn in ("manifest.json", "manifest_compil.json"):
+            p = os.path.join(ROOT, "videos3", lang, fn)
+            if not os.path.exists(p): continue
+            for m in json.load(open(p)):
+                if m["file"] in have: continue
+                it = dict(file=m["file"], account=acc, channel=CHANNEL[lang], publish_time_paris=TIME[lang], status="pending",
+                          params=dict(video_url="https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/" + m["file"],
+                                      title=m["title"], description=m["description"], tags=m["tags"], category_id="27",
+                                      made_for_kids=False, privacy_status="private"))
+                (longs if "compil" in m["kind"] else shorts).append(it)
         seq = []
-        for k in range(max(len(old), len(new))):
+        for k in range(max(len(old), len(shorts))):
             if k < len(old): seq.append(old[k])
-            if k < len(new): seq.append(new[k])
+            if k < len(shorts): seq.append(shorts[k])
+        for k, it in enumerate(longs):
+            seq.insert(round((k + 1) * len(seq) / (len(longs) + 1)), it)
         out.append(seq)
     q["queue"] = [x for pair in zip(*out) for x in pair] + out[0][len(out[1]):] + out[1][len(out[0]):]
     json.dump(q, open(os.path.join(ROOT, "queue.json"), "w"), ensure_ascii=False, indent=1)

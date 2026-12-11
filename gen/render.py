@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANG, KIND, IDX, VOICE, OUTFILE = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4], sys.argv[5]
 STILLS = "--stills" in sys.argv
-HORIZ = "--horizontal" in sys.argv or KIND == "compil"
+HORIZ = "--horizontal" in sys.argv or KIND in ("compil", "ccompil", "mcompil")
 W, H = (1920, 1080) if HORIZ else (1080, 1920)
 FPS = 30
 S = min(W, H) / 1080
@@ -92,6 +92,28 @@ elif KIND == "story":
         SCENES.append(dict(kind="line", n=i + 1, of=len(V["lines"]), color=off[i % len(off)] if i % 3 == 2 else base, text=l, say=l, mind=2.5))
     SCENES.append(outro(base, f"{TX['storyq']} {TX['sub3']} !", [TX["storyq"], TX["com"], TX["sub3"]]))
     STYLE = STYLES[(IDX + 1 + (1 if LANG == "en" else 0)) % 3]; MIN_TOTAL = 61
+elif KIND == "ccompil":
+    fr = LANG == "fr"
+    SCENES = [dict(kind="hook", color=(225,38,38), big="80", line="FAITS FLIPPANTS" if fr else "CREEPY FACTS", sub=TX["csub"], last=TX["topics"], mind=4.0,
+                   say="80 faits flippants qui vont te donner des frissons. Installe-toi... si tu oses." if fr else "80 creepy facts that will give you chills. Get comfortable... if you dare.")]
+    for ci, SER in enumerate(DARK["creepy"]):
+        SCENES.append(dict(kind="chapter", color=tuple(SER["color"]), num=ci + 1, theme=SER["theme"], ctext=TX["creepy"] + SER["theme"], mind=2.5,
+                           say=f"{TX['chap'].capitalize()} {ci + 1} : {TX['creepy'].strip().lower()} {SER['theme'].lower()}."))
+        SCENES += facts_of(SER, ci)
+    SCENES.append(outro((225,38,38), f"{TX['cq']} {TX['com']} !", [TX["cq"], TX["com"], TX["sub2"]], mind=20.0))
+    STYLE = "dark"; MIN_TOTAL = 481
+elif KIND == "mcompil":
+    fr = LANG == "fr"
+    SCENES = [dict(kind="hook", color=(225,38,38), big="10", line="MYSTÈRES JAMAIS RÉSOLUS" if fr else "UNSOLVED MYSTERIES",
+                   sub="que personne n'a jamais expliqués" if fr else "that no one has ever explained", last="Et toi, tu as une théorie ?" if fr else "What's your theory?", mind=4.0,
+                   say="10 mystères que personne n'a jamais résolus. Écoute bien, et dis-moi ta théorie." if fr else "10 mysteries that no one has ever solved. Listen closely, and tell me your theory.")]
+    for ci, V in enumerate(DARK["mystery"]):
+        SCENES.append(dict(kind="chapter", color=tuple(V["color"]), num=ci + 1, theme=V["title"], ctext=V["title"], label=f"{'MYSTÈRE' if fr else 'MYSTERY'} {ci + 1}", mind=3.0,
+                           say=f"{'Mystère' if fr else 'Mystery'} {ci + 1} : {nice(V['title'])}."))
+        for i, l in enumerate(V["lines"]):
+            SCENES.append(dict(kind="line", n=i + 1, of=len(V["lines"]), color=tuple(V["color"]), text=l, say=l, mind=2.5))
+    SCENES.append(outro((225,38,38), f"{TX['mq']} {TX['com']}, et {TX['msub'].lower()}.", [TX["mq"], TX["com"], TX["msub"]], mind=20.0))
+    STYLE = "dark"; MIN_TOTAL = 481
 elif KIND == "creepy":
     SER = DARK["creepy"][IDX]; base = tuple(SER["color"]); F = facts_of(SER, len(SER["slug"])); n = len(F)
     th = SER["theme"].lower()
@@ -421,8 +443,8 @@ def build(sc):
         L["a"].items = [(im, x, yy + y) for im, x, yy in L["a"].items]; y += L["a"].height + gap
         L["b"].items = [(im, x, yy + y) for im, x, yy in L["b"].items]
     elif sc["kind"] == "chapter":
-        L["a"] = Block(f"{TX['chap']} {sc['num']}", font(60), SUB, 0, WRAP)
-        L["b"] = Block(TX["facts"] + sc["theme"], font(120), rgba, 0, WRAP, int(5 * S) * SK)
+        L["a"] = Block(sc.get("label", f"{TX['chap']} {sc['num']}"), font(60), SUB, 0, WRAP)
+        L["b"] = Block(sc.get("ctext", TX["facts"] + sc["theme"]), font(120 if "ctext" not in sc or len(sc["ctext"]) < 30 else 96), rgba, 0, WRAP, int(5 * S) * SK)
         gap = int(30 * S); y = (H - L["a"].height - L["b"].height - gap) // 2
         L["a"].items = [(im, x, yy + y) for im, x, yy in L["a"].items]; y += L["a"].height + gap
         L["b"].items = [(im, x, yy + y) for im, x, yy in L["b"].items]
@@ -552,7 +574,7 @@ if not STILLS:
     pk = np.max(np.abs(voice)) or 1.0; voice = voice / pk * 0.89
     with wave.open(f"{OUT}/voice.wav", "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(24000); wf.writeframes((voice * 32767).astype(np.int16).tobytes())
-    subprocess.run([sys.executable, os.path.join(HERE, "music.py"), f"{OUT}/durs.json", str(IDX + (5 if KIND == "vf" else 7 if KIND == "story" else 0)), f"{OUT}/music.wav", "dark" if KIND in ("creepy", "mystery") else "pop"], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, "music.py"), f"{OUT}/durs.json", str(IDX + (5 if KIND == "vf" else 7 if KIND == "story" else 0)), f"{OUT}/music.wav", "dark" if KIND in ("creepy", "mystery", "ccompil", "mcompil") else "pop"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{OUT}/list.txt", "-c", "copy", f"{OUT}/silent.mp4"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{OUT}/silent.mp4", "-i", f"{OUT}/voice.wav", "-i", f"{OUT}/music.wav",
                     "-filter_complex", "[1:a]aresample=44100,asplit=2[v1][v2];[2:a]volume=0.30[m];[m][v1]sidechaincompress=threshold=0.03:ratio=10:attack=20:release=400[md];[md][v2]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]",
