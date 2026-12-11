@@ -88,6 +88,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/download-artifact@v4
         with:
           path: dl
@@ -102,4 +104,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add videos2 videos3 queue.json
           git commit -m "Re-render catalogue in v2 style (photos, takes, sources, mascot) and refresh queue metadata"
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
+          for i in 1 2 3; do git push && break; git fetch origin main && git reset --soft origin/main && git checkout origin/main -- queue.json && python gen/build.py refresh && git add -A videos2 videos3 queue.json && git commit -m "Re-render catalogue (v2) and refresh queue metadata"; done

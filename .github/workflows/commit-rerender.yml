@@ -1,0 +1,32 @@
+name: Commit the artifacts of a finished re-render run
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id of rerender-all.yml"
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: |
+          for d in dl/r-*; do
+            n=$(basename $d); lang=$(echo $n | cut -d- -f2); batch=$(echo $n | cut -d- -f3)
+            if [ "$batch" = "main" ]; then dst=videos2/$lang; else dst=videos3/$lang; fi
+            mkdir -p $dst; rm -rf $d/*.parts; cp -f $d/* $dst/ 2>/dev/null || true
+          done
+          python gen/build.py refresh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos2 videos3 queue.json
+          git commit -m "Re-render catalogue in v2 style (photos, takes, sources, mascot) and refresh queue metadata"
+          git push
