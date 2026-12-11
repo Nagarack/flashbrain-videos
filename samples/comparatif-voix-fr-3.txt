@@ -1,0 +1,2 @@
+Voix 1 = E-femme-ref-jessica
+Voix 2 = F-femme-ref-siwis
