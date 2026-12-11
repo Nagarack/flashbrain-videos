@@ -59,4 +59,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add videos2 queue.json queue_old.json
           git commit -m "Add voiced video batch and new upload queue"
-          git push
+          git pull --rebase && git push
