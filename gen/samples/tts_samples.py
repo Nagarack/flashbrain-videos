@@ -38,6 +38,16 @@ elif ENGINE == "melo":
     for i, t in enumerate(TEXTS):
         p = f"/tmp/melo{i}.wav"; m.tts_to_file(t, m.hps.data.spk2id["FR"], p, speed=1.0); ch.append(resample(p))
     save("melo-fr", ch)
+elif ENGINE == "chatterbox3":
+    import torchaudio
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+    for key, ref in [("E-femme-ref-jessica", "ref_jessica.wav"), ("F-femme-ref-siwis", "ref_siwis.wav")]:
+        ch = []
+        for i, t in enumerate(TEXTS):
+            wav = m.generate(t, language_id="fr", audio_prompt_path=ref)
+            p = f"/tmp/{key}{i}.wav"; torchaudio.save(p, wav, m.sr); ch.append(resample(p))
+        save(key, ch)
 elif ENGINE == "chatterbox2":
     import torch, torchaudio
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS

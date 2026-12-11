@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chatterbox2]
+        engine: [chatterbox3]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,6 +35,22 @@ jobs:
             melo)
               pip install git+https://github.com/myshell-ai/MeloTTS.git numpy
               python -m unidic download || true ;;
+            chatterbox3)
+              pip install chatterbox-tts numpy piper-tts
+              mkdir -p models
+              for m in siwis/medium/fr_FR-siwis-medium upmc/medium/fr_FR-upmc-medium; do
+                f=$(basename $m); d=$(dirname $m)
+                curl -sSfL -o models/$f.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/$d/$f.onnx
+                curl -sSfL -o models/$f.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/$d/$f.onnx.json
+              done
+              python -c "
+          import wave
+          from piper import PiperVoice, SynthesisConfig
+          T='Bonjour à tous, aujourd’hui je vais vous raconter des histoires vraies et surprenantes, que très peu de gens connaissent. Restez bien jusqu’à la fin.'
+          v=PiperVoice.load('models/fr_FR-upmc-medium.onnx')
+          with wave.open('ref_jessica.wav','wb') as wf: v.synthesize_wav(T, wf, syn_config=SynthesisConfig(speaker_id=0))
+          v=PiperVoice.load('models/fr_FR-siwis-medium.onnx')
+          with wave.open('ref_siwis.wav','wb') as wf: v.synthesize_wav(T, wf)" ;;
             chatterbox2)
               pip install chatterbox-tts numpy piper-tts
               mkdir -p models
@@ -71,7 +87,7 @@ jobs:
           path: dl
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install pillow numpy
       - name: Build listening video
-        run: python gen/samples/make_compare.py dl samples/comparatif-voix-fr-2.mp4
+        run: python gen/samples/make_compare.py dl samples/comparatif-voix-fr-3.mp4
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
