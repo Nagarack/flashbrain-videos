@@ -1,0 +1,4 @@
+Voix 1 = A-chatterbox-un-peu-plus-grave
+Voix 2 = B-chatterbox-plus-grave
+Voix 3 = C-chatterbox-voix-masculine
+Voix 4 = D-chatterbox-voix-masculine-plus-grave
