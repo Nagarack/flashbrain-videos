@@ -24,6 +24,16 @@ jobs:
             if [ "$batch" = "main" ]; then dst=videos2/$lang; else dst=videos3/$lang; fi
             mkdir -p $dst; rm -rf $d/*.parts; cp -f $d/* $dst/ 2>/dev/null || true
           done
+          sudo apt-get install -y ffmpeg >/dev/null 2>&1 || true
+          for f in videos2/*/*.mp4 videos3/*/*.mp4; do
+            sz=$(stat -c %s "$f")
+            if [ $sz -gt 94000000 ]; then
+              dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+              vb=$(python3 -c "print(int(90*8*1e6/$dur/1000)-170)")
+              ffmpeg -v error -y -i "$f" -c:v libx264 -preset veryfast -b:v ${vb}k -maxrate ${vb}k -bufsize $((vb*2))k -pix_fmt yuv420p -c:a copy -movflags +faststart "${f%.mp4}.tmp.mp4" && mv "${f%.mp4}.tmp.mp4" "$f"
+              echo "recompressed $f: $sz -> $(stat -c %s "$f")"
+            fi
+          done
           python gen/build.py refresh
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
