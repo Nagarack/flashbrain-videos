@@ -1,0 +1,43 @@
+name: Add French compilation to the queue
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id of the French render that produced shard 0"
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: videos-fr-0
+          path: dl
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: |
+          cp dl/04-compil0.mp4 dl/04-compil0.mp4.durs.json videos2/fr/
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, "gen")
+          import build
+          m = build.meta("fr", "compil", 0)
+          q = json.load(open("queue.json"))
+          q["queue"].append(dict(file="videos2/fr/04-compil0.mp4", account="178788", channel="Flash Brain France (FR)", publish_time_paris="17:00", status="pending",
+              params=dict(video_url="https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/04-compil0.mp4", title=m["title"],
+                          description=m["description"], tags=m["tags"], category_id="27", made_for_kids=False, privacy_status="private")))
+          json.dump(q, open("queue.json", "w"), ensure_ascii=False, indent=1)
+          man = json.load(open("videos2/fr/manifest.json"))
+          man.append(dict(order=3, kind="compil", idx=0, voice="male", file="videos2/fr/04-compil0.mp4", **m))
+          json.dump(sorted(man, key=lambda e: e["order"]), open("videos2/fr/manifest.json", "w"), ensure_ascii=False, indent=1)
+          print(m["title"]); print(m["description"][-400:])
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos2/fr queue.json
+          git commit -m "Add French voiced compilation to the queue"
+          git pull --rebase && git push
