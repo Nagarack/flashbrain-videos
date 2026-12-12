@@ -1,12 +1,11 @@
 {
- "done": [],
- "queue": [
+ "done": [
   {
    "file": "videos2/fr/01-list0.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/01-list0.mp4",
     "title": "8 faits sur les animaux que 99 % des gens ignorent #shorts",
@@ -20,8 +19,12 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
-  },
+   },
+   "video_id": "5HBrp7jA7RA",
+   "publish_at": "2026-12-12T18:30:00+01:00"
+  }
+ ],
+ "queue": [
   {
    "file": "videos2/en/01-list0.mp4",
    "account": "178769",
