@@ -22,15 +22,13 @@
    },
    "video_id": "5HBrp7jA7RA",
    "publish_at": "2026-12-12T18:30:00+01:00"
-  }
- ],
- "queue": [
+  },
   {
    "file": "videos2/en/01-list0.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/en/01-list0.mp4",
     "title": "8 facts about animals 99% of people don't know #shorts",
@@ -44,14 +42,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "14bxIduy018",
+   "publish_at": "2026-12-12T20:00:00+01:00"
   },
   {
    "file": "videos3/fr/01-creepy0.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/01-creepy0.mp4",
     "title": "8 faits flippants sur les abysses 😱 #shorts",
@@ -67,14 +67,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "ORsO51YVaYQ",
+   "publish_at": "2026-12-13T18:30:00+01:00"
   },
   {
    "file": "videos3/en/01-creepy0.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/01-creepy0.mp4",
     "title": "8 creepy facts about the deep ocean 😱 #shorts",
@@ -90,14 +92,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "9gL9z8soQM0",
+   "publish_at": "2026-12-13T20:00:00+01:00"
   },
   {
    "file": "videos2/fr/02-vf0.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/02-vf0.mp4",
     "title": "Vrai ou faux : les animaux 🤔 Tu fais combien ? #shorts",
@@ -113,14 +117,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "v_oDdkS4hX0",
+   "publish_at": "2026-12-14T18:30:00+01:00"
   },
   {
    "file": "videos2/en/02-vf0.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/en/02-vf0.mp4",
     "title": "True or false: animals 🤔 How many can you get? #shorts",
@@ -136,14 +142,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "J2y3LcZfd00",
+   "publish_at": "2026-12-14T20:00:00+01:00"
   },
   {
    "file": "videos2/fr/04-compil0.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/04-compil0.mp4",
     "title": "80 faits surprenants que 99 % des gens ignorent",
@@ -157,14 +165,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "3sE7RPEamvo",
+   "publish_at": "2026-12-15T18:30:00+01:00"
   },
   {
    "file": "videos2/en/04-compil0.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/en/04-compil0.mp4",
     "title": "80 Surprising Facts 99% of People Don't Know",
@@ -178,14 +188,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "lsU9ufQo8Qs",
+   "publish_at": "2026-12-15T20:00:00+01:00"
   },
   {
    "file": "videos3/fr/02-mystery0.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/02-mystery0.mp4",
     "title": "Mystère n°1 : Le mystère du col Diatlov 🔍 #shorts",
@@ -201,14 +213,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "6Vmk8oFmR-Y",
+   "publish_at": "2026-12-16T18:30:00+01:00"
   },
   {
    "file": "videos3/en/02-mystery0.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/02-mystery0.mp4",
     "title": "Mystery #1: The Dyatlov pass mystery 🔍 #shorts",
@@ -224,14 +238,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "x4XZatUDngI",
+   "publish_at": "2026-12-16T20:00:00+01:00"
   },
   {
    "file": "videos2/fr/03-story0.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/03-story0.mp4",
     "title": "Histoire vraie n°1 : La guerre la plus courte de l'histoire #shorts",
@@ -246,14 +262,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "2JjlJPRdxss",
+   "publish_at": "2026-12-17T18:30:00+01:00"
   },
   {
    "file": "videos2/en/03-story0.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/en/03-story0.mp4",
     "title": "True story #1: The shortest war in history #shorts",
@@ -268,14 +286,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "R63KM6EL_Lk",
+   "publish_at": "2026-12-17T20:00:00+01:00"
   },
   {
    "file": "videos3/fr/03-creepy1.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/03-creepy1.mp4",
     "title": "8 faits flippants sur ton corps 😱 #shorts",
@@ -291,14 +311,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "gGl4yea3sHw",
+   "publish_at": "2026-12-18T18:30:00+01:00"
   },
   {
    "file": "videos3/en/03-creepy1.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/03-creepy1.mp4",
     "title": "8 creepy facts about your body 😱 #shorts",
@@ -314,14 +336,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "4kCs_03DgCk",
+   "publish_at": "2026-12-18T20:00:00+01:00"
   },
   {
    "file": "videos3/fr/04-mystery1.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/04-mystery1.mp4",
     "title": "Mystère n°2 : Le navire fantôme Mary Celeste 🔍 #shorts",
@@ -337,14 +361,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "SvyI-m2LxUU",
+   "publish_at": "2026-12-19T18:30:00+01:00"
   },
   {
    "file": "videos3/en/04-mystery1.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/04-mystery1.mp4",
     "title": "Mystery #2: The ghost ship Mary Celeste 🔍 #shorts",
@@ -360,14 +386,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "Xs-OSO7Vs2c",
+   "publish_at": "2026-12-19T20:00:00+01:00"
   },
   {
    "file": "videos2/fr/05-list1.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/05-list1.mp4",
     "title": "8 faits sur l'espace que 99 % des gens ignorent #shorts",
@@ -381,14 +409,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "GBzhWmcL1pM",
+   "publish_at": "2026-12-20T18:30:00+01:00"
   },
   {
    "file": "videos2/en/05-list1.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/en/05-list1.mp4",
     "title": "8 facts about space 99% of people don't know #shorts",
@@ -402,14 +432,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "o3tR2J8xnaE",
+   "publish_at": "2026-12-20T20:00:00+01:00"
   },
   {
    "file": "videos3/fr/05-creepy2.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/05-creepy2.mp4",
     "title": "8 faits flippants sur les parasites 😱 #shorts",
@@ -425,14 +457,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "7JoB-GkPCmU",
+   "publish_at": "2026-12-21T18:30:00+01:00"
   },
   {
    "file": "videos3/en/05-creepy2.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/05-creepy2.mp4",
     "title": "8 creepy facts about parasites 😱 #shorts",
@@ -448,8 +482,12 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
-  },
+   },
+   "video_id": "9D7rYUTt1n4",
+   "publish_at": "2026-12-21T20:00:00+01:00"
+  }
+ ],
+ "queue": [
   {
    "file": "videos2/fr/06-vf1.mp4",
    "account": "178788",
