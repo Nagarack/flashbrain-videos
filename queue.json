@@ -485,15 +485,13 @@
    },
    "video_id": "9D7rYUTt1n4",
    "publish_at": "2026-12-21T20:00:00+01:00"
-  }
- ],
- "queue": [
+  },
   {
    "file": "videos2/fr/06-vf1.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/06-vf1.mp4",
     "title": "Vrai ou faux : ton corps 🤔 Tu fais combien ? #shorts",
@@ -509,14 +507,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "qLXe0C21XXI",
+   "publish_at": "2026-12-22T18:30:00+01:00"
   },
   {
    "file": "videos2/en/06-vf1.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/en/06-vf1.mp4",
     "title": "True or false: your body 🤔 How many can you get? #shorts",
@@ -532,14 +532,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "UmllHBQU-Zg",
+   "publish_at": "2026-12-22T20:00:00+01:00"
   },
   {
    "file": "videos4/fr/01-foot0.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/fr/01-foot0.mp4",
     "title": "8 faits sur la coupe du monde que même les fans ne connaissent pas ⚽ #shorts",
@@ -555,14 +557,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "j6ARHkq1P3c",
+   "publish_at": "2026-12-23T18:30:00+01:00"
   },
   {
    "file": "videos4/en/01-foot0.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/en/01-foot0.mp4",
     "title": "8 facts about the world cup even fans don't know ⚽ #shorts",
@@ -578,14 +582,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "G3tYnUOuxzA",
+   "publish_at": "2026-12-23T20:00:00+01:00"
   },
   {
    "file": "videos3/fr/06-mystery2.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/06-mystery2.mp4",
     "title": "Mystère n°3 : Le signal Wow! 🔍 #shorts",
@@ -601,14 +607,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "KqSPCu-xUu0",
+   "publish_at": "2026-12-24T18:30:00+01:00"
   },
   {
    "file": "videos3/en/06-mystery2.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/06-mystery2.mp4",
     "title": "Mystery #3: The Wow! signal 🔍 #shorts",
@@ -624,14 +632,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "PdFKfCmVx4g",
+   "publish_at": "2026-12-24T20:00:00+01:00"
   },
   {
    "file": "videos4/fr/02-gaming0.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/fr/02-gaming0.mp4",
     "title": "8 faits sur l'histoire du jeu vidéo que même les fans ne connaissent pas 🎮 #shorts",
@@ -647,14 +657,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "c0EdSDfRzSs",
+   "publish_at": "2026-12-25T18:30:00+01:00"
   },
   {
    "file": "videos4/en/02-gaming0.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/en/02-gaming0.mp4",
     "title": "8 facts about video game history even fans don't know 🎮 #shorts",
@@ -670,14 +682,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "eJiwkYCFJlQ",
+   "publish_at": "2026-12-25T20:00:00+01:00"
   },
   {
    "file": "videos2/fr/07-list2.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/07-list2.mp4",
     "title": "8 faits sur ton corps que 99 % des gens ignorent #shorts",
@@ -691,14 +705,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "EdRDGNvgXXU",
+   "publish_at": "2026-12-26T18:30:00+01:00"
   },
   {
    "file": "videos2/en/07-list2.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/en/07-list2.mp4",
     "title": "8 facts about your body 99% of people don't know #shorts",
@@ -712,14 +728,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "sH1HW8h3S_4",
+   "publish_at": "2026-12-26T20:00:00+01:00"
   },
   {
    "file": "videos4/fr/03-foot1.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/fr/03-foot1.mp4",
     "title": "8 faits sur l'histoire du foot que même les fans ne connaissent pas ⚽ #shorts",
@@ -735,14 +753,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "sW_QTVB6j2Q",
+   "publish_at": "2026-12-27T18:30:00+01:00"
   },
   {
    "file": "videos4/en/03-foot1.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/en/03-foot1.mp4",
     "title": "8 facts about football history even fans don't know ⚽ #shorts",
@@ -758,14 +778,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "y-rJRI3LtbU",
+   "publish_at": "2026-12-27T20:00:00+01:00"
   },
   {
    "file": "videos3/fr/07-creepy3.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/07-creepy3.mp4",
     "title": "8 faits flippants sur l'espace 😱 #shorts",
@@ -781,14 +803,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "UWx7w6An6Mk",
+   "publish_at": "2026-12-28T18:30:00+01:00"
   },
   {
    "file": "videos3/en/07-creepy3.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/07-creepy3.mp4",
     "title": "8 creepy facts about space 😱 #shorts",
@@ -804,14 +828,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "AMrEaNy7Y-A",
+   "publish_at": "2026-12-28T20:00:00+01:00"
   },
   {
    "file": "videos4/fr/04-gaming1.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/fr/04-gaming1.mp4",
     "title": "8 faits sur les easter eggs que même les fans ne connaissent pas 🎮 #shorts",
@@ -827,14 +853,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "n-WtWZrHtWU",
+   "publish_at": "2026-12-29T18:30:00+01:00"
   },
   {
    "file": "videos4/en/04-gaming1.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/en/04-gaming1.mp4",
     "title": "8 facts about easter eggs even fans don't know 🎮 #shorts",
@@ -850,14 +878,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "Nkh5b09tz6Q",
+   "publish_at": "2026-12-29T20:00:00+01:00"
   },
   {
    "file": "videos3/fr/21-ccompil0.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/21-ccompil0.mp4",
     "title": "80 faits flippants qui vont te donner des frissons 😱",
@@ -873,14 +903,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "m3yt5-zZadA",
+   "publish_at": "2026-12-30T18:30:00+01:00"
   },
   {
    "file": "videos3/en/21-ccompil0.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/21-ccompil0.mp4",
     "title": "80 Creepy Facts That Will Give You Chills 😱",
@@ -896,14 +928,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "tzDSZJOSf54",
+   "publish_at": "2026-12-30T20:00:00+01:00"
   },
   {
    "file": "videos4/fr/05-foot2.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/fr/05-foot2.mp4",
     "title": "8 faits sur les gardiens de but que même les fans ne connaissent pas ⚽ #shorts",
@@ -919,14 +953,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "F7GIKhWxtj4",
+   "publish_at": "2026-12-31T18:30:00+01:00"
   },
   {
    "file": "videos4/en/05-foot2.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/en/05-foot2.mp4",
     "title": "8 facts about goalkeepers even fans don't know ⚽ #shorts",
@@ -942,8 +978,12 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
-  },
+   },
+   "video_id": "wQf8Ij42X2w",
+   "publish_at": "2026-12-31T20:00:00+01:00"
+  }
+ ],
+ "queue": [
   {
    "file": "videos2/fr/08-story1.mp4",
    "account": "178788",
