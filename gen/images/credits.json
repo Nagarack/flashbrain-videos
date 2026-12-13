@@ -294,14 +294,7 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Struthio_camelus_portrait_Whipsnade_Zoo.jpg/1280px-Struthio_camelus_portrait_Whipsnade_Zoo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "key": "common-ostrich"
  },
- "Computer mouse": {
-  "file": "Computer mouse with Kenyan pattern illustration.png",
-  "license": "CC0",
-  "artist": "Francis Akuka for the Wikimedia Foundation.",
-  "page": "https://commons.wikimedia.org/wiki/File:Computer_mouse_with_Kenyan_pattern_illustration.png",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Computer_mouse_with_Kenyan_pattern_illustration.png/1280px-Computer_mouse_with_Kenyan_pattern_illustration.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "key": "computer-mouse"
- },
+ "Computer mouse": null,
  "Corvus": {
   "file": "Carrion crow (Corvus corone) head.jpg",
   "license": "CC BY 4.0",
@@ -1874,14 +1867,7 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Xbox-Console-wDuke-L.png/1280px-Xbox-Console-wDuke-L.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "key": "xbox-console"
  },
- "Arcade cabinet": {
-  "file": "Borne arcade Pacman.png",
-  "license": "CC BY 4.0",
-  "artist": "Fan de Rétro",
-  "page": "https://commons.wikimedia.org/wiki/File:Borne_arcade_Pacman.png",
-  "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/91/Borne_arcade_Pacman.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "key": "arcade-cabinet"
- },
+ "Arcade cabinet": null,
  "Arthur Ashe Stadium": {
   "file": "Arthur Ashe Stadium 2010.jpg",
   "license": "CC BY 2.0",
@@ -1906,22 +1892,8 @@
   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/32/BBC_Micro_Front_Restored.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
   "key": "bbc-micro"
  },
- "Cathode-ray tube": {
-  "file": "Vladimir Zworykin and a cathode ray tube, 1929 NYT.jpg",
-  "license": "Public domain",
-  "artist": "The New York Times",
-  "page": "https://commons.wikimedia.org/wiki/File:Vladimir_Zworykin_and_a_cathode_ray_tube,_1929_NYT.jpg",
-  "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/80/Vladimir_Zworykin_and_a_cathode_ray_tube%2C_1929_NYT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "key": "cathode-ray-tube"
- },
- "Compact disc": {
-  "file": "Audio CD with Copy Protection (Open Jewel Case – With Compact Disc).jpg",
-  "license": "CC0",
-  "artist": "DiscoA340",
-  "page": "https://commons.wikimedia.org/wiki/File:Audio_CD_with_Copy_Protection_(Open_Jewel_Case_%E2%80%93_With_Compact_Disc).jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Audio_CD_with_Copy_Protection_%28Open_Jewel_Case_%E2%80%93_With_Compact_Disc%29.jpg/1280px-Audio_CD_with_Copy_Protection_%28Open_Jewel_Case_%E2%80%93_With_Compact_Disc%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "key": "compact-disc"
- },
+ "Cathode-ray tube": null,
+ "Compact disc": null,
  "Computer keyboard": {
   "file": "Computer keyboard layout (28808607618).jpg",
   "license": "CC BY 2.0",
@@ -1930,22 +1902,8 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Computer_keyboard_layout_%2828808607618%29.jpg/1280px-Computer_keyboard_layout_%2828808607618%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "key": "computer-keyboard"
  },
- "Computer monitor": {
-  "file": "NOAA's SOS Explorer application on computer monitors.png",
-  "license": "Public domain",
-  "artist": "Hilary Peddicord/NOAA Science on a Sphere",
-  "page": "https://commons.wikimedia.org/wiki/File:NOAA%27s_SOS_Explorer_application_on_computer_monitors.png",
-  "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/de/NOAA%27s_SOS_Explorer_application_on_computer_monitors.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "key": "computer-monitor"
- },
- "Esports": {
-  "file": "Dallas Fuel Fans at Esports Stadium Arlington.jpg",
-  "license": "CC BY 2.0",
-  "artist": "stingrayschuller",
-  "page": "https://commons.wikimedia.org/wiki/File:Dallas_Fuel_Fans_at_Esports_Stadium_Arlington.jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Dallas_Fuel_Fans_at_Esports_Stadium_Arlington.jpg/1280px-Dallas_Fuel_Fans_at_Esports_Stadium_Arlington.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "key": "esports"
- },
+ "Computer monitor": null,
+ "Esports": null,
  "Family Computer": {
   "file": "NES-Console-Set.png",
   "license": "Public domain",
@@ -1970,14 +1928,7 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Nintendo-Game-Boy-Color-FL.png/1280px-Nintendo-Game-Boy-Color-FL.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "key": "game-boy-color"
  },
- "Game Developers Conference": {
-  "file": "Chris Hecker - Game Developers Conference 2010.jpg",
-  "license": "CC BY 2.0",
-  "artist": "Official GDC",
-  "page": "https://commons.wikimedia.org/wiki/File:Chris_Hecker_-_Game_Developers_Conference_2010.jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Chris_Hecker_-_Game_Developers_Conference_2010.jpg/1280px-Chris_Hecker_-_Game_Developers_Conference_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "key": "game-developers-conference"
- },
+ "Game Developers Conference": null,
  "Gamepad": {
   "file": "Nintendo-Switch-Pro-Controller-FL.jpg",
   "license": "Public domain",
@@ -2010,22 +1961,8 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/IBM_PC_XT_color.jpg/1280px-IBM_PC_XT_color.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "key": "ibm-personal-computer"
  },
- "Livestreaming": {
-  "file": "Wise County Messenger. (Decatur, Tex.), Vol. 17, No. 785, Ed. 1 Friday, April 24, 1896 - DPLA - 276dae2728435f284684866187dcbbfa (page 4).jpg",
-  "license": "Public domain",
-  "artist": "Halcomb, N. W",
-  "page": "https://commons.wikimedia.org/wiki/File:Wise_County_Messenger._(Decatur,_Tex.),_Vol._17,_No._785,_Ed._1_Friday,_April_24,_1896_-_DPLA_-_276dae2728435f284684866187dcbbfa_(page_4).jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Wise_County_Messenger._%28Decatur%2C_Tex.%29%2C_Vol._17%2C_No._785%2C_Ed._1_Friday%2C_April_24%2C_1896_-_DPLA_-_276dae2728435f284684866187dcbbfa_%28page_4%29.jpg/1280px-Wise_County_Messenger._%28Decatur%2C_Tex.%29%2C_Vol._17%2C_No._785%2C_Ed._1_Friday%2C_April_24%2C_1896_-_DPLA_-_276dae2728435f284684866187dcbbfa_%28page_4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "key": "livestreaming"
- },
- "Logic gate": {
-  "file": "Online Logic Gates Simulator And Gate Truthtabletools com.png",
-  "license": "CC BY 4.0",
-  "artist": "LearnToRaise",
-  "page": "https://commons.wikimedia.org/wiki/File:Online_Logic_Gates_Simulator_And_Gate_Truthtabletools_com.png",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Online_Logic_Gates_Simulator_And_Gate_Truthtabletools_com.png/1280px-Online_Logic_Gates_Simulator_And_Gate_Truthtabletools_com.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "key": "logic-gate"
- },
+ "Livestreaming": null,
+ "Logic gate": null,
  "Microphone": {
   "file": "GA100 Mic.png",
   "license": "CC BY 4.0",
@@ -2066,14 +2003,7 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Nintendo-Switch-Console-Docked-wJoyConRB.jpg/1280px-Nintendo-Switch-Console-Docked-wJoyConRB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "key": "nintendo-switch"
  },
- "Personal computer": {
-  "file": "Scientist working with personal computer, 2013 (Dell Precision T3500 Workstation).jpeg",
-  "license": "CC BY 2.0",
-  "artist": "Flickr user ipasadelaide (artist: Jennie Groom)",
-  "page": "https://commons.wikimedia.org/wiki/File:Scientist_working_with_personal_computer,_2013_(Dell_Precision_T3500_Workstation).jpeg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Scientist_working_with_personal_computer%2C_2013_%28Dell_Precision_T3500_Workstation%29.jpeg/1280px-Scientist_working_with_personal_computer%2C_2013_%28Dell_Precision_T3500_Workstation%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "key": "personal-computer"
- },
+ "Personal computer": null,
  "Pixel art": {
   "file": "Svetlana Boiko (Sventana) - Saint George the Victorious - pixel art - 2022.jpg",
   "license": "CC BY 4.0",
@@ -2138,14 +2068,7 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Nintendo-Super-NES-Console-101-FL.jpg/1280px-Nintendo-Super-NES-Console-101-FL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "key": "super-nintendo-entertainment-system"
  },
- "Tetromino": {
-  "file": "Tetromino 4 5 tmp.png",
-  "license": "CC0",
-  "artist": "Stannic",
-  "page": "https://commons.wikimedia.org/wiki/File:Tetromino_4_5_tmp.png",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Tetromino_4_5_tmp.png/1280px-Tetromino_4_5_tmp.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "key": "tetromino"
- },
+ "Tetromino": null,
  "Video game arcade": {
   "file": "Arcade video game buttons.jpg",
   "license": "Public domain",
