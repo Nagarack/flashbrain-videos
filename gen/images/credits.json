@@ -1873,5 +1873,317 @@
   "page": "https://commons.wikimedia.org/wiki/File:Xbox-Console-wDuke-L.png",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Xbox-Console-wDuke-L.png/1280px-Xbox-Console-wDuke-L.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "key": "xbox-console"
+ },
+ "Arcade cabinet": {
+  "file": "Borne arcade Pacman.png",
+  "license": "CC BY 4.0",
+  "artist": "Fan de Rétro",
+  "page": "https://commons.wikimedia.org/wiki/File:Borne_arcade_Pacman.png",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/91/Borne_arcade_Pacman.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "key": "arcade-cabinet"
+ },
+ "Arthur Ashe Stadium": {
+  "file": "Arthur Ashe Stadium 2010.jpg",
+  "license": "CC BY 2.0",
+  "artist": "manalahmadkhan",
+  "page": "https://commons.wikimedia.org/wiki/File:Arthur_Ashe_Stadium_2010.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Arthur_Ashe_Stadium_2010.jpg/1280px-Arthur_Ashe_Stadium_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "arthur-ashe-stadium"
+ },
+ "Atari 2600": {
+  "file": "Atari-2600-Wood-4Sw-Set.png",
+  "license": "Public domain",
+  "artist": "Evan-Amos",
+  "page": "https://commons.wikimedia.org/wiki/File:Atari-2600-Wood-4Sw-Set.png",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Atari-2600-Wood-4Sw-Set.png/1280px-Atari-2600-Wood-4Sw-Set.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "atari-2600"
+ },
+ "BBC Micro": {
+  "file": "BBC_Micro_Front_Restored.jpg",
+  "license": "Public domain",
+  "artist": "BBC_Micro.jpeg: Stuart Brady\nderivative work: Ubcule (talk)",
+  "page": "https://commons.wikimedia.org/wiki/File:BBC_Micro_Front_Restored.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/32/BBC_Micro_Front_Restored.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "key": "bbc-micro"
+ },
+ "Cathode-ray tube": {
+  "file": "Vladimir Zworykin and a cathode ray tube, 1929 NYT.jpg",
+  "license": "Public domain",
+  "artist": "The New York Times",
+  "page": "https://commons.wikimedia.org/wiki/File:Vladimir_Zworykin_and_a_cathode_ray_tube,_1929_NYT.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/80/Vladimir_Zworykin_and_a_cathode_ray_tube%2C_1929_NYT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "key": "cathode-ray-tube"
+ },
+ "Compact disc": {
+  "file": "Audio CD with Copy Protection (Open Jewel Case – With Compact Disc).jpg",
+  "license": "CC0",
+  "artist": "DiscoA340",
+  "page": "https://commons.wikimedia.org/wiki/File:Audio_CD_with_Copy_Protection_(Open_Jewel_Case_%E2%80%93_With_Compact_Disc).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Audio_CD_with_Copy_Protection_%28Open_Jewel_Case_%E2%80%93_With_Compact_Disc%29.jpg/1280px-Audio_CD_with_Copy_Protection_%28Open_Jewel_Case_%E2%80%93_With_Compact_Disc%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "compact-disc"
+ },
+ "Computer keyboard": {
+  "file": "Computer keyboard layout (28808607618).jpg",
+  "license": "CC BY 2.0",
+  "artist": "Eric Fischer",
+  "page": "https://commons.wikimedia.org/wiki/File:Computer_keyboard_layout_(28808607618).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Computer_keyboard_layout_%2828808607618%29.jpg/1280px-Computer_keyboard_layout_%2828808607618%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "computer-keyboard"
+ },
+ "Computer monitor": {
+  "file": "NOAA's SOS Explorer application on computer monitors.png",
+  "license": "Public domain",
+  "artist": "Hilary Peddicord/NOAA Science on a Sphere",
+  "page": "https://commons.wikimedia.org/wiki/File:NOAA%27s_SOS_Explorer_application_on_computer_monitors.png",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/de/NOAA%27s_SOS_Explorer_application_on_computer_monitors.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "key": "computer-monitor"
+ },
+ "Esports": {
+  "file": "Dallas Fuel Fans at Esports Stadium Arlington.jpg",
+  "license": "CC BY 2.0",
+  "artist": "stingrayschuller",
+  "page": "https://commons.wikimedia.org/wiki/File:Dallas_Fuel_Fans_at_Esports_Stadium_Arlington.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Dallas_Fuel_Fans_at_Esports_Stadium_Arlington.jpg/1280px-Dallas_Fuel_Fans_at_Esports_Stadium_Arlington.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "esports"
+ },
+ "Family Computer": {
+  "file": "NES-Console-Set.png",
+  "license": "Public domain",
+  "artist": "Evan-Amos",
+  "page": "https://commons.wikimedia.org/wiki/File:NES-Console-Set.png",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/NES-Console-Set.png/1280px-NES-Console-Set.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "family-computer"
+ },
+ "Family Computer Disk System": {
+  "file": "Nintendo-Famicom-Disk-System.png",
+  "license": "Public domain",
+  "artist": "Evan-Amos",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Famicom-Disk-System.png",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Nintendo-Famicom-Disk-System.png/1280px-Nintendo-Famicom-Disk-System.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "family-computer-disk-system"
+ },
+ "Game Boy Color": {
+  "file": "Nintendo-Game-Boy-Color-FL.png",
+  "license": "Public domain",
+  "artist": "Evan-Amos, modified by Gunnar.offel",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Color-FL.png",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Nintendo-Game-Boy-Color-FL.png/1280px-Nintendo-Game-Boy-Color-FL.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "game-boy-color"
+ },
+ "Game Developers Conference": {
+  "file": "Chris Hecker - Game Developers Conference 2010.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Official GDC",
+  "page": "https://commons.wikimedia.org/wiki/File:Chris_Hecker_-_Game_Developers_Conference_2010.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Chris_Hecker_-_Game_Developers_Conference_2010.jpg/1280px-Chris_Hecker_-_Game_Developers_Conference_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "game-developers-conference"
+ },
+ "Gamepad": {
+  "file": "Nintendo-Switch-Pro-Controller-FL.jpg",
+  "license": "Public domain",
+  "artist": "Evan-Amos",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Pro-Controller-FL.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Nintendo-Switch-Pro-Controller-FL.jpg/1280px-Nintendo-Switch-Pro-Controller-FL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "gamepad"
+ },
+ "Gaming computer": {
+  "file": "MSI-Gaming-PC_2024-09-30.png",
+  "license": "CC BY 3.0",
+  "artist": "MoreThanTech",
+  "page": "https://commons.wikimedia.org/wiki/File:MSI-Gaming-PC_2024-09-30.png",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/MSI-Gaming-PC_2024-09-30.png/1280px-MSI-Gaming-PC_2024-09-30.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "gaming-computer"
+ },
+ "IBM PC compatible": {
+  "file": "Compaq_portable.jpg",
+  "license": "Public domain",
+  "artist": "Tiziano Garuti (1000Bit",
+  "page": "https://commons.wikimedia.org/wiki/File:Compaq_portable.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Compaq_portable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "key": "ibm-pc-compatible"
+ },
+ "IBM Personal Computer": {
+  "file": "IBM PC XT color.jpg",
+  "license": "CC BY 3.0",
+  "artist": "Ruben de Rijcke - http://dendmedia.com/vintage/",
+  "page": "https://commons.wikimedia.org/wiki/File:IBM_PC_XT_color.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/IBM_PC_XT_color.jpg/1280px-IBM_PC_XT_color.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "ibm-personal-computer"
+ },
+ "Livestreaming": {
+  "file": "Wise County Messenger. (Decatur, Tex.), Vol. 17, No. 785, Ed. 1 Friday, April 24, 1896 - DPLA - 276dae2728435f284684866187dcbbfa (page 4).jpg",
+  "license": "Public domain",
+  "artist": "Halcomb, N. W",
+  "page": "https://commons.wikimedia.org/wiki/File:Wise_County_Messenger._(Decatur,_Tex.),_Vol._17,_No._785,_Ed._1_Friday,_April_24,_1896_-_DPLA_-_276dae2728435f284684866187dcbbfa_(page_4).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Wise_County_Messenger._%28Decatur%2C_Tex.%29%2C_Vol._17%2C_No._785%2C_Ed._1_Friday%2C_April_24%2C_1896_-_DPLA_-_276dae2728435f284684866187dcbbfa_%28page_4%29.jpg/1280px-Wise_County_Messenger._%28Decatur%2C_Tex.%29%2C_Vol._17%2C_No._785%2C_Ed._1_Friday%2C_April_24%2C_1896_-_DPLA_-_276dae2728435f284684866187dcbbfa_%28page_4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "livestreaming"
+ },
+ "Logic gate": {
+  "file": "Online Logic Gates Simulator And Gate Truthtabletools com.png",
+  "license": "CC BY 4.0",
+  "artist": "LearnToRaise",
+  "page": "https://commons.wikimedia.org/wiki/File:Online_Logic_Gates_Simulator_And_Gate_Truthtabletools_com.png",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Online_Logic_Gates_Simulator_And_Gate_Truthtabletools_com.png/1280px-Online_Logic_Gates_Simulator_And_Gate_Truthtabletools_com.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "logic-gate"
+ },
+ "Microphone": {
+  "file": "GA100 Mic.png",
+  "license": "CC BY 4.0",
+  "artist": "多多123",
+  "page": "https://commons.wikimedia.org/wiki/File:GA100_Mic.png",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/GA100_Mic.png/1280px-GA100_Mic.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "microphone"
+ },
+ "Microsoft Redmond campus": {
+  "file": "Aerial Microsoft West Campus August 2009.jpg",
+  "license": "Public domain",
+  "artist": "Jelson25",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_Microsoft_West_Campus_August_2009.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Aerial_Microsoft_West_Campus_August_2009.jpg/1280px-Aerial_Microsoft_West_Campus_August_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "microsoft-redmond-campus"
+ },
+ "Nintendo 64": {
+  "file": "Nintendo-64-wController-L.jpg",
+  "license": "Public domain",
+  "artist": "Evan-Amos",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-64-wController-L.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Nintendo-64-wController-L.jpg/1280px-Nintendo-64-wController-L.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "nintendo-64"
+ },
+ "Nintendo 64 controller": {
+  "file": "Nintendo-64-Controller-Gray-Flat.jpg",
+  "license": "Public domain",
+  "artist": "Evan-Amos",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-64-Controller-Gray-Flat.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Nintendo-64-Controller-Gray-Flat.jpg/1280px-Nintendo-64-Controller-Gray-Flat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "nintendo-64-controller"
+ },
+ "Nintendo Switch": {
+  "file": "Nintendo-Switch-Console-Docked-wJoyConRB.jpg",
+  "license": "Public domain",
+  "artist": "Evan-Amos",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Nintendo-Switch-Console-Docked-wJoyConRB.jpg/1280px-Nintendo-Switch-Console-Docked-wJoyConRB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "nintendo-switch"
+ },
+ "Personal computer": {
+  "file": "Scientist working with personal computer, 2013 (Dell Precision T3500 Workstation).jpeg",
+  "license": "CC BY 2.0",
+  "artist": "Flickr user ipasadelaide (artist: Jennie Groom)",
+  "page": "https://commons.wikimedia.org/wiki/File:Scientist_working_with_personal_computer,_2013_(Dell_Precision_T3500_Workstation).jpeg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Scientist_working_with_personal_computer%2C_2013_%28Dell_Precision_T3500_Workstation%29.jpeg/1280px-Scientist_working_with_personal_computer%2C_2013_%28Dell_Precision_T3500_Workstation%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "personal-computer"
+ },
+ "Pixel art": {
+  "file": "Svetlana Boiko (Sventana) - Saint George the Victorious - pixel art - 2022.jpg",
+  "license": "CC BY 4.0",
+  "artist": "SventanaArt",
+  "page": "https://commons.wikimedia.org/wiki/File:Svetlana_Boiko_(Sventana)_-_Saint_George_the_Victorious_-_pixel_art_-_2022.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/76/Svetlana_Boiko_%28Sventana%29_-_Saint_George_the_Victorious_-_pixel_art_-_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "key": "pixel-art"
+ },
+ "PlayStation 3": {
+  "file": "PS3_consoles_montage_HQ.png",
+  "license": "Public domain",
+  "artist": "Evan-Amos (original photos)",
+  "page": "https://commons.wikimedia.org/wiki/File:PS3_consoles_montage_HQ.png",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/PS3_consoles_montage_HQ.png/1280px-PS3_consoles_montage_HQ.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "playstation-3"
+ },
+ "PlayStation 4": {
+  "file": "PS4_consoles_montage.jpg",
+  "license": "CC BY 4.0",
+  "artist": "JoeJohnson2 (complied cropped adjusted)",
+  "page": "https://commons.wikimedia.org/wiki/File:PS4_consoles_montage.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/PS4_consoles_montage.jpg/1280px-PS4_consoles_montage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "playstation-4"
+ },
+ "Procedural generation": {
+  "file": "Dragon_trees.jpg",
+  "license": "Public domain",
+  "artist": "User:Solkoll",
+  "page": "https://commons.wikimedia.org/wiki/File:Dragon_trees.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/74/Dragon_trees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "key": "procedural-generation"
+ },
+ "Retrogaming": {
+  "file": "Lange_Nacht_der_Computerspiele_1.JPG",
+  "license": "CC BY 3.0",
+  "artist": "Die Schreibfabrik",
+  "page": "https://commons.wikimedia.org/wiki/File:Lange_Nacht_der_Computerspiele_1.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Lange_Nacht_der_Computerspiele_1.JPG/1280px-Lange_Nacht_der_Computerspiele_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "retrogaming"
+ },
+ "Sega Genesis": {
+  "file": "Sega-Mega-Drive-JP-Mk1-Console-Set.jpg",
+  "license": "Public domain",
+  "artist": "Evan-Amos",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Mega-Drive-JP-Mk1-Console-Set.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Sega-Mega-Drive-JP-Mk1-Console-Set.jpg/1280px-Sega-Mega-Drive-JP-Mk1-Console-Set.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "sega-genesis"
+ },
+ "Stopwatch": {
+  "file": "Stoppuhr hanhart.jpg",
+  "license": "Public domain",
+  "artist": "Stefan (Diskussion).\n\nOriginal uploader was StefanPohl at German Wikipedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Stoppuhr_hanhart.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Stoppuhr_hanhart.jpg/1280px-Stoppuhr_hanhart.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "stopwatch"
+ },
+ "Super Nintendo Entertainment System": {
+  "file": "Nintendo-Super-NES-Console-101-FL.jpg",
+  "license": "Public domain",
+  "artist": "Evan-Amos",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Super-NES-Console-101-FL.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Nintendo-Super-NES-Console-101-FL.jpg/1280px-Nintendo-Super-NES-Console-101-FL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "super-nintendo-entertainment-system"
+ },
+ "Tetromino": {
+  "file": "Tetromino 4 5 tmp.png",
+  "license": "CC0",
+  "artist": "Stannic",
+  "page": "https://commons.wikimedia.org/wiki/File:Tetromino_4_5_tmp.png",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Tetromino_4_5_tmp.png/1280px-Tetromino_4_5_tmp.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "tetromino"
+ },
+ "Video game arcade": {
+  "file": "Arcade video game buttons.jpg",
+  "license": "Public domain",
+  "artist": "Xdgx at English Wikipedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Arcade_video_game_buttons.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/af/Arcade_video_game_buttons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "key": "video-game-arcade"
+ },
+ "Visual Memory Unit": {
+  "file": "Sega-Dreamcast-VMU.jpg",
+  "license": "Public domain",
+  "artist": "Evan-Amos",
+  "page": "https://commons.wikimedia.org/wiki/File:Sega-Dreamcast-VMU.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Sega-Dreamcast-VMU.jpg/1280px-Sega-Dreamcast-VMU.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "visual-memory-unit"
+ },
+ "Webcam": {
+  "file": "Logicool_StreamCam_(cropped).jpg",
+  "license": "CC BY 2.0",
+  "artist": "Masahiko OHKUBO from Kobe, Japan",
+  "page": "https://commons.wikimedia.org/wiki/File:Logicool_StreamCam_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Logicool_StreamCam_%28cropped%29.jpg/1280px-Logicool_StreamCam_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "webcam"
+ },
+ "Xbox One": {
+  "file": "Xbox_One_consoles_montage.png",
+  "license": "Public domain",
+  "artist": "Evan-Amos (original photos)",
+  "page": "https://commons.wikimedia.org/wiki/File:Xbox_One_consoles_montage.png",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Xbox_One_consoles_montage.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "key": "xbox-one"
+ },
+ "Xbox Series X and Series S": {
+  "file": "Xbox Series X and S with controllers (transparent background).png",
+  "license": "CC BY 4.0",
+  "artist": "Newfiebluejay",
+  "page": "https://commons.wikimedia.org/wiki/File:Xbox_Series_X_and_S_with_controllers_(transparent_background).png",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Xbox_Series_X_and_S_with_controllers_%28transparent_background%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "key": "xbox-series-x-and-series-s"
  }
 }
