@@ -799,9 +799,9 @@
     "Spacewar!",
     "Magnavox Odyssey",
     "Pong",
-    "Pac-Man",
+    "Arcade cabinet",
     "Atari video game burial",
-    "Tetris",
+    "Tetromino",
     "Game Boy"
    ],
    "take": {
@@ -811,14 +811,14 @@
   },
   {
    "wiki": [
-    "Adventure (1980 video game)",
+    "Atari 2600",
     "Konami Code",
-    "Doom II",
-    "Minecraft",
-    "Minus World",
-    "MissingNo.",
-    "Star Fox (1993 video game)",
-    "Portal (video game)"
+    "IBM PC compatible",
+    "Gaming computer",
+    "Family Computer",
+    "Game Boy",
+    "Super Nintendo Entertainment System",
+    "Personal computer"
    ],
    "take": {
     "fr": "Le code Konami, je le connais par cœur depuis des années.",
@@ -827,14 +827,14 @@
   },
   {
    "wiki": [
-    "Street Fighter II",
-    "Creeper (Minecraft)",
+    "Video game arcade",
+    "Computer monitor",
     "Space Invaders",
-    "Grand Theft Auto (video game)",
-    "Rocket jumping",
-    "Silent Hill (video game)",
-    "Civilization (video game)",
-    "Super Mario 64"
+    "PlayStation 2",
+    "Computer mouse",
+    "Cathode-ray tube",
+    "IBM Personal Computer",
+    "Nintendo 64"
    ],
    "take": {
     "fr": "Le Creeper né d'un cochon raté, c'est le meilleur accident du jeu vidéo.",
@@ -843,12 +843,12 @@
   },
   {
    "wiki": [
-    "PlayStation (console)",
+    "Compact disc",
     "PlayStation 2",
-    "ROM cartridge",
+    "Nintendo Entertainment System",
     "Wii",
     "Nintendo",
-    "Dreamcast",
+    "Visual Memory Unit",
     "Xbox (console)",
     "Game Boy"
    ],
@@ -859,14 +859,14 @@
   },
   {
    "wiki": [
-    "Minecraft",
-    "Grand Theft Auto V",
-    "Grand Theft Auto V",
+    "Personal computer",
+    "PlayStation 3",
+    "PlayStation 4",
     "Wii Sports",
-    "Mario Kart 8",
-    "Red Dead Redemption 2",
-    "Pokémon",
-    "Tetris"
+    "Nintendo Switch",
+    "Xbox One",
+    "Game Boy Color",
+    "Tetromino"
    ],
    "take": {
     "fr": "Un milliard en 3 jours pour GTA V, plus qu'un film à succès.",
@@ -876,10 +876,10 @@
   {
    "wiki": [
     "Spacewar!",
-    "The International (esports)",
-    "Fortnite World Cup",
-    "League of Legends World Championship",
-    "StarCraft",
+    "Esports",
+    "Arthur Ashe Stadium",
+    "Beijing National Stadium",
+    "Computer keyboard",
     "2022 Asian Games",
     "Esports in South Korea",
     "Beijing National Stadium"
@@ -891,14 +891,14 @@
   },
   {
    "wiki": [
-    "Pac-Man",
-    "Pac-Man",
-    "Tetris (NES video game)",
+    "Arcade cabinet",
+    "Video game arcade",
+    "Nintendo Entertainment System",
     "Donkey Kong (1981 video game)",
-    "Mario",
-    "Sonic the Hedgehog (character)",
-    "The Legend of Zelda (video game)",
-    "Pokémon Red and Blue"
+    "Pixel art",
+    "Sega Genesis",
+    "Family Computer Disk System",
+    "Game Boy"
    ],
    "take": {
     "fr": "Battre Tetris à 13 ans, après 34 ans d'attente, quelle légende.",
@@ -907,9 +907,9 @@
   },
   {
    "wiki": [
-    "Super Mario Bros.",
-    "Elite (video game)",
-    "No Man's Sky",
+    "Family Computer",
+    "BBC Micro",
+    "Procedural generation",
     "PlayStation 3 cluster",
     "Korobeiniki",
     "Virginia-class submarine",
@@ -923,14 +923,14 @@
   },
   {
    "wiki": [
-    "Grand Theft Auto V",
-    "Video game development",
-    "Minecraft",
-    "Stardew Valley",
-    "Undertale",
-    "Minecraft",
-    "Acquisition of Activision Blizzard by Microsoft",
-    "Mario"
+    "PlayStation 3",
+    "Game Developers Conference",
+    "Gaming computer",
+    "Pixel art",
+    "Computer monitor",
+    "Microsoft Redmond campus",
+    "Xbox Series X and Series S",
+    "Microphone"
    ],
    "take": {
     "fr": "Stardew Valley fait par un seul homme, respect total.",
@@ -939,14 +939,14 @@
   },
   {
    "wiki": [
-    "Games Done Quick",
-    "Super Mario Bros.",
-    "The Legend of Zelda: Ocarina of Time",
-    "Speedrun",
-    "Super Mario 64",
-    "Twitch Plays Pokémon",
-    "Video game collecting",
-    "Redstone (Minecraft)"
+    "Livestreaming",
+    "Gamepad",
+    "Nintendo 64 controller",
+    "Stopwatch",
+    "Nintendo 64",
+    "Webcam",
+    "Retrogaming",
+    "Logic gate"
    ],
    "take": {
     "fr": "Un million de joueurs sur la même partie, c'était le chaos total.",
