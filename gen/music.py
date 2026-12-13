@@ -33,6 +33,53 @@ def dark():
     w=wave.open(OUTW,'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(d.tobytes()); w.close()
     sys.exit(0)
 if MODE=='dark': dark()
+
+def energy():
+    """Original high-energy beat (phonk/trap flavour): 808 kick+bass, claps, rolling hats, cowbell-like lead."""
+    SR=44100; T=sum(DURS); n=int(SR*T); out=np.zeros(n)
+    rng=np.random.default_rng(IDX+101)
+    bpm=[140,145,150,138,148][IDX%5]; beat=60/bpm; step=beat/4
+    root=[43.65,41.2,46.25,38.89,49.0][IDX%5]  # F1, E1, F#1, D#1, G1
+    scale=[0,3,5,7,10,12,15]
+    def env(L,a,d): x=np.arange(L)/SR; return np.minimum(1,x/max(a,1e-4))*np.exp(-x/d)
+    def add(sig,t0,g=1.0):
+        s=int(t0*SR); e=min(n,s+len(sig))
+        if s<n: out[s:e]+=g*sig[:e-s]
+    L808=int(SR*0.55); x=np.arange(L808)/SR
+    def b808(f): return np.tanh(2.2*np.sin(2*np.pi*(f+f*1.5*np.exp(-x*35))*x))*np.exp(-x*3.2)
+    Lk=int(SR*0.25); xk=np.arange(Lk)/SR; kick=np.sin(2*np.pi*(55+120*np.exp(-xk*40))*xk)*np.exp(-xk*12)
+    Lc=int(SR*0.18); clap=rng.standard_normal(Lc)*env(Lc,0.001,0.04); clap=np.convolve(clap,np.ones(8)/8,'same')
+    Lh=int(SR*0.04); hat=rng.standard_normal(Lh)*env(Lh,0.0005,0.008); hat=hat-np.convolve(hat,np.ones(6)/6,'same')
+    Lb=int(SR*0.22); xb=np.arange(Lb)/SR
+    def bell(f): return (np.sign(np.sin(2*np.pi*f*xb))*0.6+np.sin(2*np.pi*f*1.5*xb)*0.4)*np.exp(-xb*14)
+    bass_pat=[0,None,None,0,None,None,3,None,0,None,None,5,None,3,None,None]
+    lead=[scale[i] for i in rng.integers(0,len(scale),16)]
+    lead_on=rng.random(16)<0.45
+    nbar=int(T/(beat*4))+2
+    for b in range(nbar):
+        t0=b*beat*4
+        sec=(b//4)%4
+        for k in range(16):
+            tk=t0+k*step
+            if k%4==0: add(kick,tk,0.55)
+            if bass_pat[k] is not None and sec!=3: add(b808(root*2**(bass_pat[k]/12)),tk,0.5)
+            if k in (4,12): add(clap,tk,0.35)
+            roll = sec>=2 and k>=12
+            if k%2==0 or roll:
+                add(hat,tk,0.12)
+                if roll: add(hat,tk+step/2,0.08)
+            if lead_on[k] and sec>=1: add(bell(root*8*2**(lead[k]/12)),tk,0.10)
+    # riser into each scene
+    for st in np.cumsum([0]+DURS[:-1])[1:]:
+        L=int(0.5*SR); s=int(st*SR)-L
+        if s>0: out[s:s+L]+=rng.standard_normal(L)*np.linspace(0,0.12,L)
+    out=np.tanh(out*1.3); out=out/np.max(np.abs(out))*0.8
+    fi=int(SR*0.4); out[:fi]*=np.linspace(0,1,fi); fade=int(SR*1.5); out[-fade:]*=np.linspace(1,0,fade)
+    d=(out*32767).astype(np.int16); d=np.stack([d,d],1)
+    w=wave.open(OUTW,'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(d.tobytes()); w.close()
+    sys.exit(0)
+if MODE=='energy': energy()
+
 SR=44100; T=sum(DURS)
 n=int(SR*T); t=np.arange(n)/SR; out=np.zeros(n)
 bpm=[104,110,116,98,120][IDX%5]; beat=60/bpm

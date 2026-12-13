@@ -15,6 +15,8 @@ TIME = {"fr": "18:30", "en": "20:00"}
 # publication order for each channel: lists, true-or-false and stories interleaved, compilation 4th
 ORDER_DARK = [(k, i) for i in range(10) for k in ("creepy", "mystery")]
 ORDER_DCOMP = [("ccompil", 0), ("mcompil", 0)]
+ORDER_SPORT = [(k, i) for i in range(10) for k in ("foot", "gaming")]
+ORDER_SCOMP = [("fcompil", 0), ("gcompil", 0)]
 BATCH = os.environ.get("BATCH", "main")
 ORDER = [("list", 0), ("vf", 0), ("story", 0), ("compil", 0), ("list", 1), ("vf", 1), ("list", 2), ("story", 1), ("list", 3), ("vf", 2),
          ("list", 4), ("story", 2), ("list", 5), ("vf", 3), ("list", 6), ("story", 3), ("list", 7), ("vf", 4), ("list", 8), ("story", 4), ("list", 9)]
@@ -63,6 +65,29 @@ def meta(lang, kind, idx):
         desc = ("5 idées reçues et vérités surprenantes. Dis-moi ton score en commentaire 👇" if fr
                 else "5 myths and surprising truths. Tell me your score in the comments 👇")
         tags = tags_base + (["vrai ou faux", "idées reçues", "quiz"] if fr else ["true or false", "myths", "quiz"])
+    elif kind in ("foot", "gaming"):
+        D = json.load(open(os.path.join(HERE, f"sport_{lang}.json")))
+        s = D[kind][idx]; th = s["theme"].lower(); emo = "⚽" if kind == "foot" else "🎮"
+        title = f"8 faits {th} que même les fans ne connaissent pas {emo}" if fr else f"8 facts {th} even fans don't know {emo}"
+        desc = ("Tu en connaissais combien ? Dis-le en commentaire 👇\nAbonne-toi pour un nouveau fait chaque jour !" if fr
+                else "How many did you know? Tell me in the comments 👇\nSubscribe for a new fact every day!")
+        tags = tags_base + ((["football", "foot", "anecdotes foot"] if fr else ["football", "soccer", "football facts"]) if kind == "foot"
+                            else (["jeux vidéo", "gaming", "anecdotes jeux vidéo"] if fr else ["gaming", "video games", "gaming facts"]))
+    elif kind in ("fcompil", "gcompil"):
+        kk = "foot" if kind == "fcompil" else "gaming"
+        D = json.load(open(os.path.join(HERE, f"sport_{lang}.json")))
+        durs = json.load(open(os.path.join(ROOT, "videos4", lang, f"{21 if kind == 'fcompil' else 22}-{kind}0.mp4.durs.json")))
+        ch = ["0:00 Introduction" if fr else "0:00 Intro"]
+        for ci, s in enumerate(D[kk]):
+            t = sum(durs[:1 + 9 * ci])
+            ch.append(f"{int(t // 60)}:{int(t % 60):02d} " + (("Faits " if fr else "Facts ") + s["theme"].lower()))
+        word = "foot" if kk == "foot" else "gaming"; emo = "⚽" if kk == "foot" else "🎮"
+        title = f"80 faits {word} incroyables que même les fans ignorent {emo}" if fr else f"80 Incredible {word.capitalize()} Facts Even Fans Don't Know {emo}"
+        intro = (f"80 faits {word} vérifiés, records et anecdotes : lequel t'a le plus surpris ? Dis-le en commentaire !" if fr
+                 else f"80 verified {word} facts, records and stories: which one surprised you most? Tell me in the comments!")
+        tags = tags_base + ([word, "compilation"] if fr else [word, "compilation", "facts"])
+        src = sources_block(lang, [(kk, i) for i in range(10)])
+        return dict(title=title, description=intro + ("\n\nChapitres :\n" if fr else "\n\nChapters:\n") + "\n".join(ch) + src + tail, tags=tags)
     elif kind == "creepy":
         D = json.load(open(os.path.join(HERE, f"dark_{lang}.json")))
         s = D["creepy"][idx]; th = s["theme"].lower()
@@ -112,16 +137,17 @@ def meta(lang, kind, idx):
         lists_desc += ("\n\nChapitres :\n" if fr else "\n\nChapters:\n") + "\n".join(ch)
         return dict(title="80 faits surprenants que 99 % des gens ignorent" if fr else "80 Surprising Facts 99% of People Don't Know",
                     description=lists_desc + sources_block(lang, [("list", i) for i in range(10)]) + tail, tags=tags_base + ["compilation"])
-    if kind not in ("compil", "ccompil", "mcompil"):
+    if kind not in ("compil", "ccompil", "mcompil", "fcompil", "gcompil"):
         title = (title + " #shorts")[:100]
     return dict(title=title, description=desc + sources_block(lang, [(kind, idx)]) + tail, tags=tags)
 
 
 def render(lang):
-    out = os.path.join(ROOT, "videos3" if BATCH in ("dark", "dcomp") else "videos2", lang); os.makedirs(out, exist_ok=True)
+    base_dir = {"dark": "videos3", "dcomp": "videos3", "sport": "videos4", "scomp": "videos4"}.get(BATCH, "videos2")
+    out = os.path.join(ROOT, base_dir, lang); os.makedirs(out, exist_ok=True)
     jobs = []
-    order_ = ORDER_DARK if BATCH == "dark" else ORDER_DCOMP if BATCH == "dcomp" else ORDER
-    for n, (kind, idx) in enumerate(order_, start=20 if BATCH == "dcomp" else 0):
+    order_ = {"dark": ORDER_DARK, "dcomp": ORDER_DCOMP, "sport": ORDER_SPORT, "scomp": ORDER_SCOMP}.get(BATCH, ORDER)
+    for n, (kind, idx) in enumerate(order_, start=20 if BATCH in ("dcomp", "scomp") else 0):
         voice = "male" if n % 2 == 0 else "female"
         name = f"{n + 1:02d}-{kind}{idx}.mp4"
         jobs.append((n, kind, idx, voice, os.path.join(out, name)))
@@ -135,7 +161,7 @@ def render(lang):
     if os.environ.get("SHARD"):
         k, n = map(int, os.environ["SHARD"].split("/"))
         order = [j for j in jobs if j[1] == "compil"] + [j for j in jobs if j[1] != "compil"]
-        if BATCH in ("dark", "dcomp"):
+        if BATCH in ("dark", "dcomp", "sport", "scomp"):
             shards = [order[i::n] for i in range(n)]
         else:
             shards = [[order[0]]] + [[] for _ in range(n - 1)]
@@ -152,7 +178,7 @@ def render(lang):
         manifest.append(dict(order=n, kind=kind, idx=idx, voice=voice, file=os.path.relpath(path, ROOT),
                              **(meta(lang, kind, idx) if not os.environ.get("LIMIT") else {})))
     if not os.environ.get("LIMIT"):
-        name = "manifest.json" if not os.environ.get("SHARD") else f"manifest_{'c' if BATCH == 'dcomp' else ''}part{os.environ['SHARD'].split('/')[0]}.json"
+        name = "manifest.json" if not os.environ.get("SHARD") else f"manifest_{'c' if BATCH in ('dcomp', 'scomp') else ''}part{os.environ['SHARD'].split('/')[0]}.json"
         json.dump(manifest, open(os.path.join(out, name), "w"), ensure_ascii=False, indent=1)
 
 
@@ -187,7 +213,8 @@ def mix():
     q = json.load(open(os.path.join(ROOT, "queue.json")))
     mans = []
     for lang in ("fr", "en"):
-        d = os.path.join(ROOT, "videos3", lang)
+      for vd in ("videos3", "videos4"):
+        d = os.path.join(ROOT, vd, lang)
         if not os.path.isdir(d): continue
         for pre, target in (("manifest_part", "manifest.json"), ("manifest_cpart", "manifest_compil.json")):
             parts = sorted(f for f in os.listdir(d) if f.startswith(pre))
@@ -206,8 +233,8 @@ def mix():
         for c in first:
             c["publish_time_paris"] = TIME[lang]; old.insert(min(3, len(old)), c)
         shorts, longs = [], []
-        for fn in ("manifest.json", "manifest_compil.json"):
-            p = os.path.join(ROOT, "videos3", lang, fn)
+        for fn in [os.path.join(vd, lang, f) for vd in ("videos3", "videos4") for f in ("manifest.json", "manifest_compil.json")]:
+            p = os.path.join(ROOT, fn)
             if not os.path.exists(p): continue
             for m in json.load(open(p)):
                 if m["file"] in have: continue
@@ -230,7 +257,7 @@ def mix():
 
 def refresh():
     """After a full re-render: rebuild the manifests from the shard parts and refresh the metadata of every pending queue item."""
-    for base in ("videos2", "videos3"):
+    for base in ("videos2", "videos3", "videos4"):
         for lang in ("fr", "en"):
             d = os.path.join(ROOT, base, lang)
             if not os.path.isdir(d): continue
@@ -244,7 +271,7 @@ def refresh():
                 json.dump(merged, open(os.path.join(d, target), "w"), ensure_ascii=False, indent=1)
                 for f in parts: os.remove(os.path.join(d, f))
     byfile = {}
-    for base in ("videos2", "videos3"):
+    for base in ("videos2", "videos3", "videos4"):
         for lang in ("fr", "en"):
             for fn in ("manifest.json", "manifest_compil.json"):
                 p = os.path.join(ROOT, base, lang, fn)

@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANG, KIND, IDX, VOICE, OUTFILE = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4], sys.argv[5]
 STILLS = "--stills" in sys.argv
-HORIZ = "--horizontal" in sys.argv or KIND in ("compil", "ccompil", "mcompil")
+HORIZ = "--horizontal" in sys.argv or KIND in ("compil", "ccompil", "mcompil", "fcompil", "gcompil")
 W, H = (1920, 1080) if HORIZ else (1080, 1920)
 FPS = 30
 S = min(W, H) / 1080
@@ -41,6 +41,7 @@ STYLES = ["neon", "paper", "pop"]
 LISTS = json.load(open(os.path.join(HERE, f"lists_{LANG}.json")))
 FORMATS = json.load(open(os.path.join(HERE, "formats.json")))
 DARK = json.load(open(os.path.join(HERE, f"dark_{LANG}.json")))
+SPORT = json.load(open(os.path.join(HERE, f"sport_{LANG}.json")))
 EXTRAS = json.load(open(os.path.join(HERE, "extras.json")))
 _CRED = os.path.join(HERE, "images", "credits.json")
 CREDITS = json.load(open(_CRED)) if os.path.exists(_CRED) and not os.environ.get("NO_IMAGES") else {}
@@ -150,6 +151,35 @@ elif KIND == "mcompil":
             SCENES.append(dict(kind="line", n=i + 1, of=len(V["lines"]), color=tuple(V["color"]), text=l, say=l, mind=2.5, img=cur))
     SCENES.append(outro((225,38,38), f"{TX['mq']} {TX['com']}, et {TX['msub'].lower()}.", [TX["mq"], TX["com"], TX["msub"]], mind=20.0))
     STYLE = "dark"; MIN_TOTAL = 481
+elif KIND in ("foot", "gaming"):
+    SER = SPORT[KIND][IDX]; base = tuple(SER["color"]); WK = EXTRAS[KIND][IDX]["wiki"]; DOWN = IDX % 2 == 1
+    F = facts_of(SER, len(SER["slug"]), WK, DOWN); n = len(F); last_n = 1 if DOWN else n
+    th = SER["theme"].lower(); fr = LANG == "fr"
+    hooks = ([f"{n} faits {th} que même les fans ne connaissent pas. Reste jusqu'au numéro {last_n} !",
+              f"Tu crois tout savoir ? Voici {n} faits {th}. Le numéro {last_n} va te surprendre."] if fr else
+             [f"{n} facts {th} that even fans don't know. Stay for number {last_n}!",
+              f"Think you know it all? Here are {n} facts {th}. Number {last_n} will surprise you."])
+    lab = ("FAITS " if fr else "FACTS ") + SER["theme"]
+    q = ("Tu en connaissais combien ?" if fr else "How many did you know?")
+    SCENES = ([dict(kind="hook", color=base, big=str(n), line=lab, sub=("que même les fans ne connaissent pas" if fr else "even fans don't know"),
+                    last=(f"Reste jusqu'au n°{last_n}" if fr else f"Stay for #{last_n}"), say=hooks[IDX % 2], mind=3.0, img=img_of(WK[0]))] + F +
+              [take_scene(KIND, IDX, base)] +
+              [outro(base, f"{q} {TX['com']}, et abonne-toi pour la suite." if fr else f"{q} {TX['com']}, and subscribe for more.", [q, TX["com"], TX["sub2"]])])
+    STYLE = "pitch" if KIND == "foot" else "arcade"; MIN_TOTAL = 62
+elif KIND in ("fcompil", "gcompil"):
+    kk = "foot" if KIND == "fcompil" else "gaming"; fr = LANG == "fr"
+    word = ("FOOT" if kk == "foot" else "GAMING")
+    SCENES = [dict(kind="hook", color=(0, 200, 120) if kk == "foot" else (170, 110, 255), big="80", line=(f"FAITS {word} INCROYABLES" if fr else f"INCREDIBLE {word} FACTS"),
+                   sub=("que même les fans ne connaissent pas" if fr else "even fans don't know"), last=TX["topics"], mind=4.0,
+                   say=(f"80 faits {word.lower()} incroyables que même les fans ne connaissent pas. Installe-toi, c'est parti !" if fr
+                        else f"80 incredible {word.lower()} facts that even fans don't know. Get comfortable, let's go!"))]
+    for ci, SER in enumerate(SPORT[kk]):
+        SCENES.append(dict(kind="chapter", color=tuple(SER["color"]), num=ci + 1, theme=SER["theme"], ctext=("FAITS " if fr else "FACTS ") + SER["theme"], mind=2.5,
+                           say=f"{TX['chap'].capitalize()} {ci + 1} : {('faits ' if fr else 'facts ')}{SER['theme'].lower()}."))
+        SCENES += facts_of(SER, ci, EXTRAS[kk][ci]["wiki"])
+    q = ("Tu en connaissais combien ?" if fr else "How many did you know?")
+    SCENES.append(outro((0, 200, 120) if kk == "foot" else (170, 110, 255), f"{q} {TX['com']} !", [q, TX["com"], TX["sub2"]], mind=20.0))
+    STYLE = "pitch" if kk == "foot" else "arcade"; MIN_TOTAL = 481
 elif KIND == "creepy":
     SER = DARK["creepy"][IDX]; base = tuple(SER["color"]); WK = EXTRAS["creepy"][IDX]["wiki"]; DOWN = IDX % 2 == 1
     F = facts_of(SER, len(SER["slug"]), WK, DOWN); n = len(F); last_n = 1 if DOWN else n
@@ -323,12 +353,54 @@ def ST(sc):
         return dict(name=s, fg=(30,30,40), sub=(95,95,112), acc=acc, stroke=False, track=(215,208,190), fade=(244,239,227), badge_fg=(255,255,255), badge_bg=acc)
     if s == "pop":
         return dict(name=s, fg=(255,255,255), sub=(235,235,245), acc=tuple(min(255, int(v * 0.5 + 128)) for v in col), stroke=True, track=(255,255,255,), fade=deep(col), badge_fg=deep(col), badge_bg=(255,255,255))
+    if s == "pitch":
+        acc = tuple(min(255, int(0.4 * v + 0.6 * r)) for v, r in zip(col, (255, 230, 60)))
+        return dict(name=s, fg=(255,255,255), sub=(215,235,215), acc=acc, stroke=True, track=(20,70,35), fade=(6,40,18), badge_fg=None, badge_bg=None)
+    if s == "arcade":
+        acc = tuple(min(255, int(0.5 * v + 0.5 * r)) for v, r in zip(col, (0, 255, 230)))
+        return dict(name=s, fg=(255,255,255), sub=(200,190,235), acc=acc, stroke=True, track=(50,30,80), fade=(8,4,20), badge_fg=None, badge_bg=None)
     if s == "dark":
         acc = tuple(int(0.15 * v + 0.85 * r) for v, r in zip(col, (225, 38, 38)))
         return dict(name=s, fg=(236,230,224), sub=(165,155,155), acc=acc, stroke=True, track=(45,38,40), fade=(0,0,0), badge_fg=None, badge_bg=None)
     return dict(name=s, fg=(255,255,255), sub=(190,190,210), acc=col, stroke=True, track=(60,60,75), fade=(0,0,0), badge_fg=None, badge_bg=None)
 
 def background(color, style="neon"):
+    if style == "pitch":
+        # mown grass stripes, field markings (center circle + halfway line), vignette
+        stripe = int(H / 9)
+        bg = np.zeros((H, W, 3), np.uint8)
+        for k in range(0, H, stripe):
+            c = (34, 128, 58) if (k // stripe) % 2 == 0 else (28, 112, 50)
+            bg[k:k + stripe] = c
+        noise = (np.random.default_rng(3).integers(0, 14, (H // 4, W // 4)).astype(np.uint8))
+        n4 = cv2.resize(noise, (W, H), interpolation=cv2.INTER_LINEAR)
+        bg = cv2.subtract(bg, cv2.merge([n4, n4, n4]))
+        lw = max(3, int(5 * S)); col = (205, 225, 205)
+        cv2.line(bg, (0, H // 2), (W, H // 2), col, lw, cv2.LINE_AA)
+        cv2.circle(bg, (W // 2, H // 2), int(min(W, H) * 0.24), col, lw, cv2.LINE_AA)
+        cv2.circle(bg, (W // 2, H // 2), max(4, int(9 * S)), col, -1, cv2.LINE_AA)
+        cv2.rectangle(bg, (int(W * 0.04), int(H * 0.03)), (int(W * 0.96), int(H * 0.97)), col, lw, cv2.LINE_AA)
+        bg = cv2.addWeighted(bg, 0.55, np.zeros_like(bg), 0.45, 0)
+        vx = np.linspace(-1, 1, W)[None, :]; vy = np.linspace(-1, 1, H)[:, None]
+        vig = np.clip(1 - 0.45 * (vx ** 2 + vy ** 2), 0.35, 1)[:, :, None]
+        return np.clip(bg * vig, 0, 255).astype(np.uint8)
+    if style == "arcade":
+        # synthwave grid floor + sun glow + scanlines
+        yy = np.linspace(0, 1, H)[:, None, None]
+        bg = (np.array([24, 8, 44]) * (1 - yy) + np.array([6, 2, 16]) * yy) * np.ones((1, W, 1))
+        bg = bg.astype(np.uint8)
+        hz = int(H * 0.62); col = (150, 40, 125)
+        for k in range(1, 18):
+            y = hz + int((H - hz) * (k / 17) ** 2.2)
+            cv2.line(bg, (0, y), (W, y), col, max(1, int(2 * S)), cv2.LINE_AA)
+        for k in range(-12, 13):
+            cv2.line(bg, (W // 2 + int(k * W * 0.02), hz), (W // 2 + int(k * W * 0.22), H), col, max(1, int(2 * S)), cv2.LINE_AA)
+        glow = np.zeros((H // 4, W // 4, 3), np.float32)
+        cv2.circle(glow, (W // 8, hz // 4), int(min(W, H) / 4 * 0.3), (255, 120, 40), -1)
+        glow = cv2.GaussianBlur(glow, (0, 0), min(W, H) / 4 * 0.12)
+        bg = np.clip(bg.astype(np.float32) + cv2.resize(glow, (W, H)) * 0.55, 0, 255).astype(np.uint8)
+        bg[::4] = (bg[::4].astype(np.float32) * 0.78).astype(np.uint8)
+        return bg
     if style == "paper":
         yy = np.linspace(0, 1, H)[:, None, None]
         bg = (np.array([250,246,236]) * (1 - yy) + np.array([236,229,212]) * yy) * np.ones((1, W, 1))
@@ -392,6 +464,17 @@ random.seed(4)
 PARTS = [(random.random(), random.random(), random.uniform(0.02, 0.06), random.uniform(1.5, 4)) for _ in range(40)]
 
 def particles(frame, t, color, style="neon"):
+    if style == "pitch":
+        for k, (px, py, sp, r) in enumerate(PARTS[:16]):
+            y = ((py - t * sp * 0.25) % 1.0) * H; x = px * W + math.sin(t * 0.8 + k) * 20 * S
+            cv2.circle(frame, (int(x), int(y)), max(2, int(r * 1.2 * S)), (235, 245, 235), -1, lineType=cv2.LINE_AA)
+        return
+    if style == "arcade":
+        for k, (px, py, sp, r) in enumerate(PARTS[:22]):
+            y = ((py + t * sp * 0.5) % 1.0) * H * 0.6; x = px * W
+            s_ = max(3, int(r * 1.5 * S)); c = (0, 255, 230) if k % 2 else (255, 230, 60)
+            if int(t * 3 + k) % 4: cv2.rectangle(frame, (int(x), int(y)), (int(x) + s_, int(y) + s_), c, -1)
+        return
     if style == "paper":
         for k, (px, py, sp, r) in enumerate(PARTS[:22]):
             y = ((py + t * sp * 0.6) % 1.0) * H; x = px * W + math.sin(t + k) * 15 * S
@@ -729,7 +812,7 @@ if not STILLS:
     pk = np.max(np.abs(voice)) or 1.0; voice = voice / pk * 0.89
     with wave.open(f"{OUT}/voice.wav", "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(24000); wf.writeframes((voice * 32767).astype(np.int16).tobytes())
-    subprocess.run([sys.executable, os.path.join(HERE, "music.py"), f"{OUT}/durs.json", str(IDX + (5 if KIND == "vf" else 7 if KIND == "story" else 0)), f"{OUT}/music.wav", "dark" if KIND in ("creepy", "mystery", "ccompil", "mcompil") else "pop"], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, "music.py"), f"{OUT}/durs.json", str(IDX + (5 if KIND == "vf" else 7 if KIND == "story" else 0)), f"{OUT}/music.wav", "dark" if KIND in ("creepy", "mystery", "ccompil", "mcompil") else "energy" if KIND in ("foot", "gaming", "fcompil", "gcompil") else "pop"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{OUT}/list.txt", "-c", "copy", f"{OUT}/silent.mp4"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{OUT}/silent.mp4", "-i", f"{OUT}/voice.wav", "-i", f"{OUT}/music.wav",
                     "-filter_complex", "[1:a]aresample=44100,asplit=2[v1][v2];[2:a]volume=0.30[m];[m][v1]sidechaincompress=threshold=0.03:ratio=10:attack=20:release=400[md];[md][v2]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]",
