@@ -10,7 +10,7 @@ def dark():
         out+=amp*np.sin(2*np.pi*root*mult*t+0.3*np.sin(2*np.pi*0.11*t*mult))*(0.6+0.4*lfo)
     # filtered noise wind
     wnd=rng.standard_normal(n); k=np.ones(400)/400; wnd=np.convolve(wnd,k,'same')
-    out+=wnd*3.0*(0.5+0.5*np.sin(2*np.pi*0.05*t+1))
+    out+=wnd*0.9*(0.5+0.5*np.sin(2*np.pi*0.05*t+1))
     # heartbeat lub-dub every ~1.1 s
     hb=1.1; hx=np.arange(int(SR*0.18))/SR
     thump=np.sin(2*np.pi*(48+40*np.exp(-hx*30))*hx)*np.exp(-hx*22)

@@ -1,0 +1,91 @@
+name: Re-voice FR videos with the user's cloned voice
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {shard: 0}
+          - {shard: 1}
+          - {shard: 2}
+          - {shard: 3}
+          - {shard: 4}
+          - {shard: 5}
+          - {shard: 6}
+          - {shard: 7}
+          - {shard: 8}
+          - {shard: 9}
+          - {shard: 10}
+          - {shard: 11}
+          - {shard: 12}
+          - {shard: 13}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            gen
+            voice
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng rubberband-cli
+          pip install chatterbox-tts opencv-python-headless pillow numpy
+      - name: Decrypt voice
+        env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}
+        run: |
+          printf '%s\n' "$VOICE_KEY" > /tmp/k
+          openssl enc -d -aes-256-cbc -pbkdf2 -in voice/ref_user.wav.enc -out /tmp/ref_user.wav -pass file:/tmp/k
+          rm /tmp/k
+          echo "FR_REF_MALE=/tmp/ref_user.wav" >> $GITHUB_ENV
+          echo "FR_REF_FEMALE=/tmp/ref_user.wav" >> $GITHUB_ENV
+          echo "FR_TTS=chatterbox" >> $GITHUB_ENV
+      - name: Render
+        run: python gen/revoice.py ${{ matrix.shard }} 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v-${{ matrix.shard }}
+          path: out
+          retention-days: 7
+  commit:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/download-artifact@v4
+        with: {path: dl}
+      - run: |
+          sudo apt-get install -y ffmpeg >/dev/null 2>&1 || true
+          for d in dl/v-*; do (cd $d && find . -name '*.mp4' -o -name '*.durs.json') | while read f; do mkdir -p "$(dirname "$f")"; cp -f "$d/$f" "$f"; done; done
+          for f in $(cd dl && find . -name '*.mp4'); do
+            sz=$(stat -c %s "$f")
+            if [ $sz -gt 94000000 ]; then
+              dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+              vb=$(python3 -c "print(int(90*8*1e6/$dur/1000)-170)")
+              ffmpeg -v error -y -i "$f" -c:v libx264 -preset veryfast -b:v ${vb}k -maxrate ${vb}k -bufsize $((vb*2))k -pix_fmt yuv420p -c:a copy -movflags +faststart "${f%.mp4}.tmp.mp4" && mv "${f%.mp4}.tmp.mp4" "$f"
+            fi
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 - <<'PY'
+          import json, sys
+          sys.path.insert(0, "gen"); import build
+          q = json.load(open("queue.json"))
+          for it in q["queue"]:
+              if it["account"] == "178788" and it["status"] == "pending" and "compil" in it["file"]:
+                  kind = it["file"].split("-")[-1][:-5]
+                  m = build.meta("fr", kind, 0); it["params"].update(title=m["title"], description=m["description"])
+          json.dump(q, open("queue.json", "w"), ensure_ascii=False, indent=1)
+          PY
+          git add -A videos2 videos3 videos4 videos5 queue.json
+          git commit -m "Re-voice FR videos with the creator's voice"
+          for i in 1 2 3 4; do git push && break; git pull --rebase origin main || { git checkout --theirs queue.json; git add queue.json; GIT_EDITOR=true git rebase --continue; }; done
