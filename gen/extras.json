@@ -167,8 +167,8 @@
     "Vatnajökull",
     "Quebec City",
     "Paubrasilia",
-    "Tikal",
-    "Badshahi Mosque",
+    "Tikal Temple I",
+    "Lahore Fort",
     "Franks"
    ],
    "take": {
@@ -323,15 +323,15 @@
   },
   {
    "wiki": [
-    "Wallachia",
-    "Order of the Dragon",
+    "Curtea de Argeș Monastery",
+    "Sighișoara",
     null,
     "Edirne",
     "Poenari Castle",
     "Târgoviște",
-    "Snagov Monastery",
+    "Snagov",
     "Whitby Abbey",
-    "Bran Castle",
+    "Bran, Brașov",
     null
    ],
    "take": {
@@ -505,10 +505,10 @@
    "wiki": [
     "Catacombs of Paris",
     "Holy Innocents' Cemetery",
-    "Ossuary",
+    "Denfert-Rochereau station",
     "Mines of Paris",
-    "Rue Denfert-Rochereau",
-    "Philibert Aspairt",
+    "Montsouris",
+    "Val-de-Grâce",
     "Palais de Chaillot",
     "Place Denfert-Rochereau"
    ],
@@ -522,10 +522,10 @@
     "Château de Brissac",
     "Château de Tiffauges",
     "Brocéliande",
-    "Rennes-le-Château",
-    "Gouffre de Padirac",
-    "Rocamadour",
-    "Château de Châteaubriant",
+    "Tour Magdala",
+    "Padirac",
+    "Lot (river)",
+    "Châteaubriant",
     "Père Lachaise Cemetery"
    ],
    "take": {
@@ -698,14 +698,14 @@
   {
    "wiki": [
     "Beast of Gévaudan",
-    "Margeride",
+    "Mont Mouchet",
     null,
-    "Gray wolf",
-    "Château de Versailles",
+    "Eurasian wolf",
+    "Palace of Versailles",
     null,
-    "Gévaudan",
-    "Lozère",
-    "Wolfdog",
+    "Saugues",
+    "Mende, Lozère",
+    "Czechoslovakian Wolfdog",
     null
    ],
    "take": {
@@ -1043,10 +1043,10 @@
     "Ocean Drive",
     "Las Vegas Strip",
     "PlayStation 5",
-    "Florida Keys",
+    "Overseas Highway",
     "Edinburgh",
-    "Dundee",
-    "Times Square"
+    "Dundee Law",
+    "Wall Street"
    ],
    "take": {
     "fr": "Franchement, 3,79 milliards en un jour, c'est plus qu'un film Marvel entier.",
