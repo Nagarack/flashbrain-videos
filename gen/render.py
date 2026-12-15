@@ -317,6 +317,8 @@ class Block:
     def __init__(self, text, f, fill, y, maxw, stroke=0):
         self.items = []
         for p in (" ?", " !", " :", " ;", " %", " »"): text = text.replace(p, "\u00a0" + p[1:])
+        while f.size > 20 and max(f.getlength(w) for w in text.split(" ")) > maxw:
+            f = f.font_variant(size=int(f.size * 0.92))
         sp = f.getlength(" ")
         lh = int(f.size * 1.18)
         lines = wrap(text.split(" "), f, maxw)
