@@ -1,0 +1,1 @@
+n="46 - 8 creepy facts about haunted places in France.mp4"; if [ "$(stat -c %s "$n")" != "17326946" ]; then curl -sfL -o _v46.part "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/b30ca7475c51058e09be95c00c3f59ce8c8fb857/videos5/en/05-creepy11.mp4" && [ "$(stat -c %s _v46.part)" = "17326946" ] && mv -f _v46.part "$n"; fi; stat -c %s "$n"
