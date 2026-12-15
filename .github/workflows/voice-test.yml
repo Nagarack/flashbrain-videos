@@ -1,0 +1,39 @@
+name: Voice clone test (FR)
+on:
+  workflow_dispatch:
+    inputs:
+      kind: {default: "mystery"}
+      idx: {default: "10"}
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng rubberband-cli
+          pip install chatterbox-tts opencv-python-headless pillow numpy
+      - name: Decrypt voice
+        env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}
+        run: |
+          printf '%s\n' "$VOICE_KEY" > /tmp/k
+          openssl enc -d -aes-256-cbc -pbkdf2 -in voice/ref_user.wav.enc -out /tmp/ref_user.wav -pass file:/tmp/k
+          rm /tmp/k
+          echo "FR_REF_MALE=/tmp/ref_user.wav" >> $GITHUB_ENV
+          echo "FR_REF_FEMALE=/tmp/ref_user.wav" >> $GITHUB_ENV
+          echo "FR_TTS=chatterbox" >> $GITHUB_ENV
+      - name: Render
+        run: |
+          mkdir -p samples
+          python gen/render.py fr ${{ inputs.kind }} ${{ inputs.idx }} male samples/test_voix_${{ inputs.kind }}${{ inputs.idx }}.mp4
+          rm -rf samples/*.parts
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add samples/*.mp4 && git commit -m "Voice clone test" && for i in 1 2 3; do git push && break; git pull --rebase origin main; done
