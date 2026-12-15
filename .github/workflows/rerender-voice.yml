@@ -66,7 +66,7 @@ jobs:
       - run: |
           sudo apt-get install -y ffmpeg >/dev/null 2>&1 || true
           for d in dl/v-*; do (cd $d && find . -name '*.mp4' -o -name '*.durs.json') | while read f; do mkdir -p "$(dirname "$f")"; cp -f "$d/$f" "$f"; done; done
-          for f in $(cd dl && find . -name '*.mp4'); do
+          for f in $(for d in dl/v-*; do (cd $d && find . -name '*.mp4'); done); do
             sz=$(stat -c %s "$f")
             if [ $sz -gt 94000000 ]; then
               dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
