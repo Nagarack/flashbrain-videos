@@ -126,7 +126,7 @@ elif KIND == "story":
         SCENES.append(dict(kind="line", n=i + 1, of=len(V["lines"]), color=off[i % len(off)] if i % 3 == 2 else base, text=l, say=l, mind=2.5, img=cur))
     SCENES.append(take_scene("story", IDX, base))
     SCENES.append(outro(base, f"{TX['storyq']} {TX['sub3']} !", [TX["storyq"], TX["com"], TX["sub3"]]))
-    STYLE = STYLES[(IDX + 1 + (1 if LANG == "en" else 0)) % 3]; MIN_TOTAL = 61
+    STYLE = "dark" if V.get("slug") == "vrai-dracula" else STYLES[(IDX + 1 + (1 if LANG == "en" else 0)) % 3]; MIN_TOTAL = 61
 elif KIND == "ccompil":
     fr = LANG == "fr"
     SCENES = [dict(kind="hook", color=(225,38,38), big="80", line="FAITS FLIPPANTS" if fr else "CREEPY FACTS", sub=TX["csub"], last=TX["topics"], mind=4.0,
@@ -812,7 +812,7 @@ if not STILLS:
     pk = np.max(np.abs(voice)) or 1.0; voice = voice / pk * 0.89
     with wave.open(f"{OUT}/voice.wav", "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(24000); wf.writeframes((voice * 32767).astype(np.int16).tobytes())
-    subprocess.run([sys.executable, os.path.join(HERE, "music.py"), f"{OUT}/durs.json", str(IDX + (5 if KIND == "vf" else 7 if KIND == "story" else 0)), f"{OUT}/music.wav", "dark" if KIND in ("creepy", "mystery", "ccompil", "mcompil") else "energy" if KIND in ("foot", "gaming", "fcompil", "gcompil") else "pop"], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, "music.py"), f"{OUT}/durs.json", str(IDX + (5 if KIND == "vf" else 7 if KIND == "story" else 0)), f"{OUT}/music.wav", "dark" if KIND in ("creepy", "mystery", "ccompil", "mcompil") or STYLE == "dark" else "energy" if KIND in ("foot", "gaming", "fcompil", "gcompil") else "pop"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{OUT}/list.txt", "-c", "copy", f"{OUT}/silent.mp4"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{OUT}/silent.mp4", "-i", f"{OUT}/voice.wav", "-i", f"{OUT}/music.wav",
                     "-filter_complex", "[1:a]aresample=44100,asplit=2[v1][v2];[2:a]volume=0.30[m];[m][v1]sidechaincompress=threshold=0.03:ratio=10:attack=20:release=400[md];[md][v2]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]",

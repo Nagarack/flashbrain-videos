@@ -1,0 +1,103 @@
+name: Render the new trend batch (videos5)
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Optional filter, e.g. en-dark (lang-batch). Empty = everything"
+        default: ""
+      commit:
+        default: "yes"
+permissions:
+  contents: write
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lang: en, batch: new, shard: 0, of: 2}
+          - {lang: en, batch: new, shard: 1, of: 2}
+          - {lang: fr, batch: new, shard: 0, of: 3}
+          - {lang: fr, batch: new, shard: 1, of: 3}
+          - {lang: fr, batch: new, shard: 2, of: 3}
+    steps:
+      - uses: actions/checkout@v4
+        if: inputs.only == '' || inputs.only == format('{0}-{1}', matrix.lang, matrix.batch)
+        with:
+          sparse-checkout: gen
+      - uses: actions/setup-python@v5
+        if: inputs.only == '' || inputs.only == format('{0}-{1}', matrix.lang, matrix.batch)
+        with:
+          python-version: "3.11"
+      - name: Install
+        if: inputs.only == '' || inputs.only == format('{0}-{1}', matrix.lang, matrix.batch)
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng rubberband-cli
+          if [ "${{ matrix.lang }}" = "en" ]; then
+            pip install "kokoro>=0.9.4" "misaki[en]" soundfile opencv-python-headless pillow numpy
+          else
+            pip install chatterbox-tts piper-tts opencv-python-headless pillow numpy
+            mkdir -p gen/models
+            curl -sSfL -o gen/models/fr_FR-upmc-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx
+            curl -sSfL -o gen/models/fr_FR-upmc-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx.json
+            python -c "
+          import wave
+          from piper import PiperVoice, SynthesisConfig
+          v=PiperVoice.load('gen/models/fr_FR-upmc-medium.onnx')
+          T='Bonjour à tous, aujourd’hui je vais vous raconter des histoires vraies et surprenantes, que très peu de gens connaissent. Restez bien jusqu’à la fin.'
+          with wave.open('gen/models/ref_pierre.wav','wb') as wf: v.synthesize_wav(T, wf, syn_config=SynthesisConfig(speaker_id=1))
+          with wave.open('gen/models/ref_jessica.wav','wb') as wf: v.synthesize_wav(T, wf, syn_config=SynthesisConfig(speaker_id=0))"
+            echo "FR_REF_MALE=$PWD/gen/models/ref_pierre.wav" >> $GITHUB_ENV
+            echo "FR_REF_FEMALE=$PWD/gen/models/ref_jessica.wav" >> $GITHUB_ENV
+            echo "FR_TTS=chatterbox" >> $GITHUB_ENV
+            python -c "from chatterbox.mtl_tts import ChatterboxMultilingualTTS as M; m=M.from_pretrained(device='cpu'); m.generate('Bonjour.', language_id='fr')"
+          fi
+      - name: Render
+        if: inputs.only == '' || inputs.only == format('{0}-{1}', matrix.lang, matrix.batch)
+        run: python gen/build.py render ${{ matrix.lang }}
+        env:
+          BATCH: ${{ matrix.batch }}
+          SHARD: ${{ matrix.shard }}/${{ matrix.of }}
+          JOBS: "2"
+      - uses: actions/upload-artifact@v4
+        if: always() && (inputs.only == '' || inputs.only == format('{0}-{1}', matrix.lang, matrix.batch))
+        with:
+          name: r-${{ matrix.lang }}-${{ matrix.batch }}-${{ matrix.shard }}
+          path: videos5/${{ matrix.lang }}
+          retention-days: 7
+  commit:
+    needs: render
+    if: ${{ always() && inputs.commit == 'yes' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - run: |
+          for d in dl/r-*; do
+            n=$(basename $d); lang=$(echo $n | cut -d- -f2); batch=$(echo $n | cut -d- -f3)
+            dst=videos5/$lang
+            mkdir -p $dst; rm -rf $d/*.parts; cp -f $d/* $dst/ 2>/dev/null || true
+          done
+          sudo apt-get install -y ffmpeg >/dev/null 2>&1 || true
+          for f in videos5/*/*.mp4; do
+            sz=$(stat -c %s "$f")
+            if [ $sz -gt 94000000 ]; then
+              dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+              vb=$(python3 -c "print(int(90*8*1e6/$dur/1000)-170)")
+              ffmpeg -v error -y -i "$f" -c:v libx264 -preset veryfast -b:v ${vb}k -maxrate ${vb}k -bufsize $((vb*2))k -pix_fmt yuv420p -c:a copy -movflags +faststart "${f%.mp4}.tmp.mp4" && mv "${f%.mp4}.tmp.mp4" "$f"
+              echo "recompressed $f: $sz -> $(stat -c %s "$f")"
+            fi
+          done
+          for l in fr en; do d=videos5/$l; parts=$(ls $d/manifest_part*.json 2>/dev/null); [ -n "$parts" ] && python3 -c "import json,sys;m=sorted(sum((json.load(open(f)) for f in sys.argv[1:]),[]),key=lambda x:x['order']);json.dump(m,open('$d/manifest.json','w'),ensure_ascii=False,indent=1)" $parts && rm -f $parts; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos5
+          git commit -m "Add new trend batch (videos5)"
+          for i in 1 2 3; do git push && break; git pull --rebase origin main; done
