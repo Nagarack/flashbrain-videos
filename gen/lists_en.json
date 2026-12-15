@@ -508,5 +508,56 @@
     "and can hold grudges for years"
    ]
   ]
+ },
+ {
+  "slug": "11-pays",
+  "theme": "ABOUT COUNTRY NAMES",
+  "color": [
+   90,
+   200,
+   255
+  ],
+  "facts": [
+   [
+    "ARGENTINA",
+    "comes from the Latin word for silver",
+    "explorers hoped to find mountains of silver"
+   ],
+   [
+    "VENEZUELA",
+    "means little Venice",
+    "because of the stilt houses explorers saw on the water"
+   ],
+   [
+    "ICELAND",
+    "means land of ice",
+    "while Greenland, the green land, is far icier"
+   ],
+   [
+    "CANADA",
+    "comes from an Iroquoian word meaning village",
+    "Jacques Cartier took it as the country's name"
+   ],
+   [
+    "BRAZIL",
+    "is named after a tree",
+    "brazilwood, whose red wood was used as dye"
+   ],
+   [
+    "GUATEMALA",
+    "comes from the Nahuatl language",
+    "its name may mean place of many trees"
+   ],
+   [
+    "PAKISTAN",
+    "is a name invented in 1933",
+    "built from the names of several regions"
+   ],
+   [
+    "FRANCE",
+    "is named after a Germanic people",
+    "the Franks, whose name may mean free or bold"
+   ]
+  ]
  }
 ]

@@ -17,6 +17,7 @@ ORDER_DARK = [(k, i) for i in range(10) for k in ("creepy", "mystery")]
 ORDER_DCOMP = [("ccompil", 0), ("mcompil", 0)]
 ORDER_SPORT = [(k, i) for i in range(10) for k in ("foot", "gaming")]
 ORDER_SCOMP = [("fcompil", 0), ("gcompil", 0)]
+ORDER_NEW = [("gaming", 10), ("creepy", 10), ("mystery", 10), ("story", 5), ("creepy", 11), ("list", 10)]
 BATCH = os.environ.get("BATCH", "main")
 ORDER = [("list", 0), ("vf", 0), ("story", 0), ("compil", 0), ("list", 1), ("vf", 1), ("list", 2), ("story", 1), ("list", 3), ("vf", 2),
          ("list", 4), ("story", 2), ("list", 5), ("vf", 3), ("list", 6), ("story", 3), ("list", 7), ("vf", 4), ("list", 8), ("story", 4), ("list", 9)]
@@ -78,7 +79,7 @@ def meta(lang, kind, idx):
         D = json.load(open(os.path.join(HERE, f"sport_{lang}.json")))
         durs = json.load(open(os.path.join(ROOT, "videos4", lang, f"{21 if kind == 'fcompil' else 22}-{kind}0.mp4.durs.json")))
         ch = ["0:00 Introduction" if fr else "0:00 Intro"]
-        for ci, s in enumerate(D[kk]):
+        for ci, s in enumerate(D[kk][:10]):
             t = sum(durs[:1 + 9 * ci])
             ch.append(f"{int(t // 60)}:{int(t % 60):02d} " + (("Faits " if fr else "Facts ") + s["theme"].lower()))
         word = "foot" if kk == "foot" else "gaming"; emo = "⚽" if kk == "foot" else "🎮"
@@ -111,7 +112,7 @@ def meta(lang, kind, idx):
         D = json.load(open(os.path.join(HERE, f"dark_{lang}.json")))
         durs = json.load(open(os.path.join(ROOT, "videos3", lang, f"{21 if kind == 'ccompil' else 22}-{kind}0.mp4.durs.json")))
         ch = ["0:00 Introduction" if fr else "0:00 Intro"]
-        for ci, s in enumerate(D["creepy" if kind == "ccompil" else "mystery"]):
+        for ci, s in enumerate(D["creepy" if kind == "ccompil" else "mystery"][:10]):
             t = sum(durs[:1 + 9 * ci])
             name = (("Faits flippants " if fr else "Creepy facts ") + s["theme"].lower()) if kind == "ccompil" else nice(s["title"])
             ch.append(f"{int(t // 60)}:{int(t % 60):02d} {name}")
@@ -131,7 +132,7 @@ def meta(lang, kind, idx):
         lists_desc = open(os.path.join(HERE, f"compil_{lang}.txt")).read().strip()
         durs = json.load(open(os.path.join(ROOT, "videos2", lang, f"04-compil0.mp4.durs.json")))
         ch = ["0:00 Intro" if not fr else "0:00 Introduction"]
-        for ci, s in enumerate(lists):
+        for ci, s in enumerate(lists[:10]):
             t = sum(durs[:1 + 9 * ci]); th = s["theme"].replace(" (2)", " (bis)" if fr else " (part 2)").lower()
             ch.append(f"{int(t // 60)}:{int(t % 60):02d} {th[:1].upper() + th[1:]}")
         lists_desc += ("\n\nChapitres :\n" if fr else "\n\nChapters:\n") + "\n".join(ch)
@@ -143,10 +144,10 @@ def meta(lang, kind, idx):
 
 
 def render(lang):
-    base_dir = {"dark": "videos3", "dcomp": "videos3", "sport": "videos4", "scomp": "videos4"}.get(BATCH, "videos2")
+    base_dir = {"dark": "videos3", "dcomp": "videos3", "sport": "videos4", "scomp": "videos4", "new": "videos5"}.get(BATCH, "videos2")
     out = os.path.join(ROOT, base_dir, lang); os.makedirs(out, exist_ok=True)
     jobs = []
-    order_ = {"dark": ORDER_DARK, "dcomp": ORDER_DCOMP, "sport": ORDER_SPORT, "scomp": ORDER_SCOMP}.get(BATCH, ORDER)
+    order_ = {"dark": ORDER_DARK, "dcomp": ORDER_DCOMP, "sport": ORDER_SPORT, "scomp": ORDER_SCOMP, "new": ORDER_NEW}.get(BATCH, ORDER)
     for n, (kind, idx) in enumerate(order_, start=20 if BATCH in ("dcomp", "scomp") else 0):
         voice = "male" if n % 2 == 0 else "female"
         name = f"{n + 1:02d}-{kind}{idx}.mp4"
@@ -161,7 +162,7 @@ def render(lang):
     if os.environ.get("SHARD"):
         k, n = map(int, os.environ["SHARD"].split("/"))
         order = [j for j in jobs if j[1] == "compil"] + [j for j in jobs if j[1] != "compil"]
-        if BATCH in ("dark", "dcomp", "sport", "scomp"):
+        if BATCH in ("dark", "dcomp", "sport", "scomp", "new"):
             shards = [order[i::n] for i in range(n)]
         else:
             shards = [[order[0]]] + [[] for _ in range(n - 1)]

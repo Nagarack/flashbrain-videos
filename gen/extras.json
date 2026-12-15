@@ -159,6 +159,22 @@
     "fr": "Les corbeaux qui se souviennent des visages, ça me fait un peu peur.",
     "en": "Crows remembering faces kind of scares me."
    }
+  },
+  {
+   "wiki": [
+    "Río de la Plata",
+    "Lake Maracaibo",
+    "Vatnajökull",
+    "Quebec City",
+    "Paubrasilia",
+    "Tikal",
+    "Badshahi Mosque",
+    "Franks"
+   ],
+   "take": {
+    "fr": "L'Islande et le Groenland, on dirait une blague de géographe.",
+    "en": "Iceland and Greenland sound like a geographer's prank."
+   }
   }
  ],
  "vf": [
@@ -303,6 +319,24 @@
    "take": {
     "fr": "Réparer un vaisseau spatial avec du ruban adhésif... respect total.",
     "en": "Fixing a spaceship with duct tape... total respect."
+   }
+  },
+  {
+   "wiki": [
+    "Wallachia",
+    "Order of the Dragon",
+    null,
+    "Edirne",
+    "Poenari Castle",
+    "Târgoviște",
+    "Snagov Monastery",
+    "Whitby Abbey",
+    "Bran Castle",
+    null
+   ],
+   "take": {
+    "fr": "L'histoire vraie est plus effrayante que le roman, non ?",
+    "en": "The true story is scarier than the novel, right?"
    }
   }
  ],
@@ -466,6 +500,38 @@
     "fr": "L'épidémie de danse de 1518 reste un vrai mystère pour moi.",
     "en": "The 1518 dancing plague is still a real mystery to me."
    }
+  },
+  {
+   "wiki": [
+    "Catacombs of Paris",
+    "Holy Innocents' Cemetery",
+    "Ossuary",
+    "Mines of Paris",
+    "Rue Denfert-Rochereau",
+    "Philibert Aspairt",
+    "Palais de Chaillot",
+    "Place Denfert-Rochereau"
+   ],
+   "take": {
+    "fr": "Un cinéma secret sous des millions de squelettes... je n'irais pas voir un film d'horreur là-bas.",
+    "en": "A secret cinema under millions of skeletons... I wouldn't watch a horror movie down there."
+   }
+  },
+  {
+   "wiki": [
+    "Château de Brissac",
+    "Château de Tiffauges",
+    "Brocéliande",
+    "Rennes-le-Château",
+    "Gouffre de Padirac",
+    "Rocamadour",
+    "Château de Châteaubriant",
+    "Père Lachaise Cemetery"
+   ],
+   "take": {
+    "fr": "Rocamadour et son épée dans la falaise, c'est mon préféré.",
+    "en": "Rocamadour and its sword in the cliff is my favorite."
+   }
   }
  ],
  "mystery": [
@@ -627,6 +693,24 @@
    "take": {
     "fr": "J'irais bien camper là-bas pour les voir moi-même.",
     "en": "I'd love to camp there and see them myself."
+   }
+  },
+  {
+   "wiki": [
+    "Beast of Gévaudan",
+    "Margeride",
+    null,
+    "Gray wolf",
+    "Château de Versailles",
+    null,
+    "Gévaudan",
+    "Lozère",
+    "Wolfdog",
+    null
+   ],
+   "take": {
+    "fr": "Ma théorie : plusieurs loups, et la peur a fait le reste.",
+    "en": "My theory: several wolves, and fear did the rest."
    }
   }
  ],
@@ -951,6 +1035,22 @@
    "take": {
     "fr": "Un million de joueurs sur la même partie, c'était le chaos total.",
     "en": "A million players in the same game was total chaos."
+   }
+  },
+  {
+   "wiki": [
+    "Miami",
+    "Ocean Drive",
+    "Las Vegas Strip",
+    "PlayStation 5",
+    "Florida Keys",
+    "Edinburgh",
+    "Dundee",
+    "Times Square"
+   ],
+   "take": {
+    "fr": "Franchement, 3,79 milliards en un jour, c'est plus qu'un film Marvel entier.",
+    "en": "Honestly, 3.79 billion in one day beats an entire Marvel movie."
    }
   }
  ]

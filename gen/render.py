@@ -94,7 +94,7 @@ if KIND == "list":
 elif KIND == "compil":
     SCENES = [dict(kind="hook", color=(255,196,0), big="80", line=TX["big"], last=TX["topics"], mind=4.0,
                    say="80 faits surprenants que 99 pour cent des gens ignorent. C'est parti !" if LANG == "fr" else "80 surprising facts that 99 percent of people don't know. Let's go!")]
-    for ci, SER in enumerate(LISTS):
+    for ci, SER in enumerate(LISTS[:10]):
         th = SER["theme"].replace(" (2)", " (BIS)" if LANG == "fr" else " (PART 2)")
         SCENES.append(dict(kind="chapter", color=tuple(SER["color"]), num=ci + 1, theme=th, mind=2.5,
                            say=f"{TX['chap'].capitalize()} {ci + 1} : {TX['facts'].strip().lower()} {th.lower()}."))
@@ -131,7 +131,7 @@ elif KIND == "ccompil":
     fr = LANG == "fr"
     SCENES = [dict(kind="hook", color=(225,38,38), big="80", line="FAITS FLIPPANTS" if fr else "CREEPY FACTS", sub=TX["csub"], last=TX["topics"], mind=4.0,
                    say="80 faits flippants qui vont te donner des frissons. Installe-toi... si tu oses." if fr else "80 creepy facts that will give you chills. Get comfortable... if you dare.")]
-    for ci, SER in enumerate(DARK["creepy"]):
+    for ci, SER in enumerate(DARK["creepy"][:10]):
         SCENES.append(dict(kind="chapter", color=tuple(SER["color"]), num=ci + 1, theme=SER["theme"], ctext=TX["creepy"] + SER["theme"], mind=2.5,
                            say=f"{TX['chap'].capitalize()} {ci + 1} : {TX['creepy'].strip().lower()} {SER['theme'].lower()}."))
         SCENES += facts_of(SER, ci, EXTRAS["creepy"][ci]["wiki"])
@@ -142,7 +142,7 @@ elif KIND == "mcompil":
     SCENES = [dict(kind="hook", color=(225,38,38), big="10", line="MYSTÈRES JAMAIS RÉSOLUS" if fr else "UNSOLVED MYSTERIES",
                    sub="que personne n'a jamais expliqués" if fr else "that no one has ever explained", last="Et toi, tu as une théorie ?" if fr else "What's your theory?", mind=4.0,
                    say="10 mystères que personne n'a jamais résolus. Écoute bien, et dis-moi ta théorie." if fr else "10 mysteries that no one has ever solved. Listen closely, and tell me your theory.")]
-    for ci, V in enumerate(DARK["mystery"]):
+    for ci, V in enumerate(DARK["mystery"][:10]):
         SCENES.append(dict(kind="chapter", color=tuple(V["color"]), num=ci + 1, theme=V["title"], ctext=V["title"], label=f"{'MYSTÈRE' if fr else 'MYSTERY'} {ci + 1}", mind=3.0,
                            say=f"{'Mystère' if fr else 'Mystery'} {ci + 1} : {nice(V['title'])}."))
         WK = EXTRAS["mystery"][ci]["wiki"]; cur = img_of(WK[0]); SCENES[-1]["img"] = cur
@@ -173,7 +173,7 @@ elif KIND in ("fcompil", "gcompil"):
                    sub=("que même les fans ne connaissent pas" if fr else "even fans don't know"), last=TX["topics"], mind=4.0,
                    say=(f"80 faits {word.lower()} incroyables que même les fans ne connaissent pas. Installe-toi, c'est parti !" if fr
                         else f"80 incredible {word.lower()} facts that even fans don't know. Get comfortable, let's go!"))]
-    for ci, SER in enumerate(SPORT[kk]):
+    for ci, SER in enumerate(SPORT[kk][:10]):
         SCENES.append(dict(kind="chapter", color=tuple(SER["color"]), num=ci + 1, theme=SER["theme"], ctext=("FAITS " if fr else "FACTS ") + SER["theme"], mind=2.5,
                            say=f"{TX['chap'].capitalize()} {ci + 1} : {('faits ' if fr else 'facts ')}{SER['theme'].lower()}."))
         SCENES += facts_of(SER, ci, EXTRAS[kk][ci]["wiki"])

@@ -508,5 +508,56 @@
     "et peuvent garder rancune pendant des années"
    ]
   ]
+ },
+ {
+  "slug": "11-pays",
+  "theme": "SUR LES NOMS DE PAYS",
+  "color": [
+   90,
+   200,
+   255
+  ],
+  "facts": [
+   [
+    "L'ARGENTINE",
+    "vient du mot latin pour « argent »",
+    "les explorateurs y espéraient des montagnes d'argent"
+   ],
+   [
+    "LE VENEZUELA",
+    "signifie « petite Venise »",
+    "à cause des maisons sur pilotis vues par les explorateurs"
+   ],
+   [
+    "L'ISLANDE",
+    "signifie « terre de glace »",
+    "alors que le Groenland, la « terre verte », est bien plus glacé"
+   ],
+   [
+    "LE CANADA",
+    "vient d'un mot iroquoien qui veut dire « village »",
+    "Jacques Cartier l'a pris pour le nom du pays"
+   ],
+   [
+    "LE BRÉSIL",
+    "porte le nom d'un arbre",
+    "le pau-brasil, dont le bois rouge servait de teinture"
+   ],
+   [
+    "LE GUATEMALA",
+    "vient de la langue nahuatl",
+    "son nom voudrait dire « lieu de nombreux arbres »"
+   ],
+   [
+    "LE PAKISTAN",
+    "est un nom inventé en 1933",
+    "à partir des noms de plusieurs régions"
+   ],
+   [
+    "LA FRANCE",
+    "doit son nom à un peuple germanique",
+    "les Francs, dont le nom voudrait dire « libres » ou « hardis »"
+   ]
+  ]
  }
 ]
