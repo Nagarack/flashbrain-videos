@@ -1474,15 +1474,13 @@
    },
    "video_id": "V9JKPDU_K3A",
    "publish_at": "2027-01-10T20:00:00+01:00"
-  }
- ],
- "queue": [
+  },
   {
    "file": "videos4/fr/10-gaming4.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/fr/10-gaming4.mp4",
     "title": "8 faits sur les jeux les plus vendus que même les fans ne connaissent pas 🎮 #shorts",
@@ -1498,14 +1496,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "XrKQeJ_5Xuk",
+   "publish_at": "2027-01-11T18:30:00+01:00"
   },
   {
    "file": "videos4/en/10-gaming4.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/en/10-gaming4.mp4",
     "title": "8 facts about the best-selling games even fans don't know 🎮 #shorts",
@@ -1521,14 +1521,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "sKwku8ur-98",
+   "publish_at": "2027-01-11T20:00:00+01:00"
   },
   {
    "file": "videos3/fr/10-mystery4.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/10-mystery4.mp4",
     "title": "Mystère n°5 : L'homme qui a sauté d'un avion avec la rançon 🔍 #shorts",
@@ -1544,14 +1546,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "lyI0vvlx5ew",
+   "publish_at": "2027-01-12T18:30:00+01:00"
   },
   {
    "file": "videos3/en/10-mystery4.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/10-mystery4.mp4",
     "title": "Mystery #5: The man who jumped from a plane with the ransom 🔍 #shorts",
@@ -1567,14 +1571,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "irkTLuW7iuE",
+   "publish_at": "2027-01-12T20:00:00+01:00"
   },
   {
    "file": "videos5/fr/01-gaming10.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos5/fr/01-gaming10.mp4",
     "title": "8 faits sur GTA 6 que même les fans ne connaissent pas 🎮 #shorts",
@@ -1593,14 +1599,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "PLizPNiKzwg",
+   "publish_at": "2027-01-13T18:30:00+01:00"
   },
   {
    "file": "videos5/en/01-gaming10.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos5/en/01-gaming10.mp4",
     "title": "8 GTA 6 facts even fans don't know 🎮 #shorts",
@@ -1619,14 +1627,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "iKYP4T8f2UI",
+   "publish_at": "2027-01-13T20:00:00+01:00"
   },
   {
    "file": "videos2/fr/11-list4.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/11-list4.mp4",
     "title": "8 faits sur la nourriture que 99 % des gens ignorent #shorts",
@@ -1640,14 +1650,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "UENQZWImOd4",
+   "publish_at": "2027-01-14T18:30:00+01:00"
   },
   {
    "file": "videos2/en/11-list4.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/en/11-list4.mp4",
     "title": "8 facts about food 99% of people don't know #shorts",
@@ -1661,14 +1673,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "ZawoE3oTky4",
+   "publish_at": "2027-01-14T20:00:00+01:00"
   },
   {
    "file": "videos4/fr/12-gaming5.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/fr/12-gaming5.mp4",
     "title": "8 faits sur l'esport que même les fans ne connaissent pas 🎮 #shorts",
@@ -1684,14 +1698,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "hfdekEcgcSg",
+   "publish_at": "2027-01-15T18:30:00+01:00"
   },
   {
    "file": "videos4/en/12-gaming5.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/en/12-gaming5.mp4",
     "title": "8 facts about esports even fans don't know 🎮 #shorts",
@@ -1707,14 +1723,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "rKolsRHMULI",
+   "publish_at": "2027-01-15T20:00:00+01:00"
   },
   {
    "file": "videos3/fr/11-creepy5.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/11-creepy5.mp4",
     "title": "8 faits flippants sur des lieux réels 😱 #shorts",
@@ -1730,14 +1748,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "u8a_xUDKei4",
+   "publish_at": "2027-01-16T18:30:00+01:00"
   },
   {
    "file": "videos3/en/11-creepy5.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/11-creepy5.mp4",
     "title": "8 creepy facts about real places 😱 #shorts",
@@ -1753,14 +1773,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "_cunEzSnzns",
+   "publish_at": "2027-01-16T20:00:00+01:00"
   },
   {
    "file": "videos4/fr/13-foot6.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/fr/13-foot6.mp4",
     "title": "8 faits sur l'argent du foot que même les fans ne connaissent pas ⚽ #shorts",
@@ -1776,14 +1798,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "KMDbLKAwBv8",
+   "publish_at": "2027-01-17T18:30:00+01:00"
   },
   {
    "file": "videos4/en/13-foot6.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/en/13-foot6.mp4",
     "title": "8 facts about money in football even fans don't know ⚽ #shorts",
@@ -1799,14 +1823,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "2BZXNJGZUG4",
+   "publish_at": "2027-01-17T20:00:00+01:00"
   },
   {
    "file": "videos2/fr/12-story2.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/12-story2.mp4",
     "title": "Histoire vraie n°3 : Le vol qui a rendu la Joconde célèbre #shorts",
@@ -1821,14 +1847,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "REV7iwTPbnY",
+   "publish_at": "2027-01-18T18:30:00+01:00"
   },
   {
    "file": "videos2/en/12-story2.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/en/12-story2.mp4",
     "title": "True story #3: The theft that made the Mona Lisa famous #shorts",
@@ -1843,14 +1871,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "-aB2wtL5Rvc",
+   "publish_at": "2027-01-18T20:00:00+01:00"
   },
   {
    "file": "videos4/fr/14-gaming6.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/fr/14-gaming6.mp4",
     "title": "8 faits sur les jeux cultes que même les fans ne connaissent pas 🎮 #shorts",
@@ -1866,14 +1896,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "zonlncM7f4c",
+   "publish_at": "2027-01-19T18:30:00+01:00"
   },
   {
    "file": "videos4/en/14-gaming6.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/en/14-gaming6.mp4",
     "title": "8 facts about classic games even fans don't know 🎮 #shorts",
@@ -1889,14 +1921,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "7ihVIGmF-wI",
+   "publish_at": "2027-01-19T20:00:00+01:00"
   },
   {
    "file": "videos3/fr/12-mystery5.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/12-mystery5.mp4",
     "title": "Mystère n°6 : La colonie qui a disparu 🔍 #shorts",
@@ -1912,14 +1946,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "mBkpji312dY",
+   "publish_at": "2027-01-20T18:30:00+01:00"
   },
   {
    "file": "videos3/en/12-mystery5.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/12-mystery5.mp4",
     "title": "Mystery #6: The colony that vanished 🔍 #shorts",
@@ -1935,8 +1971,12 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
-  },
+   },
+   "video_id": "PWw9y46utWA",
+   "publish_at": "2027-01-20T20:00:00+01:00"
+  }
+ ],
+ "queue": [
   {
    "file": "videos4/fr/15-foot7.mp4",
    "account": "178788",
