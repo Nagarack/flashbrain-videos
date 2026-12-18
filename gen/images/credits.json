@@ -2393,5 +2393,200 @@
   "page": "https://commons.wikimedia.org/wiki/File:Wall_Street_(55314253740).jpg",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Wall_Street_%2855314253740%29.jpg/1280px-Wall_Street_%2855314253740%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "key": "wall-street"
+ },
+ "Archaeopteryx": {
+  "file": "New Archaeopteryx specimen (3D digital reconstruction).jpg",
+  "license": "CC BY 3.0",
+  "artist": "Christian Foth, Thomas van de Kamp, Helmut Tischlinger, Theron Kantelis, Ryan M. Carney, Marcus Zuber, Elias Hamann, Jon",
+  "page": "https://commons.wikimedia.org/wiki/File:New_Archaeopteryx_specimen_(3D_digital_reconstruction).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/New_Archaeopteryx_specimen_%283D_digital_reconstruction%29.jpg/1280px-New_Archaeopteryx_specimen_%283D_digital_reconstruction%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "archaeopteryx"
+ },
+ "Bastille": {
+  "file": "Bastille_Exterior_1790_or_1791.jpg",
+  "license": "Public domain",
+  "artist": "AnonymousUnknown author",
+  "page": "https://commons.wikimedia.org/wiki/File:Bastille_Exterior_1790_or_1791.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Bastille_Exterior_1790_or_1791.jpg/1280px-Bastille_Exterior_1790_or_1791.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "bastille"
+ },
+ "Brain": {
+  "file": "Chimp_Brain_in_a_jar.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Gaetan Lee . Tilt corrected by Kaldari.",
+  "page": "https://commons.wikimedia.org/wiki/File:Chimp_Brain_in_a_jar.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Chimp_Brain_in_a_jar.jpg/1280px-Chimp_Brain_in_a_jar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "brain"
+ },
+ "Canberra": {
+  "file": "Canberra_panorama_from_Mount_Ainslie.jpg",
+  "license": "CC BY 2.0",
+  "artist": "The 3B's",
+  "page": "https://commons.wikimedia.org/wiki/File:Canberra_panorama_from_Mount_Ainslie.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Canberra_panorama_from_Mount_Ainslie.jpg/1280px-Canberra_panorama_from_Mount_Ainslie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "canberra"
+ },
+ "Champ de Mars": null,
+ "Chicxulub crater": {
+  "file": "Yucatan_chix_crater.jpg",
+  "license": "Public domain",
+  "artist": "NASA/JPL-Caltech, modified b",
+  "page": "https://commons.wikimedia.org/wiki/File:Yucatan_chix_crater.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/24/Yucatan_chix_crater.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "key": "chicxulub-crater"
+ },
+ "Croissant": {
+  "file": "Croissant-Petr_Kratochvil.jpg",
+  "license": "CC0",
+  "artist": "Petr Kratochvil",
+  "page": "https://commons.wikimedia.org/wiki/File:Croissant-Petr_Kratochvil.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Croissant-Petr_Kratochvil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "key": "croissant"
+ },
+ "Dead Sea": null,
+ "Deep sea": null,
+ "Donkey Kong (arcade game)": null,
+ "Dream": {
+  "file": "A_dream_(BM_1868,0808.9057).jpg",
+  "license": "Public domain",
+  "artist": "Print made by: Robert Seymour (?)\n\nPublished by: Thomas McLean\nPrinted by: Joseph Netherclift",
+  "page": "https://commons.wikimedia.org/wiki/File:A_dream_(BM_1868,0808.9057).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/A_dream_%28BM_1868%2C0808.9057%29.jpg/1280px-A_dream_%28BM_1868%2C0808.9057%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "dream"
+ },
+ "Estadio Centenario": {
+  "file": "Estadio centenario 1.JPG",
+  "license": "Public domain",
+  "artist": "Da dinges",
+  "page": "https://commons.wikimedia.org/wiki/File:Estadio_centenario_1.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Estadio_centenario_1.JPG/1280px-Estadio_centenario_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "estadio-centenario"
+ },
+ "Football pitch": null,
+ "French Guiana": null,
+ "Garlic": null,
+ "Gauls": {
+  "file": "Dying_gaul.jpg",
+  "license": "CC BY 2.0",
+  "artist": "antmoose",
+  "page": "https://commons.wikimedia.org/wiki/File:Dying_gaul.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Dying_gaul.jpg/1280px-Dying_gaul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "gauls"
+ },
+ "Great white shark": {
+  "file": "White_shark.jpg",
+  "license": "CC BY 2.5",
+  "artist": "Pterantula (Terry Goss) at en.wikipedia",
+  "page": "https://commons.wikimedia.org/wiki/File:White_shark.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/56/White_shark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "key": "great-white-shark"
+ },
+ "Honey": {
+  "file": "Runny_hunny.jpg",
+  "license": "Public domain",
+  "artist": "Scott Bauer, USDA ARS",
+  "page": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Runny_hunny.jpg/1280px-Runny_hunny.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "honey"
+ },
+ "Lake Superior": {
+  "file": "Lake_Superior,_ISS.jpg",
+  "license": "Public domain",
+  "artist": "NASA",
+  "page": "https://commons.wikimedia.org/wiki/File:Lake_Superior,_ISS.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Lake_Superior%2C_ISS.jpg/1280px-Lake_Superior%2C_ISS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "lake-superior"
+ },
+ "Les Invalides": {
+  "file": "Hôtel_des_Invalides_from_the_Eiffel_Tower,_23_July_2009.jpg",
+  "license": "CC BY 2.0",
+  "artist": "CaBLe27",
+  "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_des_Invalides_from_the_Eiffel_Tower,_23_July_2009.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/H%C3%B4tel_des_Invalides_from_the_Eiffel_Tower%2C_23_July_2009.jpg/1280px-H%C3%B4tel_des_Invalides_from_the_Eiffel_Tower%2C_23_July_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "les-invalides"
+ },
+ "Loch Ness": {
+  "file": "The Loch Ness and Urquhart castle.jpg",
+  "license": "CC BY 3.0",
+  "artist": "Eusebius",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Loch_Ness_and_Urquhart_castle.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/The_Loch_Ness_and_Urquhart_castle.jpg/1280px-The_Loch_Ness_and_Urquhart_castle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "loch-ness"
+ },
+ "Louvre Palace": {
+  "file": "West_facade_of_the_Cour_Carrée,_Louvre_Palace,_Paris_5_October_2017.jpg",
+  "license": "CC0",
+  "artist": "Ali Sabbagh",
+  "page": "https://commons.wikimedia.org/wiki/File:West_facade_of_the_Cour_Carr%C3%A9e,_Louvre_Palace,_Paris_5_October_2017.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/West_facade_of_the_Cour_Carr%C3%A9e%2C_Louvre_Palace%2C_Paris_5_October_2017.jpg/1280px-West_facade_of_the_Cour_Carr%C3%A9e%2C_Louvre_Palace%2C_Paris_5_October_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "louvre-palace"
+ },
+ "Mary Shelley": {
+  "file": "Locks of hair of Percy Bysshe Shelley and of Mary Shelley (19th C) - BL Ashley MS 5022.jpg",
+  "license": "CC0",
+  "artist": "Unknown",
+  "page": "https://commons.wikimedia.org/wiki/File:Locks_of_hair_of_Percy_Bysshe_Shelley_and_of_Mary_Shelley_(19th_C)_-_BL_Ashley_MS_5022.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/65/Locks_of_hair_of_Percy_Bysshe_Shelley_and_of_Mary_Shelley_%2819th_C%29_-_BL_Ashley_MS_5022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "key": "mary-shelley"
+ },
+ "Neuron": {
+  "file": "Blausen_0657_MultipolarNeuron.png",
+  "license": "CC BY 3.0",
+  "artist": "BruceBlaus",
+  "page": "https://commons.wikimedia.org/wiki/File:Blausen_0657_MultipolarNeuron.png",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Blausen_0657_MultipolarNeuron.png/1280px-Blausen_0657_MultipolarNeuron.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "neuron"
+ },
+ "Neuroplasticity": null,
+ "Oyapock River Bridge": {
+  "file": "Oiapoque_(30690937688).jpg",
+  "license": "CC BY 2.0",
+  "artist": "Rômulo Ferreira",
+  "page": "https://commons.wikimedia.org/wiki/File:Oiapoque_(30690937688).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Oiapoque_%2830690937688%29.jpg/1280px-Oiapoque_%2830690937688%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "oyapock-river-bridge"
+ },
+ "Paris Métro": null,
+ "Pterodactylus": {
+  "file": "Annotated Pterodactylus skeleton, from Abel, O. (1919). Die Stämme der Wirbeltiere.jpg",
+  "license": "Public domain",
+  "artist": "Othenio Abel",
+  "page": "https://commons.wikimedia.org/wiki/File:Annotated_Pterodactylus_skeleton,_from_Abel,_O._(1919)._Die_St%C3%A4mme_der_Wirbeltiere.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Annotated_Pterodactylus_skeleton%2C_from_Abel%2C_O._%281919%29._Die_St%C3%A4mme_der_Wirbeltiere.jpg/1280px-Annotated_Pterodactylus_skeleton%2C_from_Abel%2C_O._%281919%29._Die_St%C3%A4mme_der_Wirbeltiere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "pterodactylus"
+ },
+ "Rouen": {
+  "file": "Rouen_(37903223574).jpg",
+  "license": "CC BY 2.0",
+  "artist": "Herbert Frank from Wien (Vienna), AT",
+  "page": "https://commons.wikimedia.org/wiki/File:Rouen_(37903223574).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Rouen_%2837903223574%29.jpg/1280px-Rouen_%2837903223574%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "rouen"
+ },
+ "Sea ice": {
+  "file": "Arctic_ice.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Patrick Kelley",
+  "page": "https://commons.wikimedia.org/wiki/File:Arctic_ice.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Arctic_ice.jpg/1280px-Arctic_ice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "sea-ice"
+ },
+ "Sinosauropteryx": null,
+ "Stegosaurus": {
+  "file": "Journal.pone.0138352.g001A.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Susannah Maidment et al. &amp; Natural History Museum, London",
+  "page": "https://commons.wikimedia.org/wiki/File:Journal.pone.0138352.g001A.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Journal.pone.0138352.g001A.jpg/1280px-Journal.pone.0138352.g001A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "stegosaurus"
+ },
+ "Vatican City": null,
+ "Île aux Cygnes": {
+  "file": "Paris_View_from_the_Eiffel_Tower_third_floor_Ile_aux_Cygnes.jpg",
+  "license": "Public domain",
+  "artist": "Taken by Adrian Pingstone in June 2002 and released to the public domain.",
+  "page": "https://commons.wikimedia.org/wiki/File:Paris_View_from_the_Eiffel_Tower_third_floor_Ile_aux_Cygnes.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Paris_View_from_the_Eiffel_Tower_third_floor_Ile_aux_Cygnes.jpg/1280px-Paris_View_from_the_Eiffel_Tower_third_floor_Ile_aux_Cygnes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "key": "le-aux-cygnes"
  }
 }
