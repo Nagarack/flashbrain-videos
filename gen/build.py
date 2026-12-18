@@ -36,11 +36,12 @@ def sources_block(lang, groups):
     credits = json.load(open(cp)) if os.path.exists(cp) else {}
     titles = []
     for kind, idx in groups:
-        for t in EXTRAS[kind][idx]["wiki"]:
+        wl = (json.load(open(os.path.join(HERE, f"parody_{lang}.json")))[idx].get("src", []) if kind == "parody" else EXTRAS[kind][idx]["wiki"])
+        for t in wl:
             if t and t not in titles: titles.append(t)
     fr = lang == "fr"
     out = ("\n\nSources et pour aller plus loin (Wikipédia, en anglais) : " if fr else "\n\nSources and further reading (Wikipedia): ") + ", ".join(titles[:12])
-    cr = [credits[t] for t in titles if credits.get(t)]
+    cr = [] if any(k == "parody" for k, _ in groups) else [credits[t] for t in titles if credits.get(t)]
     if cr:
         out += ("\nPhotos (Wikimedia Commons) : " if fr else "\nPhotos (Wikimedia Commons): ") + "; ".join(html.unescape(f"{c['artist']} ({c['license']})") for c in cr[:12])
     return out + ("\n\nFlash Brain : un fait, un flash ! ⚡" if fr else "\n\nFlash Brain: one fact, one flash! ⚡")
@@ -59,6 +60,12 @@ def meta(lang, kind, idx):
         desc = ("Lequel t'a le plus surpris ? Dis-le en commentaire 👇\nAbonne-toi pour un nouveau fait surprenant chaque jour !" if fr
                 else "Which one surprised you most? Tell me in the comments 👇\nSubscribe for a new mind-blowing fact every day!")
         tags = tags_base + [th.replace("sur ", "").replace("de ", "").replace("about ", "")]
+    elif kind == "parody":
+        P = json.load(open(os.path.join(HERE, f"parody_{lang}.json")))[idx]
+        title = P["title"]
+        desc = (P["q"] + " Dis-le en commentaire 👇\nDes faits 100 % vrais, racontés avec humour par Flashy." if fr
+                else P["q"] + " Tell me in the comments 👇\nReal facts, told with humor by Flashy.")
+        tags = tags_base + (["humour", "parodie", "histoire drôle", "fun facts"] if fr else ["funny", "comedy", "funny facts", "history"])
     elif kind == "vf":
         v = F["vf"][lang][idx]; th = v["theme"].replace(" (2)", "").lower()
         p2 = (" (partie 2)" if fr else " (part 2)") if "(2)" in v["theme"] else ""

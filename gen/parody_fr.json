@@ -1,0 +1,790 @@
+[
+ {
+  "slug": "histoire-caca",
+  "title": "L'histoire du caca, en vrai 💩",
+  "color": [
+   150,
+   90,
+   40
+  ],
+  "q": "Laquelle t'a le plus dégoûté ?",
+  "src": [
+   "Latrine",
+   "Tersorium",
+   "Palace of Versailles",
+   "Toilet paper",
+   "Apollo 10",
+   "Wombat",
+   "Elephant"
+  ],
+  "beats": [
+   {
+    "say": "Aujourd'hui, on parle d'un sujet sérieux. Très sérieux. Le caca.",
+    "cap": "SUJET TRÈS SÉRIEUX",
+    "emo": "💩",
+    "anim": "pop",
+    "face": "meh",
+    "sfx": "ding"
+   },
+   {
+    "say": "Dans la Rome antique, les toilettes publiques étaient collectives : des dizaines de personnes côte à côte, sans cloison.",
+    "cap": "ROME : TOILETTES EN GROUPE",
+    "emo": "🏛️🚽",
+    "anim": "slide",
+    "face": "shock",
+    "sfx": "whoosh"
+   },
+   {
+    "say": "Et pour s'essuyer ? Une éponge au bout d'un bâton. Partagée. Probablement.",
+    "cap": "L'ÉPONGE PARTAGÉE",
+    "emo": "🧽🪵",
+    "anim": "wobble",
+    "face": "disgust",
+    "sfx": "splat"
+   },
+   {
+    "say": "Au Moyen Âge, on vidait souvent son pot de chambre par la fenêtre. Directement dans la rue.",
+    "cap": "ATTENTION EN DESSOUS",
+    "emo": "🪟💦",
+    "anim": "drop",
+    "face": "shock",
+    "sfx": "whoosh"
+   },
+   {
+    "say": "À Versailles, il manquait de toilettes. Certains courtisans se soulageaient… dans les couloirs.",
+    "cap": "VERSAILLES, LE GLAMOUR",
+    "emo": "👑🏰",
+    "anim": "shake",
+    "face": "disgust",
+    "sfx": "fart"
+   },
+   {
+    "say": "Louis XIV, lui, recevait parfois des visiteurs assis sur sa chaise percée. En pleine action.",
+    "cap": "AUDIENCE ROYALE",
+    "emo": "🤴🚽",
+    "anim": "bounce",
+    "face": "laugh",
+    "sfx": "boing"
+   },
+   {
+    "say": "Le papier toilette ? En Chine, on l'utilisait déjà au sixième siècle. En Europe, il est arrivé mille ans plus tard.",
+    "cap": "1 000 ANS DE RETARD",
+    "emo": "🧻",
+    "anim": "spin",
+    "face": "meh",
+    "sfx": "slide"
+   },
+   {
+    "say": "En 1969, pendant la mission Apollo 10, un caca s'est mis à flotter dans la cabine. Aucun astronaute n'a avoué.",
+    "cap": "LE MYSTÈRE D'APOLLO 10",
+    "emo": "🚀💩",
+    "anim": "fly",
+    "face": "shock",
+    "sfx": "boing"
+   },
+   {
+    "say": "Les wombats, eux, font des cacas en forme de cube. Oui. Des cubes.",
+    "cap": "CACA CUBIQUE",
+    "emo": "🟫",
+    "anim": "pile",
+    "face": "laugh",
+    "sfx": "pop"
+   },
+   {
+    "say": "Et un éléphant peut produire environ cent kilos de caca par jour.",
+    "cap": "100 KG PAR JOUR",
+    "emo": "🐘💩",
+    "anim": "zoom",
+    "face": "shock",
+    "sfx": "fart"
+   },
+   {
+    "say": "Bref, la prochaine fois que tu vas aux toilettes, pense à tes ancêtres. Et à leur éponge.",
+    "cap": "MERCI LE PAPIER TOILETTE",
+    "emo": "🙏🧻",
+    "anim": "pop",
+    "face": "wink",
+    "sfx": "rimshot"
+   }
+  ]
+ },
+ {
+  "slug": "animaux-bizarres",
+  "title": "Les animaux les plus bizarres de la nature 🤪",
+  "color": [
+   90,
+   200,
+   120
+  ],
+  "q": "Lequel est ton préféré ?",
+  "src": [
+   "Giant panda",
+   "Sloth",
+   "Hippopotamus",
+   "Koala",
+   "Kiwi (bird)",
+   "Anglerfish",
+   "Parrotfish",
+   "Dung beetle"
+  ],
+  "beats": [
+   {
+    "say": "La nature a parfois buggé. Voici ses animaux les plus bizarres.",
+    "cap": "LA NATURE A BUGUÉ",
+    "emo": "🌍🤪",
+    "anim": "wobble",
+    "face": "laugh",
+    "sfx": "boing"
+   },
+   {
+    "say": "Le panda mange du bambou toute la journée… alors que son ventre est fait pour digérer de la viande.",
+    "cap": "UN CARNIVORE AU RÉGIME",
+    "emo": "🐼🎋",
+    "anim": "bounce",
+    "face": "meh",
+    "sfx": "pop"
+   },
+   {
+    "say": "Résultat : il passe jusqu'à quatorze heures par jour à manger. C'est son seul travail.",
+    "cap": "14 H DE REPAS",
+    "emo": "🐼⏰",
+    "anim": "shake",
+    "face": "laugh",
+    "sfx": "slide"
+   },
+   {
+    "say": "Le paresseux descend de son arbre environ une fois par semaine. Juste pour faire caca. Et c'est là qu'il est le plus en danger.",
+    "cap": "LA PAUSE LA PLUS RISQUÉE",
+    "emo": "🦥🌳",
+    "anim": "slide",
+    "face": "shock",
+    "sfx": "whoosh"
+   },
+   {
+    "say": "L'hippopotame fait tourner sa queue comme une hélice pour éparpiller son caca. Pour marquer son territoire.",
+    "cap": "LE VENTILATEUR À CACA",
+    "emo": "🦛🌀",
+    "anim": "spin",
+    "face": "disgust",
+    "sfx": "fart"
+   },
+   {
+    "say": "Le koala dort jusqu'à vingt heures par jour. Les feuilles d'eucalyptus ne lui donnent presque pas d'énergie.",
+    "cap": "MOOD",
+    "emo": "🐨💤",
+    "anim": "wobble",
+    "face": "meh",
+    "sfx": "ding"
+   },
+   {
+    "say": "La femelle kiwi pond un œuf qui pèse environ un cinquième de son corps. Aïe.",
+    "cap": "UN ŒUF GÉANT",
+    "emo": "🐦🥚",
+    "anim": "zoom",
+    "face": "shock",
+    "sfx": "boing"
+   },
+   {
+    "say": "Chez certaines baudroies des abysses, le mâle mord la femelle… et fusionne avec elle pour toujours.",
+    "cap": "LE COUPLE FUSIONNEL",
+    "emo": "🐟❤️🐟",
+    "anim": "pop",
+    "face": "shock",
+    "sfx": "tada"
+   },
+   {
+    "say": "Le poisson-perroquet croque le corail et rejette du sable fin. Une partie du sable des plages tropicales, c'est son caca.",
+    "cap": "TU BRONZES SUR QUOI ?",
+    "emo": "🐠🏖️",
+    "anim": "bounce",
+    "face": "disgust",
+    "sfx": "splat"
+   },
+   {
+    "say": "Et le bousier s'oriente grâce à la Voie lactée pour rouler sa boule de caca.",
+    "cap": "UN GPS GALACTIQUE",
+    "emo": "🪲🌌",
+    "anim": "fly",
+    "face": "laugh",
+    "sfx": "whoosh"
+   },
+   {
+    "say": "La nature n'a pas buggé : elle a juste beaucoup d'humour.",
+    "cap": "BUG OU GÉNIE ?",
+    "emo": "🤔",
+    "anim": "pop",
+    "face": "wink",
+    "sfx": "rimshot"
+   }
+  ]
+ },
+ {
+  "slug": "napoleon-petit",
+  "title": "Napoléon n'était pas petit (et il a perdu contre des lapins) 🐇",
+  "color": [
+   60,
+   90,
+   200
+  ],
+  "q": "Tu croyais qu'il était petit ?",
+  "src": [
+   "Napoleon",
+   "Napoleon complex",
+   "James Gillray",
+   "Imperial Guard (Napoleon I)",
+   "Pied du roi"
+  ],
+  "beats": [
+   {
+    "say": "Tout le monde croit que Napoléon était petit. Spoiler : c'est faux.",
+    "cap": "NAPOLÉON, LE PETIT ?",
+    "emo": "🥖🤏",
+    "anim": "pop",
+    "face": "meh",
+    "sfx": "ding"
+   },
+   {
+    "say": "Il mesurait environ un mètre soixante-neuf. Dans la moyenne des Français de son époque.",
+    "cap": "1,69 M",
+    "emo": "📏",
+    "anim": "zoom",
+    "face": "shock",
+    "sfx": "boing"
+   },
+   {
+    "say": "Alors d'où vient ce mythe ? D'abord, d'une histoire d'unités : on l'a mesuré en pieds et en pouces français.",
+    "cap": "LE PIÈGE DES POUCES",
+    "emo": "📐❓",
+    "anim": "wobble",
+    "face": "meh",
+    "sfx": "slide"
+   },
+   {
+    "say": "Les Anglais ont lu ces chiffres avec leurs pouces à eux, plus petits. Et pouf, Napoléon a rétréci.",
+    "cap": "NAPOLÉON RÉTRÉCI",
+    "emo": "💂🔍",
+    "anim": "shake",
+    "face": "laugh",
+    "sfx": "pop"
+   },
+   {
+    "say": "Ensuite, les caricaturistes anglais l'ont dessiné minuscule et colérique. La propagande, déjà.",
+    "cap": "FAKE NEWS DE 1803",
+    "emo": "✏️😡",
+    "anim": "slide",
+    "face": "laugh",
+    "sfx": "whoosh"
+   },
+   {
+    "say": "Et il était souvent entouré de sa garde impériale, recrutée parmi des soldats très grands. Forcément, à côté…",
+    "cap": "ENTOURÉ DE GÉANTS",
+    "emo": "💂",
+    "anim": "pile",
+    "face": "laugh",
+    "sfx": "boing"
+   },
+   {
+    "say": "Mais le meilleur : selon les mémoires d'un de ses généraux, Napoléon a été attaqué par des centaines de lapins lors d'une chasse.",
+    "cap": "VAINCU PAR DES LAPINS",
+    "emo": "🐇",
+    "anim": "rain",
+    "face": "shock",
+    "sfx": "boing"
+   },
+   {
+    "say": "Les lapins, habitués à être nourris, ont foncé sur lui en croyant qu'on leur apportait à manger.",
+    "cap": "L'EMPEREUR EN FUITE",
+    "emo": "🐇🏃",
+    "anim": "fly",
+    "face": "laugh",
+    "sfx": "whoosh"
+   },
+   {
+    "say": "L'Empereur a dû battre en retraite jusqu'à sa voiture.",
+    "cap": "RETRAITE IMPÉRIALE",
+    "emo": "🏳️🐇",
+    "anim": "wobble",
+    "face": "meh",
+    "sfx": "sad"
+   },
+   {
+    "say": "Conquérir l'Europe : facile. Échapper à des lapins : impossible.",
+    "cap": "RESPECT AUX LAPINS",
+    "emo": "🐇👑",
+    "anim": "bounce",
+    "face": "wink",
+    "sfx": "rimshot"
+   }
+  ]
+ },
+ {
+  "slug": "inventions-accident",
+  "title": "Ces inventions sont nées d'une grosse bourde 💥",
+  "color": [
+   255,
+   150,
+   0
+  ],
+  "q": "Laquelle t'a le plus surpris ?",
+  "src": [
+   "Microwave oven",
+   "Penicillin",
+   "Post-it note",
+   "Slinky",
+   "Velcro",
+   "Coca-Cola",
+   "Potato chip"
+  ],
+  "beats": [
+   {
+    "say": "Certaines des plus grandes inventions sont nées… d'une grosse bourde.",
+    "cap": "OUPS, J'AI INVENTÉ UN TRUC",
+    "emo": "💥💡",
+    "anim": "pop",
+    "face": "laugh",
+    "sfx": "boing"
+   },
+   {
+    "say": "En 1945, un ingénieur passe près d'un radar. La barre chocolatée dans sa poche fond. Résultat : le micro-ondes.",
+    "cap": "MERCI LE CHOCOLAT",
+    "emo": "🍫📡",
+    "anim": "shake",
+    "face": "shock",
+    "sfx": "ding"
+   },
+   {
+    "say": "En 1928, Alexander Fleming part en vacances sans ranger ses boîtes de culture. À son retour : une moisissure qui tue les bactéries. La pénicilline.",
+    "cap": "LE BAZAR QUI SAUVE DES VIES",
+    "emo": "🧫🦠",
+    "anim": "zoom",
+    "face": "shock",
+    "sfx": "tada"
+   },
+   {
+    "say": "Le Post-it vient d'une colle ratée : beaucoup trop faible pour vraiment coller. Parfait pour des petits papiers.",
+    "cap": "UNE COLLE NULLE",
+    "emo": "📝",
+    "anim": "wobble",
+    "face": "meh",
+    "sfx": "pop"
+   },
+   {
+    "say": "Le Slinky ? Un ingénieur fait tomber un ressort… qui se met à descendre tout seul.",
+    "cap": "LE RESSORT QUI MARCHE",
+    "emo": "🌀",
+    "anim": "bounce",
+    "face": "laugh",
+    "sfx": "boing"
+   },
+   {
+    "say": "Le velcro a été inventé après une balade : un Suisse a vu des fleurs de bardane accrochées aux poils de son chien.",
+    "cap": "MERCI LE CHIEN",
+    "emo": "🐕🌿",
+    "anim": "slide",
+    "face": "smile",
+    "sfx": "whoosh"
+   },
+   {
+    "say": "Le Coca-Cola a d'abord été vendu en pharmacie… comme un remède.",
+    "cap": "UN MÉDICAMENT ?!",
+    "emo": "🥤💊",
+    "anim": "pop",
+    "face": "shock",
+    "sfx": "ding"
+   },
+   {
+    "say": "Et selon la légende, les chips sont nées d'un chef vexé, qui a coupé ses pommes de terre ultra fines pour énerver un client.",
+    "cap": "LA VENGEANCE DU CHEF",
+    "emo": "🥔😤",
+    "anim": "shake",
+    "face": "laugh",
+    "sfx": "splat"
+   },
+   {
+    "say": "Le client a adoré. Le chef a raté sa vengeance… mais il a gagné une invention.",
+    "cap": "PLAN RATÉ, SUCCÈS TOTAL",
+    "emo": "😋",
+    "anim": "pop",
+    "face": "wink",
+    "sfx": "tada"
+   },
+   {
+    "say": "Moralité : la prochaine fois que tu rates quelque chose, c'est peut-être une invention.",
+    "cap": "RATER, C'EST INVENTER",
+    "emo": "🏆",
+    "anim": "bounce",
+    "face": "laugh",
+    "sfx": "rimshot"
+   }
+  ]
+ },
+ {
+  "slug": "grande-puanteur",
+  "title": "L'été où Londres a pué si fort que tout a changé 🤢",
+  "color": [
+   120,
+   160,
+   60
+  ],
+  "q": "Tu jettes tes lingettes dans les toilettes ?",
+  "src": [
+   "Great Stink",
+   "Joseph Bazalgette",
+   "Fatberg",
+   "Paris Sewer Museum"
+  ],
+  "beats": [
+   {
+    "say": "Été 1858. Londres. Il fait chaud. Et ça sent… très, très mauvais.",
+    "cap": "LONDRES, 1858",
+    "emo": "🌡️🤢",
+    "anim": "wobble",
+    "face": "disgust",
+    "sfx": "fart"
+   },
+   {
+    "say": "La Tamise sert d'égout à toute la ville. Avec la chaleur, l'odeur devient insupportable.",
+    "cap": "LA GRANDE PUANTEUR",
+    "emo": "🏙️💩",
+    "anim": "zoom",
+    "face": "disgust",
+    "sfx": "splat"
+   },
+   {
+    "say": "Au Parlement, on trempe les rideaux dans un produit chimique pour couvrir l'odeur.",
+    "cap": "MISSION RIDEAUX",
+    "emo": "🏛️🪟",
+    "anim": "shake",
+    "face": "shock",
+    "sfx": "whoosh"
+   },
+   {
+    "say": "Ça ne suffit pas. Alors en quelques semaines, une loi lance un immense réseau d'égouts.",
+    "cap": "QUAND ÇA PUE, ÇA VA VITE",
+    "emo": "🗳️⚡",
+    "anim": "pop",
+    "face": "laugh",
+    "sfx": "ding"
+   },
+   {
+    "say": "Les égouts de l'ingénieur Joseph Bazalgette sont encore utilisés aujourd'hui.",
+    "cap": "TOUJOURS EN SERVICE",
+    "emo": "🛠️",
+    "anim": "bounce",
+    "face": "smile",
+    "sfx": "pop"
+   },
+   {
+    "say": "En 2017, on y découvre un fatberg : un bloc de graisse et de lingettes de 130 tonnes.",
+    "cap": "130 TONNES DE DÉGOÛT",
+    "emo": "🧈🧻",
+    "anim": "pile",
+    "face": "disgust",
+    "sfx": "fart"
+   },
+   {
+    "say": "Il mesurait environ 250 mètres. Plus de deux terrains de foot.",
+    "cap": "250 MÈTRES",
+    "emo": "📏⚽",
+    "anim": "zoom",
+    "face": "shock",
+    "sfx": "boing"
+   },
+   {
+    "say": "Et à Paris, on peut même visiter un musée… des égouts.",
+    "cap": "LE MUSÉE QUI SENT",
+    "emo": "🗼🐀",
+    "anim": "slide",
+    "face": "laugh",
+    "sfx": "whoosh"
+   },
+   {
+    "say": "Moralité : ne jette jamais tes lingettes dans les toilettes. Les égouts te remercient.",
+    "cap": "PAS DE LINGETTES !",
+    "emo": "🚫🧻",
+    "anim": "pop",
+    "face": "wink",
+    "sfx": "rimshot"
+   }
+  ]
+ },
+ {
+  "slug": "corps-degoutant",
+  "title": "Ton corps est dégoûtant (et c'est génial) 🤢",
+  "color": [
+   255,
+   110,
+   150
+  ],
+  "q": "Laquelle t'a le plus dégoûté ?",
+  "src": [
+   "Saliva",
+   "Mucus",
+   "Flatulence",
+   "Belly button",
+   "Human skin",
+   "Stomach",
+   "Human microbiome"
+  ],
+  "beats": [
+   {
+    "say": "Ton corps fait des trucs dégoûtants toute la journée. Et c'est normal.",
+    "cap": "TON CORPS EST DÉGUEU",
+    "emo": "🧍🤢",
+    "anim": "pop",
+    "face": "laugh",
+    "sfx": "boing"
+   },
+   {
+    "say": "Tu produis jusqu'à un litre et demi de salive par jour.",
+    "cap": "1,5 LITRE DE BAVE",
+    "emo": "💦",
+    "anim": "bounce",
+    "face": "disgust",
+    "sfx": "splat"
+   },
+   {
+    "say": "Ton nez fabrique du mucus en continu… et tu en avales la plus grande partie sans t'en rendre compte.",
+    "cap": "MIAM… OU PAS",
+    "emo": "👃💧",
+    "anim": "wobble",
+    "face": "disgust",
+    "sfx": "whoosh"
+   },
+   {
+    "say": "Une personne pète en moyenne entre dix et vingt fois par jour. Oui, toi aussi.",
+    "cap": "10 À 20 PROUTS",
+    "emo": "💨",
+    "anim": "rain",
+    "face": "laugh",
+    "sfx": "fart"
+   },
+   {
+    "say": "Ton nombril abrite des dizaines d'espèces de bactéries. Un vrai zoo miniature.",
+    "cap": "UN ZOO DANS LE NOMBRIL",
+    "emo": "🦠",
+    "anim": "pile",
+    "face": "shock",
+    "sfx": "pop"
+   },
+   {
+    "say": "Chaque minute, tu perds des dizaines de milliers de cellules de peau.",
+    "cap": "TU MUES EN SILENCE",
+    "emo": "🐍✨",
+    "anim": "spin",
+    "face": "meh",
+    "sfx": "slide"
+   },
+   {
+    "say": "Ton estomac produit un acide très puissant. Sa paroi se renouvelle sans arrêt pour ne pas se digérer elle-même.",
+    "cap": "UN ESTOMAC DE DRAGON",
+    "emo": "🔥🧪",
+    "anim": "shake",
+    "face": "shock",
+    "sfx": "boing"
+   },
+   {
+    "say": "Et ton corps contient à peu près autant de bactéries que de cellules humaines.",
+    "cap": "MOITIÉ BACTÉRIE",
+    "emo": "🧍🦠",
+    "anim": "zoom",
+    "face": "laugh",
+    "sfx": "ding"
+   },
+   {
+    "say": "Bref : tu es un zoo qui bave, qui pète et qui mue. Et c'est magnifique.",
+    "cap": "ET C'EST MAGNIFIQUE",
+    "emo": "🌈",
+    "anim": "pop",
+    "face": "wink",
+    "sfx": "rimshot"
+   }
+  ]
+ },
+ {
+  "slug": "guerre-emeus",
+  "title": "L'armée a déclaré la guerre à des oiseaux… et a perdu 🐦",
+  "color": [
+   200,
+   160,
+   90
+  ],
+  "q": "Tu connaissais la guerre des émeus ?",
+  "src": [
+   "Emu War",
+   "Emu",
+   "Western Australia"
+  ],
+  "beats": [
+   {
+    "say": "En 1932, l'armée australienne a déclaré la guerre… à des oiseaux. Et elle a perdu.",
+    "cap": "LA GUERRE DES ÉMEUS",
+    "emo": "🪖🐦",
+    "anim": "pop",
+    "face": "shock",
+    "sfx": "ding"
+   },
+   {
+    "say": "Après la Première Guerre mondiale, d'anciens soldats deviennent fermiers dans l'ouest de l'Australie.",
+    "cap": "FERMIERS EN AUSTRALIE",
+    "emo": "🌾👨‍🌾",
+    "anim": "slide",
+    "face": "smile",
+    "sfx": "whoosh"
+   },
+   {
+    "say": "Problème : environ vingt mille émeus envahissent leurs champs de blé.",
+    "cap": "20 000 ÉMEUS",
+    "emo": "🐦",
+    "anim": "rain",
+    "face": "shock",
+    "sfx": "boing"
+   },
+   {
+    "say": "Le gouvernement envoie des soldats avec des mitrailleuses. Qu'est-ce qui pourrait mal tourner ?",
+    "cap": "PLAN INFAILLIBLE",
+    "emo": "🪖🚚",
+    "anim": "bounce",
+    "face": "laugh",
+    "sfx": "pop"
+   },
+   {
+    "say": "Les émeus se dispersent, courent à cinquante kilomètres-heure et encaissent les tirs.",
+    "cap": "ÉMEUS 1, ARMÉE 0",
+    "emo": "💨🐦",
+    "anim": "fly",
+    "face": "laugh",
+    "sfx": "whoosh"
+   },
+   {
+    "say": "Au bout de quelques jours, l'armée se retire. Puis revient. Puis se retire encore.",
+    "cap": "RETRAITE (BIS)",
+    "emo": "🏳️",
+    "anim": "wobble",
+    "face": "meh",
+    "sfx": "sad"
+   },
+   {
+    "say": "Le major chargé de l'opération les a même comparés à des chars d'assaut.",
+    "cap": "DES CHARS À PLUMES",
+    "emo": "🛡️🐦",
+    "anim": "shake",
+    "face": "shock",
+    "sfx": "boing"
+   },
+   {
+    "say": "Les émeus ont gagné. Les fermiers ont finalement eu droit… à des clôtures.",
+    "cap": "VICTOIRE DES ÉMEUS",
+    "emo": "🏆🐦",
+    "anim": "pop",
+    "face": "laugh",
+    "sfx": "tada"
+   },
+   {
+    "say": "Morale : ne sous-estime jamais un oiseau de presque deux mètres.",
+    "cap": "RESPECT AUX ÉMEUS",
+    "emo": "🫡🐦",
+    "anim": "bounce",
+    "face": "wink",
+    "sfx": "rimshot"
+   }
+  ]
+ },
+ {
+  "slug": "erreurs-cheres",
+  "title": "Les erreurs les plus chères de l'histoire 💸",
+  "color": [
+   60,
+   190,
+   110
+  ],
+  "q": "Laquelle est la pire ?",
+  "src": [
+   "Bitcoin Pizza Day",
+   "Mars Climate Orbiter",
+   "The Beatles' Decca audition"
+  ],
+  "beats": [
+   {
+    "say": "Certaines erreurs coûtent un peu cher. D'autres coûtent… des centaines de millions.",
+    "cap": "LES ERREURS À MILLIONS",
+    "emo": "💸😱",
+    "anim": "pop",
+    "face": "shock",
+    "sfx": "ding"
+   },
+   {
+    "say": "En 2010, un programmeur achète deux pizzas pour dix mille bitcoins.",
+    "cap": "DEUX PIZZAS",
+    "emo": "🍕🍕",
+    "anim": "bounce",
+    "face": "smile",
+    "sfx": "pop"
+   },
+   {
+    "say": "Aujourd'hui, ces bitcoins vaudraient des centaines de millions. Les pizzas les plus chères de l'histoire.",
+    "cap": "LES PIZZAS LES PLUS CHÈRES",
+    "emo": "🍕💰",
+    "anim": "zoom",
+    "face": "shock",
+    "sfx": "boing"
+   },
+   {
+    "say": "En 1999, la NASA perd une sonde vers Mars. La cause : une équipe calculait en unités anglaises, l'autre en unités métriques.",
+    "cap": "PIEDS OU MÈTRES ?",
+    "emo": "🚀📏",
+    "anim": "spin",
+    "face": "meh",
+    "sfx": "sad"
+   },
+   {
+    "say": "Une sonde de 125 millions de dollars… perdue pour une conversion oubliée.",
+    "cap": "125 MILLIONS, POUF",
+    "emo": "💥🛰️",
+    "anim": "shake",
+    "face": "shock",
+    "sfx": "whoosh"
+   },
+   {
+    "say": "En 1962, une maison de disques refuse un groupe inconnu de Liverpool. Ce groupe : les Beatles.",
+    "cap": "REFUSÉS !",
+    "emo": "🎸🚫",
+    "anim": "slide",
+    "face": "laugh",
+    "sfx": "sad"
+   },
+   {
+    "say": "Selon la légende, on leur aurait dit que les groupes à guitares, c'était fini.",
+    "cap": "« C'EST FINI, LES GUITARES »",
+    "emo": "🎸💤",
+    "anim": "wobble",
+    "face": "laugh",
+    "sfx": "pop"
+   },
+   {
+    "say": "En 2013, un Britannique jette un vieux disque dur. Dessus : des milliers de bitcoins.",
+    "cap": "LA POUBELLE EN OR",
+    "emo": "🗑️💽",
+    "anim": "drop",
+    "face": "shock",
+    "sfx": "splat"
+   },
+   {
+    "say": "Il a passé des années à demander le droit de fouiller la décharge. Sans succès.",
+    "cap": "FOUILLE INTERDITE",
+    "emo": "🚧",
+    "anim": "shake",
+    "face": "meh",
+    "sfx": "sad"
+   },
+   {
+    "say": "Moralité : vérifie toujours tes unités. Et ta poubelle.",
+    "cap": "VÉRIFIE TA POUBELLE",
+    "emo": "🔎🗑️",
+    "anim": "pop",
+    "face": "wink",
+    "sfx": "rimshot"
+   }
+  ]
+ }
+]

@@ -202,6 +202,15 @@ elif KIND == "mystery":
     SCENES.append(outro(base, f"{TX['mq']} {TX['com']}, et {TX['msub'].lower()}." if LANG == "fr" else f"{TX['mq']} {TX['com']}, and {TX['msub'].lower()}.",
                         [TX["mq"], TX["com"], TX["msub"]]))
     STYLE = "dark"; MIN_TOTAL = 61
+elif KIND == "parody":
+    PARODY = json.load(open(os.path.join(HERE, f"parody_{LANG}.json")))
+    V = PARODY[IDX]; base = tuple(V["color"]); SCENES = []
+    for bi, b in enumerate(V["beats"]):
+        SCENES.append(dict(kind="gag", n=bi, color=PAL[(bi + IDX) % len(PAL)] if bi else base, cap=b["cap"], emo=b["emo"], anim=b.get("anim", "pop"),
+                           face=b.get("face", "smile"), sfx=b.get("sfx"), say=b["say"], mind=2.6, style="pop"))
+    q = V.get("q") or ("Tu le savais ? Dis-le en commentaire" if LANG == "fr" else "Did you know? Tell me in the comments")
+    SCENES.append(outro(base, f"{q}, et abonne-toi pour la suite !" if LANG == "fr" else f"{q}, and subscribe for more!", [q, TX["com"], TX["sub2"]]))
+    STYLE = "pop"; MIN_TOTAL = 62
 for s_ in SCENES: s_.setdefault("style", STYLE)
 
 # ---------------- voice-over ----------------
@@ -290,7 +299,7 @@ if KIND in ("list", "creepy", "foot", "gaming") and os.environ.get("TEASER", "1"
                        else (("And that's not even the creepiest." if _scary else "And that's not even the craziest.") + f" Here are {_n} {_lab}{_th}!")),
                   img=_t.get("img") or _h.get("img"))
 
-PAD = {"take": 0.6, "hook": 0.6, "fact": 0.7, "chapter": 0.4, "vfq": 0.3, "vfa": 0.8, "stitle": 0.7, "line": 0.5, "outro": 1.0}
+PAD = {"gag": 0.35, "take": 0.6, "hook": 0.6, "fact": 0.7, "chapter": 0.4, "vfq": 0.3, "vfa": 0.8, "stitle": 0.7, "line": 0.5, "outro": 1.0}
 for si, sc in enumerate(SCENES):
     sc["vpath"] = f"{OUT}/v{si}.wav"; sc["vlen"] = synth(tts_text(sc["say"]), sc["vpath"])
     sc["dur"] = round(max(sc["mind"], 0.15 + sc["vlen"] + PAD[sc["kind"]] + sc.get("countdown", 0)), 2)
@@ -544,6 +553,13 @@ def build(sc):
             for i, (im, x, yy) in enumerate(L[k].items):
                 L[k].items[i] = (im, x, yy + y)
             y += h + gap
+    elif sc["kind"] == "gag":
+        L["cap"] = Block(sc["cap"], font(100 if VERT else 86), rgba, int(210 * S) if VERT else int(110 * S), WRAP, int(6 * S))
+        n_ = len(EMO_SPLIT(sc["emo"])); es = int((340 if n_ == 1 else 250 if n_ == 2 else 200) * S)
+        L["emo"] = [emoji_img(e, es) for e in EMO_SPLIT(sc["emo"])]
+        L["ecy"] = int(H * (0.43 if VERT else 0.5))
+        L["sub"] = Block(sc["say"], font(48 if VERT else 42), FG, int(H * 0.62) if VERT else int(H * 0.74), WRAP * 0.92, int(4 * S))
+        L["face"] = mascot_face(sc.get("face", "smile"))
     elif sc["kind"] == "fact":
         L["badge"] = text_img((f"#{sc['n']}" if T["badge_fg"] is None else str(sc['n'])), font(200 if VERT else 170), (rgba if T["badge_fg"] is None else T["badge_fg"] + (255,)), int(8 * S) * (SK if T["badge_fg"] is None else 0))
         L["t"] = Block(sc["title"], font(120 if VERT else 104), rgba, 0, WRAP, int(5 * S) * SK)
@@ -656,8 +672,9 @@ def card_bg(bg, style):
     cv2.rectangle(out, (x - pad, y - pad), (x + w + pad, y + h + pad), frame_col, -1, lineType=cv2.LINE_AA)
     return out
 
-def mascot_imgs(size):
-    """Flashy, the channel's original mascot: a smiling pink brain with a lightning bolt. Returns (eyes open, eyes closed) RGBA."""
+def mascot_imgs(size, face="smile"):
+    """Flashy, the channel's original mascot: a pink brain with a lightning bolt. Returns (eyes open, eyes closed) RGBA.
+    face: smile | shock | laugh | meh | disgust | wink"""
     outs = []
     for closed in (False, True):
         k = 4; Z = size * k
@@ -669,13 +686,33 @@ def mascot_imgs(size):
             rr = r * Z; d.arc([cx + ox * Z - rr, cy + oy * Z - rr, cx + ox * Z + rr, cy + oy * Z + rr], a0, a1, fill=dark_, width=int(0.022 * Z))
         for ex in (-0.12, 0.12):
             x0 = cx + ex * Z; y0 = cy + 0.02 * Z; rw, rh = 0.075 * Z, 0.09 * Z
+            if face == "shock": rw, rh = 0.09 * Z, 0.11 * Z
+            if face == "laugh" or (face == "wink" and ex > 0):
+                d.arc([x0 - rw, y0 - rh * 0.2, x0 + rw, y0 + rh * 1.0], 200, 340, fill=(40, 20, 40, 255), width=int(0.024 * Z)); continue
+            if face in ("meh", "disgust") and not closed:
+                d.ellipse([x0 - rw, y0 - rh, x0 + rw, y0 + rh], fill=(255, 255, 255, 255), outline=(40, 20, 40, 255), width=int(0.01 * Z))
+                pr = 0.038 * Z; d.ellipse([x0 - pr, y0 - pr + 0.03 * Z, x0 + pr, y0 + pr + 0.03 * Z], fill=(30, 20, 40, 255))
+                d.rectangle([x0 - rw - 2, y0 - rh - 2, x0 + rw + 2, y0 - 0.005 * Z], fill=body)
+                d.line([x0 - rw, y0 - 0.005 * Z, x0 + rw, y0 - 0.005 * Z], fill=(40, 20, 40, 255), width=int(0.018 * Z)); continue
             if closed:
                 d.arc([x0 - rw, y0 - rh * 0.3, x0 + rw, y0 + rh * 0.9], 200, 340, fill=(40, 20, 40, 255), width=int(0.02 * Z))
             else:
                 d.ellipse([x0 - rw, y0 - rh, x0 + rw, y0 + rh], fill=(255, 255, 255, 255), outline=(40, 20, 40, 255), width=int(0.01 * Z))
                 pr = 0.038 * Z; d.ellipse([x0 - pr + 0.01 * Z, y0 - pr + 0.015 * Z, x0 + pr + 0.01 * Z, y0 + pr + 0.015 * Z], fill=(30, 20, 40, 255))
                 d.ellipse([x0 - pr * 0.3 + 0.02 * Z, y0 - pr * 0.6, x0 + pr * 0.3 + 0.02 * Z, y0], fill=(255, 255, 255, 255))
-        d.arc([cx - 0.11 * Z, cy + 0.06 * Z, cx + 0.11 * Z, cy + 0.24 * Z], 20, 160, fill=(90, 20, 50, 255), width=int(0.025 * Z))
+        if face == "shock":
+            d.ellipse([cx - 0.06 * Z, cy + 0.13 * Z, cx + 0.06 * Z, cy + 0.27 * Z], fill=(90, 20, 50, 255))
+        elif face == "laugh":
+            d.chord([cx - 0.14 * Z, cy + 0.04 * Z, cx + 0.14 * Z, cy + 0.30 * Z], 0, 180, fill=(90, 20, 50, 255))
+            d.chord([cx - 0.08 * Z, cy + 0.17 * Z, cx + 0.08 * Z, cy + 0.29 * Z], 0, 180, fill=(255, 110, 140, 255))
+        elif face == "meh":
+            d.line([cx - 0.09 * Z, cy + 0.18 * Z, cx + 0.09 * Z, cy + 0.17 * Z], fill=(90, 20, 50, 255), width=int(0.025 * Z))
+        elif face == "disgust":
+            pts = [(cx - 0.11 * Z + i * 0.0275 * Z, cy + 0.19 * Z + (0.02 * Z if i % 2 else -0.02 * Z)) for i in range(9)]
+            d.line(pts, fill=(90, 20, 50, 255), width=int(0.022 * Z), joint="curve")
+            d.ellipse([cx + 0.16 * Z, cy - 0.12 * Z, cx + 0.22 * Z, cy - 0.03 * Z], fill=(120, 200, 255, 255))
+        else:
+            d.arc([cx - 0.11 * Z, cy + 0.06 * Z, cx + 0.11 * Z, cy + 0.24 * Z], 20, 160, fill=(90, 20, 50, 255), width=int(0.025 * Z))
         bx, by = cx + 0.3 * Z, int(Z * 0.05)
         bolt = [(0.0, 0.0), (-0.12, 0.2), (-0.03, 0.2), (-0.1, 0.38), (0.1, 0.14), (0.01, 0.14), (0.08, 0.0)]
         d.polygon([(bx + px * Z, by + py * Z) for px, py in bolt], fill=(255, 214, 10, 255), outline=(150, 100, 0, 255), width=int(0.01 * Z))
@@ -689,6 +726,115 @@ def mascot(frame, x, y, t, big=False):
     m = (MASCOT if big else MASCOT_S)[1 if (t % 3.1) < 0.12 else 0]
     bob = int(math.sin(t * 3.2) * 8 * S)
     blit(frame, m, x, y + bob, alpha=min(1, t / 0.3), scale=max(0.05, ease_back(t / 0.45)))
+
+_FACES = {}
+def mascot_face(face):
+    if face not in _FACES: _FACES[face] = mascot_imgs(int(220 * S), face)
+    return _FACES[face]
+EMOJI_FONT = os.path.join(HERE, "fonts", "NotoColorEmoji.ttf")
+def EMO_SPLIT(s):
+    out, cur = [], ""
+    for ch in s:
+        if cur and not (ord(ch) in (0x200D, 0xFE0F) or 0x1F3FB <= ord(ch) <= 0x1F3FF or cur.endswith("\u200d")):
+            out.append(cur); cur = ch
+        else: cur += ch
+    if cur: out.append(cur)
+    return [e for e in out if e.strip()]
+_EMO = {}
+def emoji_img(e, size):
+    k = (e, size)
+    if k not in _EMO:
+        f = ImageFont.truetype(EMOJI_FONT, 109)
+        im = Image.new("RGBA", (160, 160), (0, 0, 0, 0)); ImageDraw.Draw(im).text((10, 10), e, font=f, embedded_color=True)
+        bb = im.getbbox() or (0, 0, 1, 1); im = im.crop(bb)
+        sc_ = size / max(im.size); im = im.resize((max(1, int(im.size[0] * sc_)), max(1, int(im.size[1] * sc_))), Image.LANCZOS)
+        _EMO[k] = np.array(im)
+    return _EMO[k]
+def rot_rgba(im, ang):
+    h, w = im.shape[:2]; d = int(math.hypot(w, h)) + 2
+    pad = np.zeros((d, d, 4), np.uint8); pad[(d - h) // 2:(d - h) // 2 + h, (d - w) // 2:(d - w) // 2 + w] = im
+    M = cv2.getRotationMatrix2D((d / 2, d / 2), ang, 1.0)
+    return cv2.warpAffine(pad, M, (d, d), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+def gag_emoji(f, imgs, anim, t, dur, cy):
+    n = len(imgs); gap = int(30 * S); tw = sum(i.shape[1] for i in imgs) + gap * (n - 1); x = (W - tw) // 2
+    rng = random.Random(len(imgs) * 7 + len(anim))
+    if anim == "rain":
+        for k in range(22):
+            im = imgs[k % n]; s_ = 0.35 + 0.25 * rng.random(); sp = (0.5 + rng.random()) * H * 0.55
+            px = int(rng.random() * W) - im.shape[1] // 2; py = int(-im.shape[0] + ((t * sp + rng.random() * H) % (H * 1.1)))
+            blit(f, rot_rgba(im, (t * 90 + k * 40) % 360) if k % 3 == 0 else im, px, py, alpha=0.7, scale=s_)
+        anim = "pop"
+    for i, im in enumerate(imgs):
+        h, w = im.shape[:2]; ox, oy, sc_, ang, al = x, cy - h // 2, 1.0, 0.0, 1.0
+        td = t - i * 0.18
+        if td < 0: x += w + gap; continue
+        if anim == "pop": sc_ = max(0.01, ease_back(td / 0.4)) * (1 + 0.03 * math.sin(t * 5))
+        elif anim == "bounce":
+            hop = abs(math.sin(td * 5.5)); oy -= int(hop * 150 * S); sc_ = 1.0
+            if hop < 0.15: im = cv2.resize(im, (int(w * 1.18), int(h * 0.82))); oy += int(h * 0.18); ox -= int(w * 0.09)
+        elif anim == "shake": ox += int(math.sin(td * 55) * 18 * S); oy += int(math.cos(td * 47) * 10 * S); sc_ = max(0.01, ease_back(td / 0.3))
+        elif anim == "spin": ang = td * 260; sc_ = max(0.01, ease_out(td / 0.4))
+        elif anim == "wobble": ang = math.sin(td * 6) * 18; sc_ = max(0.01, ease_back(td / 0.4))
+        elif anim == "zoom": sc_ = 0.5 + 0.9 * ease_out(td / max(0.5, dur * 0.8))
+        elif anim == "slide": ox = int(-w + (x + w) * ease_back(td / 0.6))
+        elif anim == "fly": ox = int(-w + (W + w) * ((td * 0.35) % 1.3)); oy += int(math.sin(td * 4) * 120 * S); ang = math.sin(td * 4) * 20
+        elif anim == "drop": oy = int(-h + (cy - h // 2 + h) * min(1, ease_back(td / 0.55)))
+        elif anim == "pile":
+            for k in range(min(6, int(td / 0.35) + 1)):
+                blit(f, im, ox + int(((k % 3) - 1) * w * 0.55), oy + int(h * 0.5) - int(k // 3 * h * 0.6) - int(h * 0.3), scale=0.6)
+            x += w + gap; continue
+        if ang: im2 = rot_rgba(im, ang); ox -= (im2.shape[1] - im.shape[1]) // 2; oy -= (im2.shape[0] - im.shape[0]) // 2; im = im2
+        blit(f, im, ox, oy, alpha=al, scale=sc_)
+        x += w + gap
+
+def sfx_wave(name, sr=24000):
+    """Original cartoon sound effects, synthesised (no samples)."""
+    rng = np.random.default_rng(len(name))
+    def env(n, a=0.005, r=0.2):
+        t = np.arange(n) / sr; e = np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / r); return e
+    if name == "boing":
+        n = int(sr * 0.6); t = np.arange(n) / sr; fr = 180 + 520 * (1 - np.exp(-t * 9)) + 40 * np.sin(2 * np.pi * 14 * t)
+        y = np.sin(2 * np.pi * np.cumsum(fr) / sr) * env(n, 0.003, 0.22)
+    elif name == "pop":
+        n = int(sr * 0.12); t = np.arange(n) / sr; y = np.sin(2 * np.pi * (900 - 5000 * t) * t) * env(n, 0.001, 0.03)
+    elif name == "whoosh":
+        n = int(sr * 0.5); z = rng.standard_normal(n); k = np.ones(18) / 18; z = np.convolve(z, k, "same")
+        t = np.arange(n) / sr; y = z * np.sin(np.pi * t / 0.5) ** 2 * 0.9
+    elif name == "ding":
+        n = int(sr * 1.0); t = np.arange(n) / sr
+        y = sum(a * np.sin(2 * np.pi * f0 * t) for f0, a in ((1320, 0.6), (2640, 0.25), (3960, 0.12))) * env(n, 0.002, 0.35)
+    elif name == "fart":
+        n = int(sr * 0.75); t = np.arange(n) / sr
+        fr = 85 + 25 * np.sin(2 * np.pi * 3 * t) + 12 * rng.standard_normal(n).cumsum() / np.sqrt(np.arange(1, n + 1)) - 30 * t
+        ph = np.cumsum(fr) / sr; y = (2 * (ph % 1) - 1)
+        y = np.convolve(y, np.ones(6) / 6, "same") * (0.6 + 0.4 * np.sin(2 * np.pi * 32 * t)) + 0.08 * rng.standard_normal(n)
+        y *= np.minimum(1, t / 0.02) * np.minimum(1, (0.75 - t) / 0.12)
+    elif name == "rimshot":
+        parts = []
+        for f0, dur_ in ((190, 0.16), (140, 0.18)):
+            m = int(sr * dur_); tt = np.arange(m) / sr; parts.append(np.sin(2 * np.pi * f0 * tt * (1 - 0.3 * tt)) * env(m, 0.001, 0.08))
+        m = int(sr * 0.7); cym = rng.standard_normal(m); cym = cym - np.convolve(cym, np.ones(4) / 4, "same"); parts.append(cym * env(m, 0.001, 0.25) * 0.7)
+        y = np.concatenate(parts)
+    elif name == "sad":
+        segs = []
+        for f0, dd in ((392, 0.32), (370, 0.32), (349, 0.32), (330, 0.9)):
+            m = int(sr * dd); tt = np.arange(m) / sr; vib = 1 + 0.012 * np.sin(2 * np.pi * 6 * tt) * (tt > 0.3)
+            ph = np.cumsum(f0 * vib) / sr; s_ = np.sign(np.sin(2 * np.pi * ph)) * 0.5 + np.sin(2 * np.pi * ph) * 0.5
+            segs.append(np.convolve(s_, np.ones(8) / 8, "same") * np.minimum(1, tt / 0.02) * np.minimum(1, (dd - tt) / 0.05))
+        y = np.concatenate(segs) * 0.7
+    elif name == "slide":
+        n = int(sr * 0.55); t = np.arange(n) / sr; fr = 400 + 1400 * (t / 0.55) ** 1.5; y = np.sin(2 * np.pi * np.cumsum(fr) / sr) * env(n, 0.01, 0.4)
+    elif name == "splat":
+        n = int(sr * 0.3); z = rng.standard_normal(n); z = np.convolve(z, np.ones(30) / 30, "same") * 4; y = z * env(n, 0.001, 0.06)
+    elif name == "tada":
+        segs = []
+        for f0, dd in ((523, 0.12), (659, 0.12), (784, 0.5)):
+            m = int(sr * dd); tt = np.arange(m) / sr; segs.append((np.sin(2 * np.pi * f0 * tt) + 0.4 * np.sin(4 * np.pi * f0 * tt)) * env(m, 0.003, 0.3))
+        y = np.concatenate(segs) * 0.6
+    else:
+        return np.zeros(1, np.float32)
+    y = y / (np.max(np.abs(y)) or 1) * 0.55
+    return y.astype(np.float32)
 
 CUR = {"style": "neon"}
 def words(frame, block, t, start, per):
@@ -729,6 +875,17 @@ def draw(sc, L, bg, t, gt):
         words(f, L["a"], tw, 0.35, 0.12)
         words(f, L["b"], tw, 1.0, 0.07)
         words(f, L["c"], tw, 1.9, 0.08)
+    elif sc["kind"] == "gag":
+        gag_emoji(f, L["emo"], sc["anim"], t, sc["dur"], L["ecy"])
+        words(f, L["cap"], t, 0.0, 0.08)
+        n_ = max(1, len(L["sub"].items)); per = max(0.05, (sc["vlen"] * 0.92) / n_)
+        for i, (im, x, y) in enumerate(L["sub"].items):
+            if t >= 0.15 + i * per: blit(f, im, x, y, alpha=min(1, (t - 0.15 - i * per) / 0.08))
+        fm = L["face"]; mh_, mw_ = fm[0].shape[:2]
+        jump = int(-abs(math.sin(min(t, 0.5) * 2 * math.pi)) * 60 * S) if sc.get("sfx") and t < 0.5 else 0
+        mx, my = W - mw_ - int(30 * S), H - mh_ - int(70 * S)
+        m_ = fm[1 if (t % 2.7) < 0.12 else 0]
+        blit(f, m_, mx, my + jump + int(math.sin(t * 3.5) * 6 * S), alpha=min(1, t / 0.2))
     elif sc["kind"] == "fact":
         bw = L["badge"].shape[1]
         if T["badge_bg"] is not None:
@@ -824,11 +981,14 @@ if not STILLS:
     for sc in SCENES:
         with wave.open(sc["vpath"]) as wf:
             a = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float32) / 32767
-        st = int(24000 * (t0 + 0.15)); voice[st:st + len(a)] += a[:len(voice) - st]; t0 += sc["dur"]
+        st = int(24000 * (t0 + 0.15)); voice[st:st + len(a)] += a[:len(voice) - st]
+        if sc.get("sfx"):
+            fx = sfx_wave(sc["sfx"]); s2 = int(24000 * (t0 + 0.02)); voice[s2:s2 + len(fx)] += fx[:len(voice) - s2]
+        t0 += sc["dur"]
     pk = np.max(np.abs(voice)) or 1.0; voice = voice / pk * 0.89
     with wave.open(f"{OUT}/voice.wav", "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(24000); wf.writeframes((voice * 32767).astype(np.int16).tobytes())
-    subprocess.run([sys.executable, os.path.join(HERE, "music.py"), f"{OUT}/durs.json", str(IDX + (5 if KIND == "vf" else 7 if KIND == "story" else 0)), f"{OUT}/music.wav", "dark" if KIND in ("creepy", "mystery", "ccompil", "mcompil") or STYLE == "dark" else "energy" if KIND in ("foot", "gaming", "fcompil", "gcompil") else "pop"], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, "music.py"), f"{OUT}/durs.json", str(IDX + (5 if KIND == "vf" else 7 if KIND == "story" else 3 if KIND == "parody" else 0)), f"{OUT}/music.wav", "dark" if KIND in ("creepy", "mystery", "ccompil", "mcompil") or STYLE == "dark" else "energy" if KIND in ("foot", "gaming", "fcompil", "gcompil") else "pop"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{OUT}/list.txt", "-c", "copy", f"{OUT}/silent.mp4"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{OUT}/silent.mp4", "-i", f"{OUT}/voice.wav", "-i", f"{OUT}/music.wav",
                     "-filter_complex", "[1:a]aresample=44100,asplit=2[v1][v2];[2:a]volume=0.30[m];[m][v1]sidechaincompress=threshold=0.03:ratio=10:attack=20:release=400[md];[md][v2]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]",
