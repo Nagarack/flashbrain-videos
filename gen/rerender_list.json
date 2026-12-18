@@ -1,23 +1,317 @@
 [
 {
-"lang": "fr",
-"kind": "parody",
-"idx": 0,
-"file": "videos7/fr/01-parody0.mp4",
+"lang": "en",
+"kind": "list",
+"idx": 4,
+"file": "videos2/en/11-list4.mp4",
 "voice": "male"
+},
+{
+"lang": "en",
+"kind": "list",
+"idx": 5,
+"file": "videos2/en/13-list5.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "list",
+"idx": 9,
+"file": "videos2/en/21-list9.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "creepy",
+"idx": 0,
+"file": "videos3/en/01-creepy0.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "creepy",
+"idx": 1,
+"file": "videos3/en/03-creepy1.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "creepy",
+"idx": 2,
+"file": "videos3/en/05-creepy2.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "creepy",
+"idx": 3,
+"file": "videos3/en/07-creepy3.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "creepy",
+"idx": 4,
+"file": "videos3/en/09-creepy4.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "creepy",
+"idx": 5,
+"file": "videos3/en/11-creepy5.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "creepy",
+"idx": 6,
+"file": "videos3/en/13-creepy6.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "creepy",
+"idx": 7,
+"file": "videos3/en/15-creepy7.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "creepy",
+"idx": 8,
+"file": "videos3/en/17-creepy8.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "creepy",
+"idx": 9,
+"file": "videos3/en/19-creepy9.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "foot",
+"idx": 0,
+"file": "videos4/en/01-foot0.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "gaming",
+"idx": 0,
+"file": "videos4/en/02-gaming0.mp4",
+"voice": "female"
+},
+{
+"lang": "en",
+"kind": "foot",
+"idx": 1,
+"file": "videos4/en/03-foot1.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "gaming",
+"idx": 1,
+"file": "videos4/en/04-gaming1.mp4",
+"voice": "female"
+},
+{
+"lang": "en",
+"kind": "foot",
+"idx": 2,
+"file": "videos4/en/05-foot2.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "gaming",
+"idx": 2,
+"file": "videos4/en/06-gaming2.mp4",
+"voice": "female"
+},
+{
+"lang": "en",
+"kind": "foot",
+"idx": 3,
+"file": "videos4/en/07-foot3.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "gaming",
+"idx": 3,
+"file": "videos4/en/08-gaming3.mp4",
+"voice": "female"
+},
+{
+"lang": "en",
+"kind": "foot",
+"idx": 4,
+"file": "videos4/en/09-foot4.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "gaming",
+"idx": 4,
+"file": "videos4/en/10-gaming4.mp4",
+"voice": "female"
+},
+{
+"lang": "en",
+"kind": "gaming",
+"idx": 5,
+"file": "videos4/en/12-gaming5.mp4",
+"voice": "female"
+},
+{
+"lang": "en",
+"kind": "foot",
+"idx": 6,
+"file": "videos4/en/13-foot6.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "gaming",
+"idx": 6,
+"file": "videos4/en/14-gaming6.mp4",
+"voice": "female"
+},
+{
+"lang": "en",
+"kind": "foot",
+"idx": 7,
+"file": "videos4/en/15-foot7.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "foot",
+"idx": 8,
+"file": "videos4/en/17-foot8.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "foot",
+"idx": 9,
+"file": "videos4/en/19-foot9.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "gaming",
+"idx": 9,
+"file": "videos4/en/20-gaming9.mp4",
+"voice": "female"
+},
+{
+"lang": "en",
+"kind": "gaming",
+"idx": 10,
+"file": "videos5/en/01-gaming10.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "creepy",
+"idx": 10,
+"file": "videos5/en/02-creepy10.mp4",
+"voice": "female"
+},
+{
+"lang": "en",
+"kind": "creepy",
+"idx": 11,
+"file": "videos5/en/05-creepy11.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "list",
+"idx": 10,
+"file": "videos5/en/06-list10.mp4",
+"voice": "female"
+},
+{
+"lang": "en",
+"kind": "vf",
+"idx": 5,
+"file": "videos6/en/01-vf5.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "vf",
+"idx": 6,
+"file": "videos6/en/02-vf6.mp4",
+"voice": "female"
+},
+{
+"lang": "en",
+"kind": "vf",
+"idx": 7,
+"file": "videos6/en/03-vf7.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "vf",
+"idx": 8,
+"file": "videos6/en/04-vf8.mp4",
+"voice": "female"
+},
+{
+"lang": "en",
+"kind": "vf",
+"idx": 9,
+"file": "videos6/en/05-vf9.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "vf",
+"idx": 10,
+"file": "videos6/en/06-vf10.mp4",
+"voice": "female"
+},
+{
+"lang": "en",
+"kind": "vf",
+"idx": 11,
+"file": "videos6/en/07-vf11.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "vf",
+"idx": 12,
+"file": "videos6/en/08-vf12.mp4",
+"voice": "female"
+},
+{
+"lang": "en",
+"kind": "vf",
+"idx": 13,
+"file": "videos6/en/09-vf13.mp4",
+"voice": "male"
+},
+{
+"lang": "en",
+"kind": "vf",
+"idx": 14,
+"file": "videos6/en/10-vf14.mp4",
+"voice": "female"
 },
 {
 "lang": "en",
 "kind": "parody",
 "idx": 0,
 "file": "videos7/en/01-parody0.mp4",
-"voice": "male"
-},
-{
-"lang": "fr",
-"kind": "parody",
-"idx": 1,
-"file": "videos7/fr/02-parody1.mp4",
 "voice": "male"
 },
 {
@@ -28,24 +322,10 @@
 "voice": "female"
 },
 {
-"lang": "fr",
-"kind": "parody",
-"idx": 2,
-"file": "videos7/fr/03-parody2.mp4",
-"voice": "male"
-},
-{
 "lang": "en",
 "kind": "parody",
 "idx": 2,
 "file": "videos7/en/03-parody2.mp4",
-"voice": "male"
-},
-{
-"lang": "fr",
-"kind": "parody",
-"idx": 3,
-"file": "videos7/fr/04-parody3.mp4",
 "voice": "male"
 },
 {
@@ -56,24 +336,10 @@
 "voice": "female"
 },
 {
-"lang": "fr",
-"kind": "parody",
-"idx": 4,
-"file": "videos7/fr/05-parody4.mp4",
-"voice": "male"
-},
-{
 "lang": "en",
 "kind": "parody",
 "idx": 4,
 "file": "videos7/en/05-parody4.mp4",
-"voice": "male"
-},
-{
-"lang": "fr",
-"kind": "parody",
-"idx": 5,
-"file": "videos7/fr/06-parody5.mp4",
 "voice": "male"
 },
 {
@@ -84,24 +350,10 @@
 "voice": "female"
 },
 {
-"lang": "fr",
-"kind": "parody",
-"idx": 6,
-"file": "videos7/fr/07-parody6.mp4",
-"voice": "male"
-},
-{
 "lang": "en",
 "kind": "parody",
 "idx": 6,
 "file": "videos7/en/07-parody6.mp4",
-"voice": "male"
-},
-{
-"lang": "fr",
-"kind": "parody",
-"idx": 7,
-"file": "videos7/fr/08-parody7.mp4",
 "voice": "male"
 },
 {

@@ -37,7 +37,7 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng rubberband-cli
           if [ "${{ matrix.lang }}" = "en" ]; then
-            pip install "kokoro>=0.9.4" "misaki[en]" soundfile opencv-python-headless pillow numpy
+            pip install "torch<2.16" "kokoro>=0.9.4" "misaki[en]" soundfile opencv-python-headless pillow numpy
           else
             pip install chatterbox-tts piper-tts opencv-python-headless pillow numpy
             mkdir -p gen/models

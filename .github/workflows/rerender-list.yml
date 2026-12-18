@@ -11,22 +11,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {lang: fr, shard: 0, of: 12}
-          - {lang: fr, shard: 1, of: 12}
-          - {lang: fr, shard: 2, of: 12}
-          - {lang: fr, shard: 3, of: 12}
-          - {lang: fr, shard: 4, of: 12}
-          - {lang: fr, shard: 5, of: 12}
-          - {lang: fr, shard: 6, of: 12}
-          - {lang: fr, shard: 7, of: 12}
-          - {lang: fr, shard: 8, of: 12}
-          - {lang: fr, shard: 9, of: 12}
-          - {lang: fr, shard: 10, of: 12}
-          - {lang: fr, shard: 11, of: 12}
-          - {lang: en, shard: 0, of: 4}
-          - {lang: en, shard: 1, of: 4}
-          - {lang: en, shard: 2, of: 4}
-          - {lang: en, shard: 3, of: 4}
+          - {lang: en, shard: 0, of: 8}
+          - {lang: en, shard: 1, of: 8}
+          - {lang: en, shard: 2, of: 8}
+          - {lang: en, shard: 3, of: 8}
+          - {lang: en, shard: 4, of: 8}
+          - {lang: en, shard: 5, of: 8}
+          - {lang: en, shard: 6, of: 8}
+          - {lang: en, shard: 7, of: 8}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,7 +31,7 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng rubberband-cli
           if [ "${{ matrix.lang }}" = "en" ]; then
-            pip install "kokoro>=0.9.4" "misaki[en]" soundfile opencv-python-headless pillow numpy
+            pip install "torch<2.16" "kokoro>=0.9.4" "misaki[en]" soundfile opencv-python-headless pillow numpy
           else
             pip install chatterbox-tts opencv-python-headless pillow numpy
           fi
