@@ -1974,15 +1974,13 @@
    },
    "video_id": "PWw9y46utWA",
    "publish_at": "2027-01-20T20:00:00+01:00"
-  }
- ],
- "queue": [
+  },
   {
    "file": "videos4/fr/15-foot7.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/fr/15-foot7.mp4",
     "title": "8 faits sur la ligue des champions que même les fans ne connaissent pas ⚽ #shorts",
@@ -1998,14 +1996,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "JhA2vWDog18",
+   "publish_at": "2027-01-21T18:30:00+01:00"
   },
   {
    "file": "videos7/fr/01-parody0.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/fr/01-parody0.mp4",
     "title": "L'histoire du caca, en vrai 💩 #shorts",
@@ -2022,14 +2022,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "PLcbC9rZX6k",
+   "publish_at": "2027-01-22T18:30:00+01:00"
   },
   {
    "file": "videos2/fr/13-list5.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/13-list5.mp4",
     "title": "8 faits sur les océans que 99 % des gens ignorent #shorts",
@@ -2043,14 +2045,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "sM0engYaEx8",
+   "publish_at": "2027-01-23T18:30:00+01:00"
   },
   {
    "file": "videos5/fr/02-creepy10.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos5/fr/02-creepy10.mp4",
     "title": "8 faits flippants sur les catacombes de Paris 😱 #shorts",
@@ -2069,14 +2073,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "CBF8KlH7PTQ",
+   "publish_at": "2027-01-24T18:30:00+01:00"
   },
   {
    "file": "videos6/fr/01-vf5.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/fr/01-vf5.mp4",
     "title": "Vrai ou faux : les jeux vidéo 🤔 Tu fais combien ? #shorts",
@@ -2092,14 +2098,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "CZr6pE-B8iY",
+   "publish_at": "2027-01-25T18:30:00+01:00"
   },
   {
    "file": "videos3/fr/13-creepy6.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/13-creepy6.mp4",
     "title": "8 faits flippants sur le sommeil 😱 #shorts",
@@ -2115,14 +2123,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "MzW6TNSGX30",
+   "publish_at": "2027-01-26T18:30:00+01:00"
   },
   {
    "file": "videos4/fr/17-foot8.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/fr/17-foot8.mp4",
     "title": "8 faits sur les records de buts que même les fans ne connaissent pas ⚽ #shorts",
@@ -2138,14 +2148,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "JJLCmOi8W4I",
+   "publish_at": "2027-01-27T18:30:00+01:00"
   },
   {
    "file": "videos7/fr/02-parody1.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/fr/02-parody1.mp4",
     "title": "Les animaux les plus bizarres de la nature 🤪 #shorts",
@@ -2162,14 +2174,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "Yw0o-kM7vkU",
+   "publish_at": "2027-01-28T18:30:00+01:00"
   },
   {
    "file": "videos2/fr/14-vf3.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/14-vf3.mp4",
     "title": "Vrai ou faux : l'espace 🤔 Tu fais combien ? #shorts",
@@ -2185,14 +2199,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "tw-u3SaK7T0",
+   "publish_at": "2027-01-29T18:30:00+01:00"
   },
   {
    "file": "videos4/fr/22-gcompil0.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/fr/22-gcompil0.mp4",
     "title": "80 faits gaming incroyables que même les fans ignorent 🎮",
@@ -2207,8 +2223,12 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
-  },
+   },
+   "video_id": "DKF1UIKWA10",
+   "publish_at": "2027-01-30T18:30:00+01:00"
+  }
+ ],
+ "queue": [
   {
    "file": "videos6/fr/02-vf6.mp4",
    "account": "178788",
