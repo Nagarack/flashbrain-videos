@@ -37,6 +37,6 @@ jobs:
                   m = build.meta("fr", kind, 0); it["params"].update(title=m["title"], description=m["description"])
           json.dump(q, open("queue.json", "w"), ensure_ascii=False, indent=1)
           PY
-          git add -A videos2 videos3 videos4 videos5 videos6 videos7 queue.json
+          git add -A $(ls -d videos*) queue.json
           git commit -m "Re-voice FR videos with the creator's voice"
           for i in 1 2 3 4; do git push && break; git pull --rebase origin main || { git checkout --theirs queue.json; git add queue.json; GIT_EDITOR=true git rebase --continue; }; done
