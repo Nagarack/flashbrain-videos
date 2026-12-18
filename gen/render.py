@@ -112,8 +112,8 @@ elif KIND == "vf":
     WK = EXTRAS["vf"][IDX]["wiki"]; SCENES[0]["img"] = img_of(WK[0])
     for i, (st, ok, ex) in enumerate(V["items"]):
         c = off[i % len(off)]
-        SCENES.append(dict(kind="vfq", n=i + 1, color=c, text=st, say=st, mind=3.0, countdown=3.0))
-        SCENES.append(dict(kind="vfa", n=i + 1, color=c, ok=ok, text=st, expl=ex, say=f"{TX['true'] if ok else TX['false']} {ex}", mind=3.0, img=img_of(WK[i])))
+        SCENES.append(dict(kind="vfq", n=i + 1, of=len(V["items"]), color=c, text=st, say=st, mind=3.0, countdown=3.0))
+        SCENES.append(dict(kind="vfa", n=i + 1, of=len(V["items"]), color=c, ok=ok, text=st, expl=ex, say=f"{TX['true'] if ok else TX['false']} {ex}", mind=3.0, img=img_of(WK[i])))
     SCENES.append(take_scene("vf", IDX, base))
     SCENES.append(outro(base, f"{TX['vfq']} {TX['com']} !", [TX["vfq"], TX["com"], TX["sub2"]]))
     STYLE = STYLES[(IDX + 2 + (1 if LANG == "en" else 0)) % 3]; MIN_TOTAL = 62
@@ -276,6 +276,20 @@ def synth(text, path):
     return len(a) / 24000
 
 os.makedirs(OUT, exist_ok=True)
+# Teaser hook: open on a strong fact instead of the title card (first seconds decide retention).
+if KIND in ("list", "creepy", "foot", "gaming") and os.environ.get("TEASER", "1") == "1":
+    _facts = [s for s in SCENES if s["kind"] == "fact"]
+    if len(_facts) >= 3 and SCENES[0]["kind"] == "hook":
+        _t = _facts[-2]; _h = SCENES[0]; _n = len(_facts); _scary = KIND == "creepy"
+        _th = SER["theme"].replace(" (2)", "").lower()
+        for _a, _b in (("gta", "GTA"), ("paris", "Paris"), ("france", "France"), ("coupe du monde", "Coupe du monde"), ("world cup", "World Cup"), ("ligue des champions", "Ligue des champions"), ("champions league", "Champions League")): _th = re.sub(r"\b" + _a + r"\b", _b, _th)
+        _lab = ("faits flippants " if _scary else "faits ") if LANG == "fr" else ("creepy facts " if _scary else "facts ")
+        _h.update(line=_t["title"], sub=_t["body"], big="!?",
+                  last=(f"+ {_n - 1} autres {_lab}{_th}" if LANG == "fr" else f"+ {_n - 1} more {_lab}{_th}"),
+                  say=f"{nice(_t['title'])} {_t['body']}. " + ((("Et ce n'est même pas le plus flippant." if _scary else "Et ce n'est même pas le plus fou.") + f" Voici {_n} {_lab}{_th} !") if LANG == "fr"
+                       else (("And that's not even the creepiest." if _scary else "And that's not even the craziest.") + f" Here are {_n} {_lab}{_th}!")),
+                  img=_t.get("img") or _h.get("img"))
+
 PAD = {"take": 0.6, "hook": 0.6, "fact": 0.7, "chapter": 0.4, "vfq": 0.3, "vfa": 0.8, "stitle": 0.7, "line": 0.5, "outro": 1.0}
 for si, sc in enumerate(SCENES):
     sc["vpath"] = f"{OUT}/v{si}.wav"; sc["vlen"] = synth(tts_text(sc["say"]), sc["vpath"])
@@ -544,7 +558,7 @@ def build(sc):
             L[k].items = [(im, x, yy + y) for im, x, yy in L[k].items]
             y += h + gap + (int(20 * S) if k == "b" else 0)
     elif sc["kind"] in ("vfq", "vfa"):
-        L["lab"] = Block(f"{TX['vf']}  {sc['n']}/5", font(58 if VERT else 50), rgba, 0, WRAP)
+        L["lab"] = Block(f"{TX['vf']}  {sc['n']}/{sc.get('of', 5)}", font(58 if VERT else 50), rgba, 0, WRAP)
         L["q"] = Block(sc["text"], font(92 if VERT else 76), FG, 0, WRAP, int(4 * S) * SK)
         if sc["kind"] == "vfa":
             good = (40, 200, 90) if sc["ok"] else (235, 60, 60)

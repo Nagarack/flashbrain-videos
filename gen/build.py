@@ -63,8 +63,9 @@ def meta(lang, kind, idx):
         v = F["vf"][lang][idx]; th = v["theme"].replace(" (2)", "").lower()
         p2 = (" (partie 2)" if fr else " (part 2)") if "(2)" in v["theme"] else ""
         title = f"Vrai ou faux : {th}{p2} 🤔 Tu fais combien ?" if fr else f"True or false: {th}{p2} 🤔 How many can you get?"
-        desc = ("5 idées reçues et vérités surprenantes. Dis-moi ton score en commentaire 👇" if fr
-                else "5 myths and surprising truths. Tell me your score in the comments 👇")
+        nq = len(v["items"])
+        desc = (f"{nq} idées reçues et vérités surprenantes. Dis-moi ton score en commentaire 👇" if fr
+                else f"{nq} myths and surprising truths. Tell me your score in the comments 👇")
         tags = tags_base + (["vrai ou faux", "idées reçues", "quiz"] if fr else ["true or false", "myths", "quiz"])
     elif kind in ("foot", "gaming"):
         D = json.load(open(os.path.join(HERE, f"sport_{lang}.json")))

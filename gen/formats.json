@@ -180,6 +180,416 @@
       "Il est logé dans la partie avant de son corps."
      ]
     ]
+   },
+   {
+    "slug": "vf-les-jeux-vidéo",
+    "theme": "LES JEUX VIDÉO",
+    "color": [
+     255,
+     90,
+     200
+    ],
+    "items": [
+     [
+      "Mario s'appelait d'abord Jumpman.",
+      true,
+      "Dans Donkey Kong, en 1981, il portait ce nom."
+     ],
+     [
+      "Pac-Man devait s'appeler Puck-Man.",
+      true,
+      "Le nom a été changé aux États-Unis pour éviter qu'on le détourne."
+     ],
+     [
+      "Tetris a été inventé au Japon.",
+      false,
+      "Il a été créé en URSS par Alexeï Pajitnov, en 1984."
+     ],
+     [
+      "GTA 6 se déroule à Los Angeles.",
+      false,
+      "Il se passe à Vice City, dans l'État fictif de Leonida, inspiré de la Floride."
+     ],
+     [
+      "Minecraft est le jeu vidéo le plus vendu de l'histoire.",
+      true,
+      "Il a dépassé les 300 millions d'exemplaires."
+     ],
+     [
+      "Une Game Boy est déjà allée dans l'espace.",
+      true,
+      "Un cosmonaute en a emporté une sur la station Mir en 1993."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-paris",
+    "theme": "PARIS",
+    "color": [
+     90,
+     200,
+     255
+    ],
+    "items": [
+     [
+      "La tour Eiffel devait être démontée après 20 ans.",
+      true,
+      "Elle a été sauvée grâce à son utilité pour la radio."
+     ],
+     [
+      "Il y a plus de morts que de vivants sous Paris.",
+      true,
+      "Les catacombes abritent environ 6 millions de personnes."
+     ],
+     [
+      "Paris a sa propre statue de la Liberté.",
+      true,
+      "Une réplique se dresse sur l'île aux Cygnes."
+     ],
+     [
+      "Le Louvre a toujours été un musée.",
+      false,
+      "C'était d'abord une forteresse, puis un palais royal."
+     ],
+     [
+      "La tour Eiffel grandit en été.",
+      true,
+      "Le métal se dilate avec la chaleur : elle peut gagner une quinzaine de centimètres."
+     ],
+     [
+      "Le métro de Paris est le plus ancien du monde.",
+      false,
+      "C'est celui de Londres, ouvert en 1863. Paris a suivi en 1900."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-les-monstres-et-légendes",
+    "theme": "LES MONSTRES ET LÉGENDES",
+    "color": [
+     220,
+     40,
+     60
+    ],
+    "items": [
+     [
+      "Le surnom Dracula a appartenu à un vrai prince.",
+      true,
+      "Vlad III de Valachie était appelé Dracula, le fils du dragon."
+     ],
+     [
+      "Frankenstein est le nom du monstre.",
+      false,
+      "C'est le nom du savant. Le monstre, lui, n'a pas de nom."
+     ],
+     [
+      "La Bête du Gévaudan a fait une centaine de victimes.",
+      true,
+      "Entre 1764 et 1767, dans le sud de la France."
+     ],
+     [
+      "La photo la plus célèbre du monstre du Loch Ness était vraie.",
+      false,
+      "C'était un canular, avoué soixante ans plus tard."
+     ],
+     [
+      "Les loups-garous viennent des légendes européennes.",
+      true,
+      "On les retrouve dans le folklore de presque toute l'Europe."
+     ],
+     [
+      "Les vampires des légendes craignaient l'ail.",
+      true,
+      "Un détail du folklore repris ensuite par les romans."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-le-foot",
+    "theme": "LE FOOT",
+    "color": [
+     0,
+     200,
+     120
+    ],
+    "items": [
+     [
+      "Le Brésil a gagné 5 Coupes du monde.",
+      true,
+      "Un record : 1958, 1962, 1970, 1994 et 2002."
+     ],
+     [
+      "Un match de foot dure exactement 90 minutes.",
+      false,
+      "Il faut ajouter la mi-temps et le temps additionnel."
+     ],
+     [
+      "La première Coupe du monde a eu lieu en Uruguay.",
+      true,
+      "C'était en 1930, et l'Uruguay l'a gagnée."
+     ],
+     [
+      "Le gardien peut prendre le ballon à la main partout.",
+      false,
+      "Seulement dans sa surface de réparation."
+     ],
+     [
+      "La France a gagné la Coupe du monde en 1998 et en 2018.",
+      true,
+      "Deux étoiles sur le maillot des Bleus."
+     ],
+     [
+      "Un ballon de foot officiel pèse plus d'un kilo.",
+      false,
+      "Il pèse entre 410 et 450 grammes."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-l'histoire-de-france",
+    "theme": "L'HISTOIRE DE FRANCE",
+    "color": [
+     255,
+     196,
+     0
+    ],
+    "items": [
+     [
+      "Napoléon était très petit.",
+      false,
+      "Il mesurait environ 1,69 m, dans la moyenne de son époque."
+     ],
+     [
+      "Marie-Antoinette a vraiment dit « qu'ils mangent de la brioche ».",
+      false,
+      "Aucune preuve : la phrase circulait déjà avant elle."
+     ],
+     [
+      "La Bastille ne comptait que 7 prisonniers le 14 juillet 1789.",
+      true,
+      "Bien loin de l'image d'une prison pleine à craquer."
+     ],
+     [
+      "Jeanne d'Arc a été brûlée à Rouen.",
+      true,
+      "C'était en 1431, elle avait environ 19 ans."
+     ],
+     [
+      "Les Gaulois portaient des casques à ailes.",
+      false,
+      "C'est une invention du XIXᵉ siècle."
+     ],
+     [
+      "Louis XIV a régné plus de 72 ans.",
+      true,
+      "Le plus long règne de l'histoire de France."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-les-dinosaures",
+    "theme": "LES DINOSAURES",
+    "color": [
+     90,
+     220,
+     90
+    ],
+    "items": [
+     [
+      "Les oiseaux sont des dinosaures.",
+      true,
+      "Ce sont les descendants directs de petits dinosaures à plumes."
+     ],
+     [
+      "Le T. rex et le stégosaure ont vécu à la même époque.",
+      false,
+      "Plus de temps les sépare que le T. rex et nous."
+     ],
+     [
+      "Les premiers humains ont croisé des dinosaures.",
+      false,
+      "Les dinosaures non volants ont disparu 66 millions d'années avant."
+     ],
+     [
+      "Certains dinosaures avaient des plumes.",
+      true,
+      "Des fossiles le prouvent, même chez des cousins du T. rex."
+     ],
+     [
+      "Le ptérodactyle est un dinosaure.",
+      false,
+      "C'est un ptérosaure, un reptile volant cousin des dinosaures."
+     ],
+     [
+      "Une météorite a contribué à leur disparition.",
+      true,
+      "Elle a frappé le Mexique il y a 66 millions d'années."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-la-mer",
+    "theme": "LA MER",
+    "color": [
+     0,
+     170,
+     255
+    ],
+    "items": [
+     [
+      "Dans la mer Morte, on flotte sans effort.",
+      true,
+      "Elle est près de dix fois plus salée que l'océan."
+     ],
+     [
+      "Les poulpes ont trois cœurs.",
+      true,
+      "Deux pour les branchies, un pour le reste du corps."
+     ],
+     [
+      "Tous les requins doivent nager sans arrêt pour respirer.",
+      false,
+      "C'est vrai pour certaines espèces seulement."
+     ],
+     [
+      "La fosse des Mariannes est plus profonde que l'Everest n'est haut.",
+      true,
+      "Près de 11 km de profondeur, contre 8,8 km pour l'Everest."
+     ],
+     [
+      "L'eau de mer gèle à 0 °C.",
+      false,
+      "Le sel abaisse son point de congélation vers −2 °C."
+     ],
+     [
+      "La majorité des fonds marins n'a jamais été explorée de près.",
+      true,
+      "On connaît mieux la surface de la Lune."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-la-nourriture",
+    "theme": "LA NOURRITURE",
+    "color": [
+     255,
+     140,
+     0
+    ],
+    "items": [
+     [
+      "Le miel ne se périme presque jamais.",
+      true,
+      "On en a retrouvé de comestible dans des tombes égyptiennes."
+     ],
+     [
+      "Les carottes font mieux voir la nuit.",
+      false,
+      "Une rumeur lancée pendant la Seconde Guerre mondiale."
+     ],
+     [
+      "Le croissant a été inventé en France.",
+      false,
+      "Il descend du kipferl, une viennoiserie autrichienne."
+     ],
+     [
+      "Le chocolat est dangereux pour les chiens.",
+      true,
+      "La théobromine qu'il contient est toxique pour eux."
+     ],
+     [
+      "Les cacahuètes sont des noix.",
+      false,
+      "Ce sont des légumineuses, comme les haricots."
+     ],
+     [
+      "Les bananes sont légèrement radioactives.",
+      true,
+      "À cause du potassium qu'elles contiennent, sans aucun danger."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-le-cerveau",
+    "theme": "LE CERVEAU",
+    "color": [
+     200,
+     120,
+     255
+    ],
+    "items": [
+     [
+      "On n'utilise que 10 % de notre cerveau.",
+      false,
+      "Un mythe : toutes les zones du cerveau servent."
+     ],
+     [
+      "Le cerveau ne ressent pas la douleur.",
+      true,
+      "Il n'a pas de récepteurs de la douleur."
+     ],
+     [
+      "Le cerveau consomme environ 20 % de notre énergie.",
+      true,
+      "Alors qu'il ne pèse que 2 % du corps."
+     ],
+     [
+      "On rêve uniquement en noir et blanc.",
+      false,
+      "La plupart des gens rêvent en couleur."
+     ],
+     [
+      "Le cerveau continue de changer à l'âge adulte.",
+      true,
+      "C'est la plasticité cérébrale : il se réorganise toute la vie."
+     ],
+     [
+      "Le cerveau est composé à 75 % d'eau.",
+      true,
+      "Même une petite déshydratation peut gêner la concentration."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-les-pays-du-monde",
+    "theme": "LES PAYS DU MONDE",
+    "color": [
+     255,
+     90,
+     90
+    ],
+    "items": [
+     [
+      "La Russie a plus de fuseaux horaires que n'importe quel pays.",
+      false,
+      "C'est la France, grâce à l'outre-mer : 12 fuseaux."
+     ],
+     [
+      "Le Canada compte plus de lacs que le reste du monde réuni.",
+      true,
+      "Il en aurait environ 60 % au total."
+     ],
+     [
+      "L'Australie est plus large que la Lune.",
+      true,
+      "Environ 4 000 km de large, contre 3 474 km pour la Lune."
+     ],
+     [
+      "Le Vatican est le plus petit pays du monde.",
+      true,
+      "Moins de 0,5 km², au cœur de Rome."
+     ],
+     [
+      "La capitale de l'Australie est Sydney.",
+      false,
+      "C'est Canberra, construite exprès pour être la capitale."
+     ],
+     [
+      "La France a une frontière avec le Brésil.",
+      true,
+      "Grâce à la Guyane : c'est même sa plus longue frontière terrestre."
+     ]
+    ]
    }
   ],
   "en": [
@@ -360,6 +770,416 @@
       "A shrimp's heart is in its head.",
       true,
       "It sits in the front part of its body."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-video-games",
+    "theme": "VIDEO GAMES",
+    "color": [
+     255,
+     90,
+     200
+    ],
+    "items": [
+     [
+      "Mario was first called Jumpman.",
+      true,
+      "In Donkey Kong, in 1981, that was his name."
+     ],
+     [
+      "Pac-Man was meant to be called Puck-Man.",
+      true,
+      "The name was changed in the US so it couldn't be vandalised."
+     ],
+     [
+      "Tetris was invented in Japan.",
+      false,
+      "It was created in the USSR by Alexey Pajitnov, in 1984."
+     ],
+     [
+      "GTA 6 is set in Los Angeles.",
+      false,
+      "It's set in Vice City, in the fictional state of Leonida, inspired by Florida."
+     ],
+     [
+      "Minecraft is the best-selling video game ever.",
+      true,
+      "It has passed 300 million copies."
+     ],
+     [
+      "A Game Boy has been to space.",
+      true,
+      "A cosmonaut took one to the Mir station in 1993."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-paris",
+    "theme": "PARIS",
+    "color": [
+     90,
+     200,
+     255
+    ],
+    "items": [
+     [
+      "The Eiffel Tower was meant to come down after 20 years.",
+      true,
+      "It was saved because it was useful for radio."
+     ],
+     [
+      "There are more dead than living people under Paris.",
+      true,
+      "The catacombs hold around 6 million people."
+     ],
+     [
+      "Paris has its own Statue of Liberty.",
+      true,
+      "A replica stands on the Île aux Cygnes."
+     ],
+     [
+      "The Louvre has always been a museum.",
+      false,
+      "It was first a fortress, then a royal palace."
+     ],
+     [
+      "The Eiffel Tower grows in summer.",
+      true,
+      "The metal expands in the heat: it can gain around 15 centimeters."
+     ],
+     [
+      "The Paris metro is the oldest in the world.",
+      false,
+      "London's is, opened in 1863. Paris followed in 1900."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-monsters-and-legends",
+    "theme": "MONSTERS AND LEGENDS",
+    "color": [
+     220,
+     40,
+     60
+    ],
+    "items": [
+     [
+      "The nickname Dracula belonged to a real prince.",
+      true,
+      "Vlad the Third of Wallachia was called Dracula, son of the dragon."
+     ],
+     [
+      "Frankenstein is the monster's name.",
+      false,
+      "It's the scientist's name. The monster has no name."
+     ],
+     [
+      "The Beast of Gévaudan killed around a hundred people.",
+      true,
+      "Between 1764 and 1767, in southern France."
+     ],
+     [
+      "The most famous Loch Ness monster photo was real.",
+      false,
+      "It was a hoax, confessed sixty years later."
+     ],
+     [
+      "Werewolves come from European legends.",
+      true,
+      "They appear in folklore across almost all of Europe."
+     ],
+     [
+      "Legendary vampires feared garlic.",
+      true,
+      "A folklore detail later picked up by novels."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-football",
+    "theme": "FOOTBALL",
+    "color": [
+     0,
+     200,
+     120
+    ],
+    "items": [
+     [
+      "Brazil has won 5 World Cups.",
+      true,
+      "A record: 1958, 1962, 1970, 1994 and 2002."
+     ],
+     [
+      "A football match lasts exactly 90 minutes.",
+      false,
+      "You have to add half-time and stoppage time."
+     ],
+     [
+      "The first World Cup was held in Uruguay.",
+      true,
+      "It was in 1930, and Uruguay won it."
+     ],
+     [
+      "The goalkeeper can handle the ball anywhere.",
+      false,
+      "Only inside their own penalty area."
+     ],
+     [
+      "France won the World Cup in 1998 and 2018.",
+      true,
+      "Two stars on the French shirt."
+     ],
+     [
+      "An official football weighs over a kilo.",
+      false,
+      "It weighs between 410 and 450 grams."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-french-history",
+    "theme": "FRENCH HISTORY",
+    "color": [
+     255,
+     196,
+     0
+    ],
+    "items": [
+     [
+      "Napoleon was very short.",
+      false,
+      "He was about 1.69 m, average for his time."
+     ],
+     [
+      "Marie Antoinette really said 'let them eat cake'.",
+      false,
+      "No proof: the line was around before her."
+     ],
+     [
+      "The Bastille held only 7 prisoners on July 14, 1789.",
+      true,
+      "Far from the image of a packed prison."
+     ],
+     [
+      "Joan of Arc was burned in Rouen.",
+      true,
+      "It was 1431, she was about 19."
+     ],
+     [
+      "The Gauls wore winged helmets.",
+      false,
+      "That's a 19th-century invention."
+     ],
+     [
+      "Louis the Fourteenth reigned for more than 72 years.",
+      true,
+      "The longest reign in French history."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-dinosaurs",
+    "theme": "DINOSAURS",
+    "color": [
+     90,
+     220,
+     90
+    ],
+    "items": [
+     [
+      "Birds are dinosaurs.",
+      true,
+      "They're direct descendants of small feathered dinosaurs."
+     ],
+     [
+      "T. rex and Stegosaurus lived at the same time.",
+      false,
+      "More time separates them than T. rex and us."
+     ],
+     [
+      "Early humans met dinosaurs.",
+      false,
+      "Non-flying dinosaurs died out 66 million years earlier."
+     ],
+     [
+      "Some dinosaurs had feathers.",
+      true,
+      "Fossils prove it, even in T. rex's cousins."
+     ],
+     [
+      "The pterodactyl is a dinosaur.",
+      false,
+      "It's a pterosaur, a flying reptile related to dinosaurs."
+     ],
+     [
+      "A meteorite helped wipe them out.",
+      true,
+      "It hit Mexico 66 million years ago."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-the-sea",
+    "theme": "THE SEA",
+    "color": [
+     0,
+     170,
+     255
+    ],
+    "items": [
+     [
+      "You float effortlessly in the Dead Sea.",
+      true,
+      "It's almost ten times saltier than the ocean."
+     ],
+     [
+      "Octopuses have three hearts.",
+      true,
+      "Two for the gills, one for the rest of the body."
+     ],
+     [
+      "All sharks must keep swimming to breathe.",
+      false,
+      "That's only true for some species."
+     ],
+     [
+      "The Mariana Trench is deeper than Everest is tall.",
+      true,
+      "Almost 11 km deep, against 8.8 km for Everest."
+     ],
+     [
+      "Seawater freezes at 0 °C.",
+      false,
+      "Salt lowers its freezing point to about −2 °C."
+     ],
+     [
+      "Most of the seafloor has never been explored up close.",
+      true,
+      "We know the surface of the Moon better."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-food",
+    "theme": "FOOD",
+    "color": [
+     255,
+     140,
+     0
+    ],
+    "items": [
+     [
+      "Honey almost never goes bad.",
+      true,
+      "Edible honey was found in Egyptian tombs."
+     ],
+     [
+      "Carrots help you see in the dark.",
+      false,
+      "A rumour spread during World War Two."
+     ],
+     [
+      "The croissant was invented in France.",
+      false,
+      "It comes from the kipferl, an Austrian pastry."
+     ],
+     [
+      "Chocolate is dangerous for dogs.",
+      true,
+      "The theobromine in it is toxic to them."
+     ],
+     [
+      "Peanuts are nuts.",
+      false,
+      "They're legumes, like beans."
+     ],
+     [
+      "Bananas are slightly radioactive.",
+      true,
+      "Because of their potassium, and it's completely harmless."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-the-brain",
+    "theme": "THE BRAIN",
+    "color": [
+     200,
+     120,
+     255
+    ],
+    "items": [
+     [
+      "We only use 10% of our brain.",
+      false,
+      "A myth: every part of the brain is used."
+     ],
+     [
+      "The brain can't feel pain.",
+      true,
+      "It has no pain receptors."
+     ],
+     [
+      "The brain uses about 20% of our energy.",
+      true,
+      "Even though it's only 2% of body weight."
+     ],
+     [
+      "We only dream in black and white.",
+      false,
+      "Most people dream in color."
+     ],
+     [
+      "The brain keeps changing in adulthood.",
+      true,
+      "That's brain plasticity: it rewires itself all life long."
+     ],
+     [
+      "The brain is about 75% water.",
+      true,
+      "Even mild dehydration can hurt concentration."
+     ]
+    ]
+   },
+   {
+    "slug": "vf-countries-of-the-world",
+    "theme": "COUNTRIES OF THE WORLD",
+    "color": [
+     255,
+     90,
+     90
+    ],
+    "items": [
+     [
+      "Russia has more time zones than any other country.",
+      false,
+      "France does, thanks to its overseas territories: 12."
+     ],
+     [
+      "Canada has more lakes than the rest of the world combined.",
+      true,
+      "It's said to have about 60% of them."
+     ],
+     [
+      "Australia is wider than the Moon.",
+      true,
+      "About 4,000 km wide, against 3,474 km for the Moon."
+     ],
+     [
+      "Vatican City is the smallest country in the world.",
+      true,
+      "Under half a square kilometer, in the heart of Rome."
+     ],
+     [
+      "Australia's capital is Sydney.",
+      false,
+      "It's Canberra, built on purpose to be the capital."
+     ],
+     [
+      "France shares a border with Brazil.",
+      true,
+      "Through French Guiana: it's even France's longest land border."
      ]
     ]
    }

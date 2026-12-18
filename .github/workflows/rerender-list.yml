@@ -1,0 +1,63 @@
+name: Re-render listed videos (teaser hooks + new quizzes)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lang: fr, shard: 0, of: 12}
+          - {lang: fr, shard: 1, of: 12}
+          - {lang: fr, shard: 2, of: 12}
+          - {lang: fr, shard: 3, of: 12}
+          - {lang: fr, shard: 4, of: 12}
+          - {lang: fr, shard: 5, of: 12}
+          - {lang: fr, shard: 6, of: 12}
+          - {lang: fr, shard: 7, of: 12}
+          - {lang: fr, shard: 8, of: 12}
+          - {lang: fr, shard: 9, of: 12}
+          - {lang: fr, shard: 10, of: 12}
+          - {lang: fr, shard: 11, of: 12}
+          - {lang: en, shard: 0, of: 4}
+          - {lang: en, shard: 1, of: 4}
+          - {lang: en, shard: 2, of: 4}
+          - {lang: en, shard: 3, of: 4}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            gen
+            voice
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng rubberband-cli
+          if [ "${{ matrix.lang }}" = "en" ]; then
+            pip install "kokoro>=0.9.4" "misaki[en]" soundfile opencv-python-headless pillow numpy
+          else
+            pip install chatterbox-tts opencv-python-headless pillow numpy
+          fi
+      - name: Decrypt voice
+        if: matrix.lang == 'fr'
+        env: {VOICE_KEY: "${{ secrets.VOICE_KEY }}"}
+        run: |
+          printf '%s\n' "$VOICE_KEY" > /tmp/k
+          openssl enc -d -aes-256-cbc -pbkdf2 -in voice/ref_user.wav.enc -out /tmp/ref_user.wav -pass file:/tmp/k
+          rm /tmp/k
+          echo "FR_REF_MALE=/tmp/ref_user.wav" >> $GITHUB_ENV
+          echo "FR_REF_FEMALE=/tmp/ref_user.wav" >> $GITHUB_ENV
+          echo "FR_TTS=chatterbox" >> $GITHUB_ENV
+      - name: Render
+        run: python gen/rerender.py ${{ matrix.shard }} ${{ matrix.of }} ${{ matrix.lang }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v-${{ matrix.lang }}-${{ matrix.shard }}
+          path: out
+          retention-days: 7

@@ -242,6 +242,146 @@
     "fr": "Les trois cœurs de la pieuvre, ça reste mon fait préféré.",
     "en": "The octopus's three hearts is still my favorite fact."
    }
+  },
+  {
+   "wiki": [
+    "Donkey Kong (arcade game)",
+    "Arcade cabinet",
+    "Tetromino",
+    "Miami",
+    "Gaming computer",
+    "Game Boy"
+   ],
+   "take": {
+    "fr": "Celle de la Game Boy dans l'espace, je ne la connaissais pas.",
+    "en": "The Game Boy in space one blew my mind."
+   }
+  },
+  {
+   "wiki": [
+    "Eiffel Tower",
+    "Catacombs of Paris",
+    "Île aux Cygnes",
+    "Louvre Palace",
+    "Champ de Mars",
+    "Paris Métro"
+   ],
+   "take": {
+    "fr": "La tour Eiffel qui grandit l'été, j'adore.",
+    "en": "The Eiffel Tower growing in summer is my favorite."
+   }
+  },
+  {
+   "wiki": [
+    "Bran, Brașov",
+    "Mary Shelley",
+    null,
+    "Loch Ness",
+    "Gray wolf",
+    "Garlic"
+   ],
+   "take": {
+    "fr": "Frankenstein, je me suis fait avoir pendant des années.",
+    "en": "Frankenstein fooled me for years."
+   }
+  },
+  {
+   "wiki": [
+    "Maracanã Stadium",
+    "Stade de France",
+    "Estadio Centenario",
+    "Football pitch",
+    "Stade de France",
+    "Ball (association football)"
+   ],
+   "take": {
+    "fr": "Le ballon de plus d'un kilo, j'ai hésité !",
+    "en": "The one-kilo ball almost got me!"
+   }
+  },
+  {
+   "wiki": [
+    "Les Invalides",
+    "Palace of Versailles",
+    "Bastille",
+    "Rouen",
+    "Gauls",
+    "Palace of Versailles"
+   ],
+   "take": {
+    "fr": "Napoléon pas si petit, ça casse un mythe.",
+    "en": "Napoleon not being short breaks a big myth."
+   }
+  },
+  {
+   "wiki": [
+    "Archaeopteryx",
+    "Stegosaurus",
+    null,
+    "Sinosauropteryx",
+    "Pterodactylus",
+    "Chicxulub crater"
+   ],
+   "take": {
+    "fr": "Le T. rex plus proche de nous que du stégosaure, fou.",
+    "en": "T. rex being closer to us than to Stegosaurus is wild."
+   }
+  },
+  {
+   "wiki": [
+    "Dead Sea",
+    "Octopus",
+    "Great white shark",
+    "Mariana Trench",
+    "Sea ice",
+    "Deep sea"
+   ],
+   "take": {
+    "fr": "L'eau de mer qui ne gèle pas à zéro, piège classique.",
+    "en": "Seawater not freezing at zero is a classic trap."
+   }
+  },
+  {
+   "wiki": [
+    "Honey",
+    "Carrot",
+    "Croissant",
+    "Chocolate",
+    "Peanut",
+    "Banana"
+   ],
+   "take": {
+    "fr": "Les bananes radioactives, ça surprend toujours.",
+    "en": "Radioactive bananas always surprise people."
+   }
+  },
+  {
+   "wiki": [
+    "Human brain",
+    "Neuron",
+    "Brain",
+    "Dream",
+    "Neuroplasticity",
+    "Water"
+   ],
+   "take": {
+    "fr": "Le mythe des 10 %, tout le monde y a cru.",
+    "en": "Everyone believed the 10% myth."
+   }
+  },
+  {
+   "wiki": [
+    "French Guiana",
+    "Lake Superior",
+    "Australia",
+    "Vatican City",
+    "Canberra",
+    "Oyapock River Bridge"
+   ],
+   "take": {
+    "fr": "La France voisine du Brésil, personne ne s'y attend.",
+    "en": "France bordering Brazil, nobody sees it coming."
+   }
   }
  ],
  "story": [
