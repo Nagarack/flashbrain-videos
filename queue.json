@@ -2226,15 +2226,13 @@
    },
    "video_id": "DKF1UIKWA10",
    "publish_at": "2027-01-30T18:30:00+01:00"
-  }
- ],
- "queue": [
+  },
   {
    "file": "videos6/fr/02-vf6.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/fr/02-vf6.mp4",
     "title": "Vrai ou faux : paris 🤔 Tu fais combien ? #shorts",
@@ -2250,14 +2248,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "VjSjlPmqFqY",
+   "publish_at": "2027-01-31T18:30:00+01:00"
   },
   {
    "file": "videos5/fr/03-mystery10.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos5/fr/03-mystery10.mp4",
     "title": "Mystère n°11 : La Bête du Gévaudan 🔍 #shorts",
@@ -2276,14 +2276,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "GGGcBpzMcnA",
+   "publish_at": "2027-02-01T18:30:00+01:00"
   },
   {
    "file": "videos3/fr/22-mcompil0.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/22-mcompil0.mp4",
     "title": "10 mystères que personne n'a jamais résolus 🔍",
@@ -2299,14 +2301,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "1DTyPnKnNxs",
+   "publish_at": "2027-02-02T18:30:00+01:00"
   },
   {
    "file": "videos7/fr/03-parody2.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/fr/03-parody2.mp4",
     "title": "Napoléon n'était pas petit (et il a perdu contre des lapins) 🐇 #shorts",
@@ -2323,14 +2327,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "mPHbTfArJuQ",
+   "publish_at": "2027-02-03T18:30:00+01:00"
   },
   {
    "file": "videos4/fr/19-foot9.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/fr/19-foot9.mp4",
     "title": "8 faits sur le foot féminin que même les fans ne connaissent pas ⚽ #shorts",
@@ -2346,14 +2352,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "XPOEEfFSgkk",
+   "publish_at": "2027-02-04T18:30:00+01:00"
   },
   {
    "file": "videos3/fr/14-mystery6.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/14-mystery6.mp4",
     "title": "Mystère n°7 : Les gardiens du phare disparus 🔍 #shorts",
@@ -2369,14 +2377,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "M68c1faky0Y",
+   "publish_at": "2027-02-05T18:30:00+01:00"
   },
   {
    "file": "videos6/fr/03-vf7.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/fr/03-vf7.mp4",
     "title": "Vrai ou faux : les monstres et légendes 🤔 Tu fais combien ? #shorts",
@@ -2392,14 +2402,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "TK27sUFOZhA",
+   "publish_at": "2027-02-06T18:30:00+01:00"
   },
   {
    "file": "videos4/fr/20-gaming9.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos4/fr/20-gaming9.mp4",
     "title": "8 faits sur les records et le speedrun que même les fans ne connaissent pas 🎮 #shorts",
@@ -2415,14 +2427,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "aox3VIkVJhY",
+   "publish_at": "2027-02-07T18:30:00+01:00"
   },
   {
    "file": "videos5/fr/04-story5.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos5/fr/04-story5.mp4",
     "title": "Histoire vraie n°6 : Le vrai Dracula 🧛 #shorts",
@@ -2440,14 +2454,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "0syl2EZOm6k",
+   "publish_at": "2027-02-08T18:30:00+01:00"
   },
   {
    "file": "videos7/fr/04-parody3.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/fr/04-parody3.mp4",
     "title": "Ces inventions sont nées d'une grosse bourde 💥 #shorts",
@@ -2464,8 +2480,12 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
-  },
+   },
+   "video_id": "CM2f5WmrpBw",
+   "publish_at": "2027-02-09T18:30:00+01:00"
+  }
+ ],
+ "queue": [
   {
    "file": "videos3/fr/15-creepy7.mp4",
    "account": "178788",
