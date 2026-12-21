@@ -2483,15 +2483,13 @@
    },
    "video_id": "CM2f5WmrpBw",
    "publish_at": "2027-02-09T18:30:00+01:00"
-  }
- ],
- "queue": [
+  },
   {
    "file": "videos8/fr/02-story6.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/fr/02-story6.mp4",
     "title": "Histoire vraie n°7 : L'homme qui a survécu à deux bombes atomiques #shorts",
@@ -2506,14 +2504,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "CsPcuZDjzbo",
+   "publish_at": "2027-02-10T18:30:00+01:00"
   },
   {
    "file": "videos8/fr/01-creepy12.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/fr/01-creepy12.mp4",
     "title": "8 faits flippants sur ton cerveau 😱 #shorts",
@@ -2529,14 +2529,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "e_eUj2ySEFI",
+   "publish_at": "2027-02-11T18:30:00+01:00"
   },
   {
    "file": "videos8/fr/04-story7.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/fr/04-story7.mp4",
     "title": "Histoire vraie n°8 : Le chien qui a attendu son maître pendant neuf ans #shorts",
@@ -2551,14 +2553,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "gZpieodB-vo",
+   "publish_at": "2027-02-12T18:30:00+01:00"
   },
   {
    "file": "videos8/fr/03-creepy13.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/fr/03-creepy13.mp4",
     "title": "8 faits flippants sur ton sang 😱 #shorts",
@@ -2574,14 +2578,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "tn4mxIGTHr4",
+   "publish_at": "2027-02-13T18:30:00+01:00"
   },
   {
    "file": "videos8/fr/06-story8.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/fr/06-story8.mp4",
     "title": "Histoire vraie n°9 : La femme tombée de 10 000 mètres qui a survécu #shorts",
@@ -2596,14 +2602,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "16-Be-Skrbs",
+   "publish_at": "2027-02-14T18:30:00+01:00"
   },
   {
    "file": "videos8/fr/05-creepy14.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/fr/05-creepy14.mp4",
     "title": "8 faits flippants sur les microbes qui vivent en toi 😱 #shorts",
@@ -2619,14 +2627,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "ZmISQ9ojsmw",
+   "publish_at": "2027-02-15T18:30:00+01:00"
   },
   {
    "file": "videos8/fr/08-story9.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/fr/08-story9.mp4",
     "title": "Histoire vraie n°10 : L'homme qui a survécu trois jours au fond de l'océan #shorts",
@@ -2641,14 +2651,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "MRb_CwWHozw",
+   "publish_at": "2027-02-16T18:30:00+01:00"
   },
   {
    "file": "videos8/fr/07-creepy15.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/fr/07-creepy15.mp4",
     "title": "8 faits flippants sur ton corps (partie 2) 😱 #shorts",
@@ -2664,14 +2676,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "fXepvFfpSGU",
+   "publish_at": "2027-02-17T18:30:00+01:00"
   },
   {
    "file": "videos2/fr/16-story3.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/16-story3.mp4",
     "title": "Histoire vraie n°4 : Le micro-ondes est né d'une barre chocolatée #shorts",
@@ -2686,14 +2700,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "1iowOdTrcHo",
+   "publish_at": "2027-02-18T18:30:00+01:00"
   },
   {
    "file": "videos6/fr/04-vf8.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/fr/04-vf8.mp4",
     "title": "Vrai ou faux : le foot 🤔 Tu fais combien ? #shorts",
@@ -2709,8 +2725,12 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
-  },
+   },
+   "video_id": "fCcyn9N83_I",
+   "publish_at": "2027-02-19T18:30:00+01:00"
+  }
+ ],
+ "queue": [
   {
    "file": "videos2/fr/20-story4.mp4",
    "account": "178788",
