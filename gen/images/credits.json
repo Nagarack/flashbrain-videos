@@ -2612,14 +2612,7 @@
   "key": "gulf-of-guinea"
  },
  "Hachikō": null,
- "Heart transplantation": {
-  "file": "Heart transplant closeup.jpg",
-  "license": "CC0",
-  "artist": "Naudeap",
-  "page": "https://commons.wikimedia.org/wiki/File:Heart_transplant_closeup.jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Heart_transplant_closeup.jpg/1280px-Heart_transplant_closeup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "key": "heart-transplantation"
- },
+ "Heart transplantation": null,
  "Hiroshima": {
   "file": "View from Hiroshima Castle Keep Tower, 20240817 1531 4318.jpg",
   "license": "CC BY 4.0",
@@ -2652,23 +2645,9 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/E._coli_Bacteria_%287316101966%29.jpg/1280px-E._coli_Bacteria_%287316101966%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "key": "human-gastrointestinal-microbiota"
  },
- "Human skin": {
-  "file": "SOX10 immunohistochemistry of normal skin (original).jpg",
-  "license": "CC0",
-  "artist": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest:  None\nMikael Häggström, M.D.Consent note: Co",
-  "page": "https://commons.wikimedia.org/wiki/File:SOX10_immunohistochemistry_of_normal_skin_(original).jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/SOX10_immunohistochemistry_of_normal_skin_%28original%29.jpg/1280px-SOX10_immunohistochemistry_of_normal_skin_%28original%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "key": "human-skin"
- },
+ "Human skin": null,
  "Human vertebral column": null,
- "Leech": {
-  "file": "Bleeding after leech bite.jpg",
-  "license": "Public domain",
-  "artist": "Bulent Kaya, Orhan Bat, Nuriye Esen Bulut, Hasan Altun and Kemal Memisoglu",
-  "page": "https://commons.wikimedia.org/wiki/File:Bleeding_after_leech_bite.jpg",
-  "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Bleeding_after_leech_bite.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "key": "leech"
- },
+ "Leech": null,
  "McDonnell Douglas DC-9": {
   "file": "YV505T Aeropostal McDonnell Douglas MD-82 (DC-9-82), in Santiago Mariño International Airport, Margarita Island, Venezuela.jpg",
   "license": "CC0",
@@ -2715,14 +2694,7 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Blausen_0761_RedBloodCells.png/1280px-Blausen_0761_RedBloodCells.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "key": "red-blood-cell"
  },
- "Scuba diving": {
-  "file": "Scuba divers heading to dive site Lake Erie Buffalo New York September 2022.png",
-  "license": "Public domain",
-  "artist": "NOAA",
-  "page": "https://commons.wikimedia.org/wiki/File:Scuba_divers_heading_to_dive_site_Lake_Erie_Buffalo_New_York_September_2022.png",
-  "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/38/Scuba_divers_heading_to_dive_site_Lake_Erie_Buffalo_New_York_September_2022.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "key": "scuba-diving"
- },
+ "Scuba diving": null,
  "Shibuya": null,
  "Shibuya Crossing": {
   "file": "Shibuya_Crossing,_Aerial.jpg",
@@ -2740,14 +2712,7 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/%E6%B8%8B%E8%B0%B7%E9%A7%85%E5%85%A8%E6%99%AF2025.jpg/1280px-%E6%B8%8B%E8%B0%B7%E9%A7%85%E5%85%A8%E6%99%AF2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "key": "shibuya-station"
  },
- "Srbská Kamenice": {
-  "file": "Srbská Kamenice znak.jpg",
-  "license": "Public domain",
-  "artist": "Unknown authorUnknown author",
-  "page": "https://commons.wikimedia.org/wiki/File:Srbsk%C3%A1_Kamenice_znak.jpg",
-  "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/62/Srbsk%C3%A1_Kamenice_znak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "key": "srbsk-kamenice"
- },
+ "Srbská Kamenice": null,
  "Toothbrush": {
   "file": "Toothbrush_20050716_004.jpg",
   "license": "Public domain",
@@ -2764,12 +2729,5 @@
   "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/4a/CSSTeaser.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
   "key": "tugboat"
  },
- "Vein": {
-  "file": "Rock with white veins at Imperia in Italy.jpg",
-  "license": "CC BY 2.0",
-  "artist": "OliBac (https://www.flickr.com/people/olibac/)",
-  "page": "https://commons.wikimedia.org/wiki/File:Rock_with_white_veins_at_Imperia_in_Italy.jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Rock_with_white_veins_at_Imperia_in_Italy.jpg/1280px-Rock_with_white_veins_at_Imperia_in_Italy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "key": "vein"
- }
+ "Vein": null
 }
