@@ -611,6 +611,210 @@
      "the father of spiritism still fascinates"
     ]
    ]
+  },
+  {
+   "slug": "c-cerveau",
+   "theme": "ABOUT YOUR BRAIN",
+   "color": [
+    200,
+    80,
+    255
+   ],
+   "facts": [
+    [
+     "THE BRAIN",
+     "can't feel pain",
+     "some patients are operated on awake"
+    ],
+    [
+     "WHEN SLEEP-DEPRIVED",
+     "the brain starts to 'eat itself'",
+     "in mice, cells devour connections"
+    ],
+    [
+     "YOUR MEMORIES",
+     "change a little every time you recall them",
+     "you can even remember things that never happened"
+    ],
+    [
+     "YOUR EYE HAS A HOLE",
+     "it's called the blind spot",
+     "your brain makes up the missing picture"
+    ],
+    [
+     "AFTER AN AMPUTATION",
+     "many people still feel the limb",
+     "it's called phantom limb syndrome"
+    ],
+    [
+     "SLEEP PARALYSIS",
+     "can wake you up unable to move",
+     "sometimes with the feeling of a presence"
+    ],
+    [
+     "YOUR BRAIN",
+     "sometimes fires before you decide",
+     "experiments measure it moments earlier"
+    ],
+    [
+     "WITHOUT OXYGEN",
+     "the brain gets damaged within minutes",
+     "about 4 to 6 minutes is enough"
+    ]
+   ]
+  },
+  {
+   "slug": "c-sang",
+   "theme": "ABOUT YOUR BLOOD",
+   "color": [
+    220,
+    30,
+    60
+   ],
+   "facts": [
+    [
+     "YOUR BLOOD VESSELS",
+     "laid end to end would stretch about 100,000 km",
+     "more than twice around the Earth"
+    ],
+    [
+     "YOUR HEART",
+     "beats about 100,000 times a day",
+     "without ever taking a break"
+    ],
+    [
+     "A RED BLOOD CELL",
+     "circles your body in under a minute",
+     "again and again, your whole life"
+    ],
+    [
+     "EVERY SECOND",
+     "you make about 2 million red blood cells",
+     "inside your bone marrow"
+    ],
+    [
+     "YOUR BLOOD",
+     "is never blue",
+     "veins only look blue because of how light works"
+    ],
+    [
+     "LEECHES",
+     "are still used in hospitals",
+     "to help some grafts heal"
+    ],
+    [
+     "FOR CENTURIES",
+     "doctors made sick people bleed",
+     "bloodletting mostly made them weaker"
+    ],
+    [
+     "A HEART",
+     "can keep beating outside the body",
+     "as long as it gets oxygen"
+    ]
+   ]
+  },
+  {
+   "slug": "c-toi",
+   "theme": "ABOUT THE MICROBES LIVING ON YOU",
+   "color": [
+    90,
+    200,
+    90
+   ],
+   "facts": [
+    [
+     "YOUR MOUTH",
+     "hosts hundreds of species of bacteria",
+     "even right after brushing"
+    ],
+    [
+     "MICROSCOPIC MITES",
+     "live in the pores of your face",
+     "almost everyone has them"
+    ],
+    [
+     "AT NIGHT",
+     "they come out to mate on your skin",
+     "while you sleep"
+    ],
+    [
+     "YOUR GUT",
+     "hosts trillions of bacteria",
+     "they help you digest"
+    ],
+    [
+     "YOUR PILLOW",
+     "can contain microscopic fungi",
+     "studies found dozens of species"
+    ],
+    [
+     "YOUR PHONE",
+     "often carries more bacteria than a toilet seat",
+     "according to several studies"
+    ],
+    [
+     "MOST OF YOUR BACTERIA",
+     "are helpful",
+     "they protect you from other microbes"
+    ],
+    [
+     "A BABY",
+     "gets its first bacteria at birth",
+     "they'll stay with it for life"
+    ]
+   ]
+  },
+  {
+   "slug": "c-2)",
+   "theme": "ABOUT YOUR BODY (PART 2)",
+   "color": [
+    255,
+    90,
+    120
+   ],
+   "facts": [
+    [
+     "YOUR SKELETON",
+     "is constantly renewing",
+     "it's almost fully replaced in about ten years"
+    ],
+    [
+     "YOUR SKIN",
+     "is your largest organ",
+     "about two square meters in an adult"
+    ],
+    [
+     "IN THE MORNING",
+     "you're about one centimeter taller",
+     "your spine compresses during the day"
+    ],
+    [
+     "A BABY",
+     "is born with about 300 bones",
+     "some fuse: adults have 206"
+    ],
+    [
+     "YOUR NAILS",
+     "grow faster on your dominant hand",
+     "and fingernails faster than toenails"
+    ],
+    [
+     "AFTER DEATH",
+     "nails and hair don't keep growing",
+     "the skin just shrinks back"
+    ],
+    [
+     "YOUR BODY",
+     "holds enough iron to make a small nail",
+     "about 3 to 4 grams"
+    ],
+    [
+     "GOOSEBUMPS",
+     "are a reflex from our hairy ancestors",
+     "they used to puff up body hair"
+    ]
+   ]
   }
  ],
  "mystery": [

@@ -611,6 +611,210 @@
      "le père du spiritisme fascine encore"
     ]
    ]
+  },
+  {
+   "slug": "c-cerveau",
+   "theme": "SUR TON CERVEAU",
+   "color": [
+    200,
+    80,
+    255
+   ],
+   "facts": [
+    [
+     "LE CERVEAU",
+     "ne ressent pas la douleur",
+     "certains patients sont opérés éveillés"
+    ],
+    [
+     "PRIVÉ DE SOMMEIL",
+     "le cerveau commence à se « manger »",
+     "chez la souris, des cellules dévorent des connexions"
+    ],
+    [
+     "TES SOUVENIRS",
+     "changent un peu chaque fois que tu y repenses",
+     "on peut même se souvenir de choses jamais vécues"
+    ],
+    [
+     "TON ŒIL A UN TROU",
+     "on l'appelle la tache aveugle",
+     "ton cerveau invente l'image qui manque"
+    ],
+    [
+     "APRÈS UNE AMPUTATION",
+     "beaucoup de gens sentent encore le membre",
+     "c'est le syndrome du membre fantôme"
+    ],
+    [
+     "LA PARALYSIE DU SOMMEIL",
+     "peut te réveiller incapable de bouger",
+     "parfois avec l'impression d'une présence"
+    ],
+    [
+     "TON CERVEAU",
+     "s'active parfois avant que tu décides",
+     "des expériences le mesurent quelques instants avant"
+    ],
+    [
+     "SANS OXYGÈNE",
+     "le cerveau s'abîme en quelques minutes",
+     "environ 4 à 6 minutes suffisent"
+    ]
+   ]
+  },
+  {
+   "slug": "c-sang",
+   "theme": "SUR TON SANG",
+   "color": [
+    220,
+    30,
+    60
+   ],
+   "facts": [
+    [
+     "TES VAISSEAUX SANGUINS",
+     "mis bout à bout feraient environ 100 000 km",
+     "plus de deux fois le tour de la Terre"
+    ],
+    [
+     "TON CŒUR",
+     "bat environ 100 000 fois par jour",
+     "sans jamais prendre de pause"
+    ],
+    [
+     "UN GLOBULE ROUGE",
+     "fait le tour de ton corps en moins d'une minute",
+     "encore et encore, toute ta vie"
+    ],
+    [
+     "CHAQUE SECONDE",
+     "tu fabriques environ 2 millions de globules rouges",
+     "dans la moelle de tes os"
+    ],
+    [
+     "TON SANG",
+     "n'est jamais bleu",
+     "les veines paraissent bleues à cause de la lumière"
+    ],
+    [
+     "LES SANGSUES",
+     "sont encore utilisées à l'hôpital",
+     "pour aider certaines greffes à reprendre"
+    ],
+    [
+     "PENDANT DES SIÈCLES",
+     "les médecins faisaient saigner les malades",
+     "la saignée les affaiblissait surtout"
+    ],
+    [
+     "UN CŒUR",
+     "peut continuer à battre hors du corps",
+     "tant qu'il reçoit de l'oxygène"
+    ]
+   ]
+  },
+  {
+   "slug": "c-toi",
+   "theme": "SUR LES MICROBES QUI VIVENT EN TOI",
+   "color": [
+    90,
+    200,
+    90
+   ],
+   "facts": [
+    [
+     "TA BOUCHE",
+     "abrite des centaines d'espèces de bactéries",
+     "même juste après le brossage"
+    ],
+    [
+     "DES ACARIENS MICROSCOPIQUES",
+     "vivent dans les pores de ton visage",
+     "presque tout le monde en a"
+    ],
+    [
+     "LA NUIT",
+     "ils sortent pour s'accoupler sur ta peau",
+     "pendant que tu dors"
+    ],
+    [
+     "TON INTESTIN",
+     "abrite des milliers de milliards de bactéries",
+     "elles t'aident à digérer"
+    ],
+    [
+     "TON OREILLER",
+     "peut contenir des champignons microscopiques",
+     "des études en ont trouvé des dizaines d'espèces"
+    ],
+    [
+     "TON TÉLÉPHONE",
+     "porte souvent plus de bactéries qu'une lunette de toilettes",
+     "selon plusieurs études"
+    ],
+    [
+     "LA PLUPART DE TES BACTÉRIES",
+     "sont utiles",
+     "elles te protègent contre d'autres microbes"
+    ],
+    [
+     "UN BÉBÉ",
+     "reçoit ses premières bactéries à la naissance",
+     "elles l'accompagneront toute sa vie"
+    ]
+   ]
+  },
+  {
+   "slug": "c-2)",
+   "theme": "SUR TON CORPS (PARTIE 2)",
+   "color": [
+    255,
+    90,
+    120
+   ],
+   "facts": [
+    [
+     "TON SQUELETTE",
+     "se renouvelle en permanence",
+     "il est presque entièrement remplacé en une dizaine d'années"
+    ],
+    [
+     "TA PEAU",
+     "est ton plus grand organe",
+     "environ deux mètres carrés chez un adulte"
+    ],
+    [
+     "LE MATIN",
+     "tu es environ un centimètre plus grand",
+     "ta colonne se tasse pendant la journée"
+    ],
+    [
+     "UN BÉBÉ",
+     "naît avec environ 300 os",
+     "certains fusionnent : il en reste 206"
+    ],
+    [
+     "TES ONGLES",
+     "poussent plus vite sur ta main dominante",
+     "ceux des mains plus vite que ceux des pieds"
+    ],
+    [
+     "APRÈS LA MORT",
+     "les ongles et les cheveux ne poussent pas",
+     "c'est la peau qui se rétracte"
+    ],
+    [
+     "TON CORPS",
+     "contient assez de fer pour faire un petit clou",
+     "environ 3 à 4 grammes"
+    ],
+    [
+     "LA CHAIR DE POULE",
+     "est un réflexe hérité de nos ancêtres poilus",
+     "elle servait à gonfler les poils"
+    ]
+   ]
   }
  ],
  "mystery": [

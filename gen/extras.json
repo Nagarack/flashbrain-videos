@@ -478,6 +478,78 @@
     "fr": "L'histoire vraie est plus effrayante que le roman, non ?",
     "en": "The true story is scarier than the novel, right?"
    }
+  },
+  {
+   "wiki": [
+    "Hiroshima Peace Memorial",
+    "Hiroshima",
+    null,
+    "Nagasaki",
+    null,
+    "Nagasaki Peace Park",
+    null,
+    null,
+    "Hiroshima Peace Memorial Park",
+    null
+   ],
+   "take": {
+    "fr": "Survivre deux fois, c'est presque impossible à croire.",
+    "en": "Surviving twice is almost impossible to believe."
+   }
+  },
+  {
+   "wiki": [
+    "Shibuya Station",
+    "Akita (dog)",
+    null,
+    null,
+    null,
+    "Shibuya Crossing",
+    null,
+    "Hachikō",
+    null,
+    "Shibuya"
+   ],
+   "take": {
+    "fr": "Dix ans d'attente, la fidélité absolue.",
+    "en": "Ten years of waiting: pure loyalty."
+   }
+  },
+  {
+   "wiki": [
+    "McDonnell Douglas DC-9",
+    null,
+    null,
+    "Srbská Kamenice",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "take": {
+    "fr": "Ne pas se souvenir de sa chute, c'est peut-être ce qui l'a sauvée.",
+    "en": "Not remembering the fall may have saved her."
+   }
+  },
+  {
+   "wiki": [
+    "Gulf of Guinea",
+    "Tugboat",
+    null,
+    null,
+    null,
+    null,
+    "Scuba diving",
+    null,
+    null,
+    null
+   ],
+   "take": {
+    "fr": "Trois jours dans le noir… je n'imagine même pas.",
+    "en": "Three days in the dark… I can't even imagine."
+   }
   }
  ],
  "creepy": [
@@ -671,6 +743,70 @@
    "take": {
     "fr": "Rocamadour et son épée dans la falaise, c'est mon préféré.",
     "en": "Rocamadour and its sword in the cliff is my favorite."
+   }
+  },
+  {
+   "wiki": [
+    "Human brain",
+    null,
+    "Memory",
+    "Blind spot (vision)",
+    "Phantom limb",
+    "Sleep paralysis",
+    null,
+    "Oxygen"
+   ],
+   "take": {
+    "fr": "La tache aveugle, ton cerveau te ment tous les jours.",
+    "en": "The blind spot means your brain lies to you daily."
+   }
+  },
+  {
+   "wiki": [
+    "Blood vessel",
+    "Heart",
+    "Red blood cell",
+    "Bone marrow",
+    "Vein",
+    "Leech",
+    "Bloodletting",
+    "Heart transplantation"
+   ],
+   "take": {
+    "fr": "100 000 km de vaisseaux, ça me dépasse.",
+    "en": "100,000 km of blood vessels blows my mind."
+   }
+  },
+  {
+   "wiki": [
+    "Toothbrush",
+    "Demodex",
+    null,
+    "Human gastrointestinal microbiota",
+    "Pillow",
+    "Mobile phone",
+    "Bacteria",
+    null
+   ],
+   "take": {
+    "fr": "Les acariens qui sortent la nuit… je ne dors plus.",
+    "en": "Night-crawling face mites… I'm never sleeping again."
+   }
+  },
+  {
+   "wiki": [
+    "Human skeleton",
+    "Human skin",
+    "Human vertebral column",
+    "Bone",
+    "Nail (anatomy)",
+    null,
+    "Nail (fastener)",
+    "Goose bumps"
+   ],
+   "take": {
+    "fr": "Un centimètre de plus le matin, je vais me mesurer.",
+    "en": "One centimeter taller in the morning, I'm measuring myself."
    }
   }
  ],

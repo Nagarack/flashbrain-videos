@@ -1298,6 +1298,90 @@
      "Pourtant, le château de Bran, présenté comme le château de Dracula, n'a sans doute jamais été sa demeure.",
      "Le vrai Dracula ne buvait pas de sang... mais il faisait encore plus peur."
     ]
+   },
+   {
+    "slug": "s-6",
+    "title": "L'HOMME QUI A SURVÉCU À DEUX BOMBES ATOMIQUES",
+    "color": [
+     255,
+     170,
+     40
+    ],
+    "lines": [
+     "Août 1945. Tsutomu Yamaguchi, ingénieur japonais, est en voyage d'affaires à Hiroshima.",
+     "Le 6 août, au matin, la première bombe atomique explose à environ trois kilomètres de lui.",
+     "Il est brûlé, ses tympans sont touchés, mais il survit.",
+     "Le lendemain, il rentre chez lui… à Nagasaki.",
+     "Le 9 août, il raconte à son chef ce qu'il a vécu à Hiroshima.",
+     "Au même moment, la deuxième bombe explose sur Nagasaki.",
+     "Une nouvelle fois, Yamaguchi survit.",
+     "Il est le seul survivant officiellement reconnu des deux bombardements.",
+     "Il a ensuite consacré une partie de sa vie à témoigner contre les armes nucléaires.",
+     "Il est mort en 2010, à 93 ans."
+    ]
+   },
+   {
+    "slug": "s-7",
+    "title": "LE CHIEN QUI A ATTENDU SON MAÎTRE PENDANT NEUF ANS",
+    "color": [
+     255,
+     200,
+     120
+    ],
+    "lines": [
+     "Tokyo, années 1920. Un chien akita nommé Hachikō accompagne chaque jour son maître, un professeur, à la gare de Shibuya.",
+     "Et chaque soir, il revient l'attendre à la sortie du train.",
+     "Un jour de 1925, le professeur meurt brutalement au travail.",
+     "Ce soir-là, Hachikō l'attend. En vain.",
+     "Le lendemain, il revient. Et le jour d'après.",
+     "Pendant près de dix ans, il revient chaque jour à la gare, à l'heure du train.",
+     "Les voyageurs finissent par le connaître et lui apporter à manger.",
+     "En 1934, une statue est même érigée en son honneur… de son vivant.",
+     "Hachikō meurt en 1935, près de la gare.",
+     "Aujourd'hui, sa statue est l'un des points de rendez-vous les plus célèbres de Tokyo."
+    ]
+   },
+   {
+    "slug": "s-8",
+    "title": "LA FEMME TOMBÉE DE 10 000 MÈTRES QUI A SURVÉCU",
+    "color": [
+     90,
+     170,
+     255
+    ],
+    "lines": [
+     "26 janvier 1972. Vesna Vulović, hôtesse de l'air serbe, travaille à bord d'un avion au-dessus de l'actuelle République tchèque.",
+     "En plein vol, une explosion détruit l'appareil.",
+     "L'avion se brise et tombe d'environ dix mille mètres.",
+     "Personne ne devrait survivre. Pourtant, Vesna est retrouvée vivante dans l'épave.",
+     "Elle a la colonne vertébrale, le crâne et les jambes fracturés.",
+     "Elle passe plusieurs jours dans le coma et ne se souvient de rien.",
+     "Quelques mois plus tard, elle réapprend à marcher.",
+     "Elle entre dans le Livre Guinness des records : la plus haute chute survécue sans parachute.",
+     "Elle n'a jamais eu peur de reprendre l'avion, puisqu'elle ne se souvenait pas de l'accident.",
+     "Une survie que beaucoup considèrent encore comme un miracle."
+    ]
+   },
+   {
+    "slug": "s-9",
+    "title": "L'HOMME QUI A SURVÉCU TROIS JOURS AU FOND DE L'OCÉAN",
+    "color": [
+     0,
+     140,
+     200
+    ],
+    "lines": [
+     "Mai 2013. Au large du Nigeria, un remorqueur chavire en pleine nuit et coule à trente mètres de fond.",
+     "À bord, le cuisinier, Harrison Okene, se retrouve piégé dans le noir.",
+     "L'eau monte… mais une poche d'air reste coincée dans une petite cabine.",
+     "Il s'y réfugie, en sous-vêtements, dans l'eau glacée.",
+     "Il entend les poissons manger ce qui reste de l'équipage.",
+     "Les heures passent. Puis les jours. L'air devient de plus en plus difficile à respirer.",
+     "Près de trois jours plus tard, des plongeurs arrivent pour récupérer les corps.",
+     "L'un d'eux sent une main qui lui attrape le bras.",
+     "Harrison est vivant : le seul survivant du naufrage.",
+     "Les images de son sauvetage ont fait le tour du monde."
+    ]
    }
   ],
   "en": [
@@ -1411,6 +1495,90 @@
      "More than four centuries later, the writer Bram Stoker borrows his nickname for his famous vampire.",
      "Yet Bran Castle, sold to tourists as Dracula's castle, was probably never his home.",
      "The real Dracula didn't drink blood... but he was even scarier."
+    ]
+   },
+   {
+    "slug": "s-6",
+    "title": "THE MAN WHO SURVIVED TWO ATOMIC BOMBS",
+    "color": [
+     255,
+     170,
+     40
+    ],
+    "lines": [
+     "August 1945. Tsutomu Yamaguchi, a Japanese engineer, is on a business trip in Hiroshima.",
+     "On the morning of August 6, the first atomic bomb explodes about three kilometers from him.",
+     "He's burned and his eardrums are damaged, but he survives.",
+     "The next day, he goes home… to Nagasaki.",
+     "On August 9, he tells his boss what happened in Hiroshima.",
+     "At that very moment, the second bomb explodes over Nagasaki.",
+     "Once again, Yamaguchi survives.",
+     "He's the only officially recognized survivor of both bombings.",
+     "He spent part of his life speaking out against nuclear weapons.",
+     "He died in 2010, at 93."
+    ]
+   },
+   {
+    "slug": "s-7",
+    "title": "THE DOG WHO WAITED FOR HIS OWNER FOR NINE YEARS",
+    "color": [
+     255,
+     200,
+     120
+    ],
+    "lines": [
+     "Tokyo, the 1920s. An Akita dog named Hachikō walks his owner, a professor, to Shibuya station every day.",
+     "And every evening, he comes back to wait for him at the train.",
+     "One day in 1925, the professor dies suddenly at work.",
+     "That evening, Hachikō waits. In vain.",
+     "The next day, he comes back. And the day after.",
+     "For almost ten years, he returns to the station every day, at train time.",
+     "Commuters get to know him and bring him food.",
+     "In 1934, a statue is even built in his honor… while he's still alive.",
+     "Hachikō dies in 1935, near the station.",
+     "Today, his statue is one of the most famous meeting spots in Tokyo."
+    ]
+   },
+   {
+    "slug": "s-8",
+    "title": "THE WOMAN WHO FELL 10,000 METERS AND SURVIVED",
+    "color": [
+     90,
+     170,
+     255
+    ],
+    "lines": [
+     "January 26, 1972. Vesna Vulović, a Serbian flight attendant, is working on a plane over today's Czech Republic.",
+     "Mid-flight, an explosion tears the aircraft apart.",
+     "The plane breaks up and falls from about ten thousand meters.",
+     "No one should survive. Yet Vesna is found alive in the wreckage.",
+     "Her spine, skull and legs are fractured.",
+     "She spends days in a coma and remembers nothing.",
+     "A few months later, she learns to walk again.",
+     "She enters the Guinness World Records: the highest fall survived without a parachute.",
+     "She was never afraid to fly again, since she couldn't remember the crash.",
+     "A survival many still call a miracle."
+    ]
+   },
+   {
+    "slug": "s-9",
+    "title": "THE MAN WHO SURVIVED THREE DAYS AT THE BOTTOM OF THE OCEAN",
+    "color": [
+     0,
+     140,
+     200
+    ],
+    "lines": [
+     "May 2013. Off the coast of Nigeria, a tugboat capsizes at night and sinks thirty meters down.",
+     "On board, the cook, Harrison Okene, is trapped in the dark.",
+     "The water rises… but a pocket of air stays trapped in a small cabin.",
+     "He takes refuge there, in his underwear, in freezing water.",
+     "He can hear fish feeding on what's left of the crew.",
+     "Hours pass. Then days. The air gets harder and harder to breathe.",
+     "Almost three days later, divers arrive to recover the bodies.",
+     "One of them feels a hand grab his arm.",
+     "Harrison is alive: the only survivor of the sinking.",
+     "Footage of his rescue went around the world."
     ]
    }
   ]

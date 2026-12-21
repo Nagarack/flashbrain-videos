@@ -11,14 +11,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {lang: en, shard: 0, of: 8}
-          - {lang: en, shard: 1, of: 8}
-          - {lang: en, shard: 2, of: 8}
-          - {lang: en, shard: 3, of: 8}
-          - {lang: en, shard: 4, of: 8}
-          - {lang: en, shard: 5, of: 8}
-          - {lang: en, shard: 6, of: 8}
-          - {lang: en, shard: 7, of: 8}
+          - {lang: fr, shard: 0, of: 8}
+          - {lang: fr, shard: 1, of: 8}
+          - {lang: fr, shard: 2, of: 8}
+          - {lang: fr, shard: 3, of: 8}
+          - {lang: fr, shard: 4, of: 8}
+          - {lang: fr, shard: 5, of: 8}
+          - {lang: fr, shard: 6, of: 8}
+          - {lang: fr, shard: 7, of: 8}
+          - {lang: en, shard: 0, of: 2}
+          - {lang: en, shard: 1, of: 2}
     steps:
       - uses: actions/checkout@v4
         with:
