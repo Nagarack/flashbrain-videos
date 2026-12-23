@@ -2728,15 +2728,13 @@
    },
    "video_id": "fCcyn9N83_I",
    "publish_at": "2027-02-19T18:30:00+01:00"
-  }
- ],
- "queue": [
+  },
   {
    "file": "videos2/fr/20-story4.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/20-story4.mp4",
     "title": "Histoire vraie n°5 : Le retour miraculeux d'Apollo 13 #shorts",
@@ -2751,14 +2749,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "vu5-8bVyeVc",
+   "publish_at": "2027-02-20T18:30:00+01:00"
   },
   {
    "file": "videos2/fr/18-vf4.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/18-vf4.mp4",
     "title": "Vrai ou faux : les animaux (partie 2) 🤔 Tu fais combien ? #shorts",
@@ -2774,14 +2774,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "iumgvJJiaeM",
+   "publish_at": "2027-02-21T18:30:00+01:00"
   },
   {
    "file": "videos3/fr/15-creepy7.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/15-creepy7.mp4",
     "title": "8 faits flippants sur la médecine d'autrefois 😱 #shorts",
@@ -2797,14 +2799,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "BiCmR_RCX7k",
+   "publish_at": "2027-02-22T18:30:00+01:00"
   },
   {
    "file": "videos6/fr/05-vf9.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/fr/05-vf9.mp4",
     "title": "Vrai ou faux : l'histoire de france 🤔 Tu fais combien ? #shorts",
@@ -2820,14 +2824,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "CrN0PN0xPnw",
+   "publish_at": "2027-02-23T18:30:00+01:00"
   },
   {
    "file": "videos3/fr/16-mystery7.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/16-mystery7.mp4",
     "title": "Mystère n°8 : L'homme de la plage et son code 🔍 #shorts",
@@ -2843,14 +2849,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "NvLmGgy6Mfw",
+   "publish_at": "2027-02-24T18:30:00+01:00"
   },
   {
    "file": "videos6/fr/06-vf10.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/fr/06-vf10.mp4",
     "title": "Vrai ou faux : les dinosaures 🤔 Tu fais combien ? #shorts",
@@ -2866,14 +2874,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "9O9KlEb6wOQ",
+   "publish_at": "2027-02-25T18:30:00+01:00"
   },
   {
    "file": "videos5/fr/05-creepy11.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos5/fr/05-creepy11.mp4",
     "title": "8 faits flippants sur des lieux hantés de France 😱 #shorts",
@@ -2892,14 +2902,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "GPhDLjvjmXU",
+   "publish_at": "2027-02-26T18:30:00+01:00"
   },
   {
    "file": "videos6/fr/07-vf11.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/fr/07-vf11.mp4",
     "title": "Vrai ou faux : la mer 🤔 Tu fais combien ? #shorts",
@@ -2915,14 +2927,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "RWwQcm0BPmE",
+   "publish_at": "2027-02-27T18:30:00+01:00"
   },
   {
    "file": "videos7/fr/05-parody4.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/fr/05-parody4.mp4",
     "title": "L'été où Londres a pué si fort que tout a changé 🤢 #shorts",
@@ -2939,14 +2953,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "u8MFAPf7Kks",
+   "publish_at": "2027-02-28T18:30:00+01:00"
   },
   {
    "file": "videos6/fr/08-vf12.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/fr/08-vf12.mp4",
     "title": "Vrai ou faux : la nourriture 🤔 Tu fais combien ? #shorts",
@@ -2962,8 +2978,12 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
-  },
+   },
+   "video_id": "001gY82STjY",
+   "publish_at": "2027-03-01T18:30:00+01:00"
+  }
+ ],
+ "queue": [
   {
    "file": "videos3/fr/17-creepy8.mp4",
    "account": "178788",
