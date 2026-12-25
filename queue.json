@@ -2981,15 +2981,13 @@
    },
    "video_id": "001gY82STjY",
    "publish_at": "2027-03-01T18:30:00+01:00"
-  }
- ],
- "queue": [
+  },
   {
    "file": "videos3/fr/17-creepy8.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/17-creepy8.mp4",
     "title": "8 faits flippants sur la nature 😱 #shorts",
@@ -3005,14 +3003,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "5cflsKnrfzE",
+   "publish_at": "2027-03-02T18:30:00+01:00"
   },
   {
    "file": "videos6/fr/09-vf13.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/fr/09-vf13.mp4",
     "title": "Vrai ou faux : le cerveau 🤔 Tu fais combien ? #shorts",
@@ -3028,14 +3028,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "es2QLACEuZQ",
+   "publish_at": "2027-03-03T18:30:00+01:00"
   },
   {
    "file": "videos3/fr/18-mystery8.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/18-mystery8.mp4",
     "title": "Mystère n°9 : Le piratage télé jamais résolu 🔍 #shorts",
@@ -3051,14 +3053,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "MLjd6yia2ls",
+   "publish_at": "2027-03-04T18:30:00+01:00"
   },
   {
    "file": "videos6/fr/10-vf14.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/fr/10-vf14.mp4",
     "title": "Vrai ou faux : les pays du monde 🤔 Tu fais combien ? #shorts",
@@ -3074,14 +3078,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "rgF6ADlE0Wo",
+   "publish_at": "2027-03-05T18:30:00+01:00"
   },
   {
    "file": "videos7/fr/06-parody5.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/fr/06-parody5.mp4",
     "title": "Ton corps est dégoûtant (et c'est génial) 🤢 #shorts",
@@ -3098,14 +3104,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "OJNTCfrwdC4",
+   "publish_at": "2027-03-06T18:30:00+01:00"
   },
   {
    "file": "videos3/fr/19-creepy9.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/19-creepy9.mp4",
     "title": "8 faits flippants sur des phénomènes étranges 😱 #shorts",
@@ -3121,14 +3129,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "X8wmicW3nE8",
+   "publish_at": "2027-03-07T18:30:00+01:00"
   },
   {
    "file": "videos3/fr/20-mystery9.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/fr/20-mystery9.mp4",
     "title": "Mystère n°10 : Les lumières de Hessdalen 🔍 #shorts",
@@ -3144,14 +3154,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "J99K6RBsxZw",
+   "publish_at": "2027-03-08T18:30:00+01:00"
   },
   {
    "file": "videos7/fr/07-parody6.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/fr/07-parody6.mp4",
     "title": "L'armée a déclaré la guerre à des oiseaux… et a perdu 🐦 #shorts",
@@ -3168,14 +3180,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "a_eGK1PH6Eo",
+   "publish_at": "2027-03-09T18:30:00+01:00"
   },
   {
    "file": "videos5/fr/06-list10.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos5/fr/06-list10.mp4",
     "title": "D'où viennent les noms de pays ? 8 faits que 99 % des gens ignorent #shorts",
@@ -3192,14 +3206,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "wkdawXZr3sQ",
+   "publish_at": "2027-03-10T18:30:00+01:00"
   },
   {
    "file": "videos7/fr/08-parody7.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/fr/08-parody7.mp4",
     "title": "Les erreurs les plus chères de l'histoire 💸 #shorts",
@@ -3216,8 +3232,12 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
-  },
+   },
+   "video_id": "i3q58pBcV54",
+   "publish_at": "2027-03-11T18:30:00+01:00"
+  }
+ ],
+ "queue": [
   {
    "file": "videos2/fr/21-list9.mp4",
    "account": "178788",
