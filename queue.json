@@ -3235,15 +3235,13 @@
    },
    "video_id": "i3q58pBcV54",
    "publish_at": "2027-03-11T18:30:00+01:00"
-  }
- ],
- "queue": [
+  },
   {
    "file": "videos2/fr/21-list9.mp4",
    "account": "178788",
    "channel": "Flash Brain France (FR)",
    "publish_time_paris": "18:30",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/fr/21-list9.mp4",
     "title": "8 faits sur les animaux que 99 % des gens ignorent (partie 2) #shorts",
@@ -3257,14 +3255,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "sJsufGD9ZVY",
+   "publish_at": "2027-03-12T18:30:00+01:00"
   },
   {
    "file": "videos8/en/01-creepy12.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/en/01-creepy12.mp4",
     "title": "8 creepy facts about your brain 😱 #shorts",
@@ -3280,14 +3280,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "MO0_gamGBaA",
+   "publish_at": "2027-01-21T20:00:00+01:00"
   },
   {
    "file": "videos8/en/02-story6.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/en/02-story6.mp4",
     "title": "True story #7: The man who survived two atomic bombs #shorts",
@@ -3302,14 +3304,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "DAX27XSzNFY",
+   "publish_at": "2027-01-22T20:00:00+01:00"
   },
   {
    "file": "videos8/en/03-creepy13.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/en/03-creepy13.mp4",
     "title": "8 creepy facts about your blood 😱 #shorts",
@@ -3325,14 +3329,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "fr2MCz2AH2w",
+   "publish_at": "2027-01-23T20:00:00+01:00"
   },
   {
    "file": "videos8/en/04-story7.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/en/04-story7.mp4",
     "title": "True story #8: The dog who waited for his owner for nine years #shorts",
@@ -3347,14 +3353,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "EOD08-xs440",
+   "publish_at": "2027-01-24T20:00:00+01:00"
   },
   {
    "file": "videos8/en/05-creepy14.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/en/05-creepy14.mp4",
     "title": "8 creepy facts about the microbes living on you 😱 #shorts",
@@ -3370,14 +3378,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "T6YW7uNvqyI",
+   "publish_at": "2027-01-25T20:00:00+01:00"
   },
   {
    "file": "videos8/en/06-story8.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/en/06-story8.mp4",
     "title": "True story #9: The woman who fell 10,000 meters and survived #shorts",
@@ -3392,14 +3402,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "U3WpclaheRA",
+   "publish_at": "2027-01-26T20:00:00+01:00"
   },
   {
    "file": "videos8/en/07-creepy15.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/en/07-creepy15.mp4",
     "title": "8 creepy facts about your body (part 2) 😱 #shorts",
@@ -3415,14 +3427,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "oKB2xEzh9JY",
+   "publish_at": "2027-01-27T20:00:00+01:00"
   },
   {
    "file": "videos8/en/08-story9.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos8/en/08-story9.mp4",
     "title": "True story #10: The man who survived three days at the bottom of the ocean #shorts",
@@ -3437,14 +3451,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "yDqDYDbvoPs",
+   "publish_at": "2027-01-28T20:00:00+01:00"
   },
   {
    "file": "videos5/en/02-creepy10.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos5/en/02-creepy10.mp4",
     "title": "8 creepy facts about the Paris Catacombs 😱 #shorts",
@@ -3463,14 +3479,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "YEl0m08G0Ec",
+   "publish_at": "2027-01-29T20:00:00+01:00"
   },
   {
    "file": "videos7/en/01-parody0.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/en/01-parody0.mp4",
     "title": "The real history of poop 💩 #shorts",
@@ -3487,8 +3505,12 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
-  },
+   },
+   "video_id": "_djGRdmqbSk",
+   "publish_at": "2027-01-30T20:00:00+01:00"
+  }
+ ],
+ "queue": [
   {
    "file": "videos3/en/13-creepy6.mp4",
    "account": "178769",
