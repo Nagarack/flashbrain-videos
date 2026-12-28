@@ -3508,15 +3508,13 @@
    },
    "video_id": "_djGRdmqbSk",
    "publish_at": "2027-01-30T20:00:00+01:00"
-  }
- ],
- "queue": [
+  },
   {
    "file": "videos3/en/13-creepy6.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/13-creepy6.mp4",
     "title": "8 creepy facts about sleep 😱 #shorts",
@@ -3532,14 +3530,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "umfo5S-f5EM",
+   "publish_at": "2027-01-31T20:00:00+01:00"
   },
   {
    "file": "videos6/en/01-vf5.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/en/01-vf5.mp4",
     "title": "True or false: video games 🤔 How many can you get? #shorts",
@@ -3555,14 +3555,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "u7VxjvTFT20",
+   "publish_at": "2027-02-01T20:00:00+01:00"
   },
   {
    "file": "videos3/en/15-creepy7.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/15-creepy7.mp4",
     "title": "8 creepy facts about old medicine 😱 #shorts",
@@ -3578,14 +3580,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "GRA2ZwOS2KY",
+   "publish_at": "2027-02-02T20:00:00+01:00"
   },
   {
    "file": "videos7/en/02-parody1.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/en/02-parody1.mp4",
     "title": "The weirdest animals in nature 🤪 #shorts",
@@ -3602,14 +3606,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "No4yJdvj0p4",
+   "publish_at": "2027-02-03T20:00:00+01:00"
   },
   {
    "file": "videos5/en/05-creepy11.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos5/en/05-creepy11.mp4",
     "title": "8 creepy facts about haunted places in France 😱 #shorts",
@@ -3628,14 +3634,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "XB-VS_NWzps",
+   "publish_at": "2027-02-04T20:00:00+01:00"
   },
   {
    "file": "videos2/en/14-vf3.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/en/14-vf3.mp4",
     "title": "True or false: space 🤔 How many can you get? #shorts",
@@ -3651,14 +3659,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "LqzK2rkkCvE",
+   "publish_at": "2027-02-05T20:00:00+01:00"
   },
   {
    "file": "videos3/en/17-creepy8.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/17-creepy8.mp4",
     "title": "8 creepy facts about nature 😱 #shorts",
@@ -3674,14 +3684,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "uxg9AOqoWsI",
+   "publish_at": "2027-02-06T20:00:00+01:00"
   },
   {
    "file": "videos6/en/02-vf6.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/en/02-vf6.mp4",
     "title": "True or false: paris 🤔 How many can you get? #shorts",
@@ -3697,14 +3709,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "EpSvj-fzGG4",
+   "publish_at": "2027-02-07T20:00:00+01:00"
   },
   {
    "file": "videos3/en/19-creepy9.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/19-creepy9.mp4",
     "title": "8 creepy facts about strange phenomena 😱 #shorts",
@@ -3720,14 +3734,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "gJ6m5wWfqi4",
+   "publish_at": "2027-02-08T20:00:00+01:00"
   },
   {
    "file": "videos5/en/03-mystery10.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos5/en/03-mystery10.mp4",
     "title": "Mystery #11: The Beast of Gévaudan 🔍 #shorts",
@@ -3746,8 +3762,12 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
-  },
+   },
+   "video_id": "2n6-oEvGxYI",
+   "publish_at": "2027-02-09T20:00:00+01:00"
+  }
+ ],
+ "queue": [
   {
    "file": "videos7/en/03-parody2.mp4",
    "account": "178769",
