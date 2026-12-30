@@ -3765,15 +3765,13 @@
    },
    "video_id": "2n6-oEvGxYI",
    "publish_at": "2027-02-09T20:00:00+01:00"
-  }
- ],
- "queue": [
+  },
   {
    "file": "videos7/en/03-parody2.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/en/03-parody2.mp4",
     "title": "Napoleon wasn't short (and he lost to rabbits) 🐇 #shorts",
@@ -3790,14 +3788,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "APaNCtdL91s",
+   "publish_at": "2027-02-10T20:00:00+01:00"
   },
   {
    "file": "videos3/en/14-mystery6.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/14-mystery6.mp4",
     "title": "Mystery #7: The lighthouse keepers who vanished 🔍 #shorts",
@@ -3813,14 +3813,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "NGuE1jGO6MQ",
+   "publish_at": "2027-02-11T20:00:00+01:00"
   },
   {
    "file": "videos6/en/03-vf7.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/en/03-vf7.mp4",
     "title": "True or false: monsters and legends 🤔 How many can you get? #shorts",
@@ -3836,14 +3838,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "SjYuv_LDGZo",
+   "publish_at": "2027-02-12T20:00:00+01:00"
   },
   {
    "file": "videos7/en/04-parody3.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/en/04-parody3.mp4",
     "title": "These inventions came from huge mistakes 💥 #shorts",
@@ -3860,14 +3864,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "nOPwPs_HzU0",
+   "publish_at": "2027-02-13T20:00:00+01:00"
   },
   {
    "file": "videos6/en/04-vf8.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/en/04-vf8.mp4",
     "title": "True or false: football 🤔 How many can you get? #shorts",
@@ -3883,14 +3889,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "F57xbOIwbJ4",
+   "publish_at": "2027-02-14T20:00:00+01:00"
   },
   {
    "file": "videos3/en/16-mystery7.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/16-mystery7.mp4",
     "title": "Mystery #8: The man on the beach and his code 🔍 #shorts",
@@ -3906,14 +3914,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "W7tH_IVGLKw",
+   "publish_at": "2027-02-15T20:00:00+01:00"
   },
   {
    "file": "videos7/en/05-parody4.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/en/05-parody4.mp4",
     "title": "The summer London stank so badly everything changed 🤢 #shorts",
@@ -3930,14 +3940,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "EvZAm0WL7MM",
+   "publish_at": "2027-02-16T20:00:00+01:00"
   },
   {
    "file": "videos2/en/18-vf4.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/en/18-vf4.mp4",
     "title": "True or false: animals (part 2) 🤔 How many can you get? #shorts",
@@ -3953,14 +3965,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "6GMf_qrsyMc",
+   "publish_at": "2027-02-17T20:00:00+01:00"
   },
   {
    "file": "videos3/en/18-mystery8.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/18-mystery8.mp4",
     "title": "Mystery #9: The tv hijacking that was never solved 🔍 #shorts",
@@ -3976,14 +3990,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "tyXKLPQCwjo",
+   "publish_at": "2027-02-18T20:00:00+01:00"
   },
   {
    "file": "videos6/en/05-vf9.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/en/05-vf9.mp4",
     "title": "True or false: french history 🤔 How many can you get? #shorts",
@@ -3999,8 +4015,12 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
-  },
+   },
+   "video_id": "TR_AsEyTgnQ",
+   "publish_at": "2027-02-19T20:00:00+01:00"
+  }
+ ],
+ "queue": [
   {
    "file": "videos7/en/06-parody5.mp4",
    "account": "178769",
