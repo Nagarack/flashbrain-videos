@@ -4018,15 +4018,13 @@
    },
    "video_id": "TR_AsEyTgnQ",
    "publish_at": "2027-02-19T20:00:00+01:00"
-  }
- ],
- "queue": [
+  },
   {
    "file": "videos7/en/06-parody5.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/en/06-parody5.mp4",
     "title": "Your body is disgusting (and that's amazing) 🤢 #shorts",
@@ -4043,14 +4041,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "ytV-MOUjxHg",
+   "publish_at": "2027-02-20T20:00:00+01:00"
   },
   {
    "file": "videos6/en/06-vf10.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/en/06-vf10.mp4",
     "title": "True or false: dinosaurs 🤔 How many can you get? #shorts",
@@ -4066,14 +4066,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "OnAiJ6Xz3WQ",
+   "publish_at": "2027-02-21T20:00:00+01:00"
   },
   {
    "file": "videos3/en/20-mystery9.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos3/en/20-mystery9.mp4",
     "title": "Mystery #10: The Hessdalen lights 🔍 #shorts",
@@ -4089,14 +4091,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "CjIKgVlG0cQ",
+   "publish_at": "2027-02-22T20:00:00+01:00"
   },
   {
    "file": "videos7/en/07-parody6.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/en/07-parody6.mp4",
     "title": "The army declared war on birds… and lost 🐦 #shorts",
@@ -4113,14 +4117,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "tVOY2Rd6VuA",
+   "publish_at": "2027-02-23T20:00:00+01:00"
   },
   {
    "file": "videos6/en/07-vf11.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/en/07-vf11.mp4",
     "title": "True or false: the sea 🤔 How many can you get? #shorts",
@@ -4136,14 +4142,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "7lxqV2WYzJQ",
+   "publish_at": "2027-02-24T20:00:00+01:00"
   },
   {
    "file": "videos7/en/08-parody7.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos7/en/08-parody7.mp4",
     "title": "The most expensive mistakes in history 💸 #shorts",
@@ -4160,14 +4168,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "9qGkuxBvIfo",
+   "publish_at": "2027-02-25T20:00:00+01:00"
   },
   {
    "file": "videos6/en/08-vf12.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/en/08-vf12.mp4",
     "title": "True or false: food 🤔 How many can you get? #shorts",
@@ -4183,14 +4193,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "mOCu4LNTvMY",
+   "publish_at": "2027-02-26T20:00:00+01:00"
   },
   {
    "file": "videos2/en/13-list5.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos2/en/13-list5.mp4",
     "title": "8 facts about the ocean 99% of people don't know #shorts",
@@ -4204,14 +4216,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "3dtvUDK74CU",
+   "publish_at": "2027-02-27T20:00:00+01:00"
   },
   {
    "file": "videos6/en/09-vf13.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos6/en/09-vf13.mp4",
     "title": "True or false: the brain 🤔 How many can you get? #shorts",
@@ -4227,14 +4241,16 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
+   },
+   "video_id": "RjezSC5T03g",
+   "publish_at": "2027-02-28T20:00:00+01:00"
   },
   {
    "file": "videos5/en/04-story5.mp4",
    "account": "178769",
    "channel": "Flash Brain Eng (EN)",
    "publish_time_paris": "20:00",
-   "status": "pending",
+   "status": "done",
    "params": {
     "video_url": "https://raw.githubusercontent.com/Nagarack/flashbrain-videos/main/videos5/en/04-story5.mp4",
     "title": "True story #6: The real Dracula 🧛 #shorts",
@@ -4252,8 +4268,12 @@
     "category_id": "27",
     "made_for_kids": false,
     "privacy_status": "private"
-   }
-  },
+   },
+   "video_id": "2_lmNTCeUrQ",
+   "publish_at": "2027-03-01T20:00:00+01:00"
+  }
+ ],
+ "queue": [
   {
    "file": "videos6/en/10-vf14.mp4",
    "account": "178769",
